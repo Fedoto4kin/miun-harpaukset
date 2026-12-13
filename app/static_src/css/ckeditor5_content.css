@@ -15,6 +15,10 @@
 .ck-content .bg-secondary {
   background-color: #6c757d !important;
 }
+.ck-content figure.table {
+  margin-left: auto;
+  margin-right: auto;
+}
 .ck-content table.table {
   width: 100%;
   margin-bottom: 1rem;

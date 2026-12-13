@@ -145,6 +145,23 @@ export default {
   font-weight: 600;
 }
 
+.comment-content >>> table th.table-info,
+.comment-content >>> table td.table-info,
+.comment-content >>> table tr.table-info > th,
+.comment-content >>> table tr.table-info > td {
+  background-color: #cff4fc;
+}
+
+.comment-content >>> table th.table-warning,
+.comment-content >>> table td.table-warning {
+  background-color: #fff3cd;
+}
+
+.comment-content >>> table th.table-active,
+.comment-content >>> table td.table-active {
+  background-color: rgba(0, 0, 0, 0.075);
+}
+
 .comment-content >>> table th,
 .comment-content >>> table td {
   padding: 0.75rem;
