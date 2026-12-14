@@ -82,6 +82,7 @@
 <script>
   import HintButton from '@/components/ui/HintButtonComponent.vue';
   import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
 
   export default {
     name: 'SyllableAssemblyExercise',
@@ -122,7 +123,7 @@
         const correctAnswer = this.parsedQuestions[questionIndex].word;
   
         if (userAnswer.length >= correctAnswer.length) {
-          const isCorrect = userAnswer.toLowerCase() === correctAnswer.toLowerCase();
+          const isCorrect = normalizeExerciseAnswer(userAnswer) === normalizeExerciseAnswer(correctAnswer);
           this.results[questionIndex] = isCorrect;
         } else {
           this.results[questionIndex] = undefined;

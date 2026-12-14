@@ -52,6 +52,7 @@
 import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { answersMatch } from '@/utils/exerciseAnswerNormalize';
 
 export default {
   name: 'FillBlankExercise',
@@ -111,8 +112,7 @@ export default {
         return;
       }
       const correctAnswers = this.parsedGroups[groupIndex].questions[itemIndex].correctAnswers;
-      const userAnswer = this.userAnswers[groupIndex][itemIndex].toLowerCase();
-      const isCorrect = correctAnswers.includes(userAnswer);
+      const isCorrect = answersMatch(this.userAnswers[groupIndex][itemIndex], correctAnswers);
       this.results[groupIndex][itemIndex] = isCorrect;
 
       const allCorrect = this.results.flat().every(result => result === true);

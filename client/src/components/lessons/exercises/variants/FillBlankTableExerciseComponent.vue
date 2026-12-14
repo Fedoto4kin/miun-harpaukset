@@ -56,6 +56,7 @@
 import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { answersMatch } from '@/utils/exerciseAnswerNormalize';
 
 export default {
     name: 'FillBlankTableExerciseComponent',
@@ -222,15 +223,10 @@ export default {
                     const fragments = this.parseContent(cell.content);
                     fragments.forEach((fragment, fragmentIndex) => {
                         if (fragment.type === 'blank') {
-                            const userAnswer = this.userAnswers[rowIndex][colIndex][fragmentIndex]
-                                ?.toLowerCase()
-                                .replaceAll(/['’ʼ]/g, "'");
-
-                            const correctAnswers = fragment.correctAnswers.map(ans =>
-                                ans.toLowerCase().replaceAll(/['’ʼ]/g, "'")
+                            const isCorrect = answersMatch(
+                                this.userAnswers[rowIndex][colIndex][fragmentIndex],
+                                fragment.correctAnswers
                             );
-
-                            const isCorrect = correctAnswers.includes(userAnswer);
                             this.results[rowIndex][colIndex][fragmentIndex] = isCorrect;
                             
                             if (!isCorrect) {
