@@ -12,6 +12,11 @@
     font-style: normal;
 }
 
+/* Always show vertical scrollbar so layout doesn't jump when content grows */
+html {
+    overflow-y: scroll;
+}
+
 body {
     font-family: 'MHKKFont', var(--bs-body-font-family) !important;
 }

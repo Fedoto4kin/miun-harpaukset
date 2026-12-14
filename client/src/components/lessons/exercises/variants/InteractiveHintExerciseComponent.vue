@@ -229,20 +229,27 @@ export default {
 }
 
 .hint-layout-full .hint-row-overlay {
-    grid-area: 1 / 1;
-    justify-self: stretch;
-    align-self: stretch;
+    /* absolute внутри .hint-lemma-cell: не участвует в layout, иначе border 1px
+       глобального .hint-overlay раздувает родителя на 1–2px */
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     text-align: left;
-    padding: 0 0.5em;
+    padding: 0 0.5em; /* как у сайзера */
     font-size: 1em;
     line-height: 1.2;
     box-sizing: border-box;
     background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    box-shadow: none; /* тень тоже может дать overflow у fit-content */
 }
 
 .hint-layout-full .hint-key-btn {
