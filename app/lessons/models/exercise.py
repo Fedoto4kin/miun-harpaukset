@@ -26,6 +26,7 @@ class ExerciseType(Enum):
         "Match the Pair with slots for sentantions",
     )
     FILL_GAP_WITH_CHOICE = ("FillGapWithChoice", "Fill Gap with Choice")
+    FILL_TEXT_SLOTS = ("FillTextSlots", "Fill Text Slots (word bank)")
     FILL_WORD = ("FillWord", "Fillword Game")
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
 
@@ -66,6 +67,7 @@ class Exercise(models.Model):
             FillBlankTableExercise,
             FillBlankTextExercise,
             FillGapWithChoiceExercise,
+            FillTextSlotsExercise,
             FillWordExercise,
             InteractiveHintExercise,
             MatchPairExercise,
@@ -83,6 +85,7 @@ class Exercise(models.Model):
             ExerciseType.FILL_BLANK_TABLE.value: FillBlankTableExercise,
             ExerciseType.FILL_BLANK_TEXT.value: FillBlankTextExercise,
             ExerciseType.FILL_GAP_WITH_CHOICE.value: FillGapWithChoiceExercise,
+            ExerciseType.FILL_TEXT_SLOTS.value: FillTextSlotsExercise,
             ExerciseType.FILL_WORD.value: FillWordExercise,
             ExerciseType.INTERACTIVE_HINT.value: InteractiveHintExercise,
             ExerciseType.MATCH_PAIR.value: MatchPairExercise,

@@ -84,6 +84,7 @@ Lesson
 | Вставить буквы/дифтонги в слово (ранние уроки) | **FillBlank** | 3 |
 | Собрать слово из слогов | **SyllableAssembly** | 2 |
 | Тест: верно/неверно или выбор из вариантов | **FillGapWithChoice** | 2 |
+| Сплошной текст + слоты (как MatchPair) + банк слов | **FillTextSlots** | 1 |
 | Собрать предложение из групп слов | **SentenceAssembly** | 1 |
 | То же, но часть слотов уже заполнена + пример | **SentenceAssemblyPrefilled** | 1 |
 | Подставить имя/лексему в предложение-слот | **MatchPairSentenceSlot** | 1 |
@@ -96,7 +97,7 @@ Lesson
 Правила отбора:
 
 1. **Таблица с ячейками** → `FillBlankTable`, даже если в книге это «список в две колонки».
-2. **Связный текст / нумерованные предложения** → `FillBlankText`.
+2. **Связный текст / нумерованные предложения** → `FillBlankText` (набор) или **`FillTextSlots`** (слоты + банк, вид как MatchPair).
 3. **Одна буква/слог внутри слова, без таблицы** (фонетика L1–2) → `FillBlank` (`[**:…]`, не `[n*:…]`).
 4. **Выбор из готовых вариантов** (в т.ч. ✓/✗) → `FillGapWithChoice` (`[*n:…]`).
 5. Не изобретайте новый тип, пока задачу закрывает существующий. Новый тип — только если UI-поведение принципиально другое (см. §8).
@@ -116,7 +117,7 @@ Lesson
 
 | Тип | Поведение |
 |---|---|
-| FillBlankText, FillBlankTable, FillGapWithChoice | Кнопка проверки через `v-if="hasCheck"` |
+| FillBlankText, FillBlankTable, FillGapWithChoice, FillTextSlots | Кнопка проверки через `v-if="hasCheck"` |
 | FillBlank, SyllableAssembly | Live-проверка на вводе; кнопка не нужна |
 | MatchPair*, SentenceAssembly* | Кнопка проверки всегда (prop почти не гейтит) |
 | InteractiveHint | Подсказка по удержанию; проверки нет |
@@ -135,7 +136,7 @@ Lesson
 |---|---|---|
 | `[**:ANSWERS]` | **FillBlank** | Число `*` = ширина поля; ответы через `\|` |
 | `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable** | `n` = ширина; `{PREFILLED}` опционально (часто «исправь форму») |
-| `[*n:ANSWERS]` | **FillGapWithChoice** | Звезда **перед** числом; правильный ответ в маркере; варианты в `variants` |
+| `[*n:ANSWERS]` | **FillGapWithChoice**, **FillTextSlots** | Звезда **перед** числом; правильный ответ в маркере; варианты в `variants` |
 | `{TEXT}` | **FillBlankTable** | Текст в span (не input) |
 | `A\|B\|C` в `answers` | SentenceAssembly* | Разделитель слотов |
 | `"row:col"` | FillWord `prefilledWords` | 1-based координаты ячеек |
@@ -260,7 +261,7 @@ Lesson
 
 ### 6.6. FillGapWithChoice (2)
 
-**Когда:** тест с radio/checkbox.
+**Когда:** тест с radio/checkbox (отдельные предложения).
 
 ```json
 {
@@ -279,9 +280,27 @@ Lesson
 }
 ```
 
-- Канон: **pk=22** (текст + варианты), **pk=26** (✓/✗ через `&#10003;` / `&#10007;`).
-- Маркер **`[*n:…]`** обязателен в `text` (схема с `pattern`).
+- Канон: **pk=22**, **pk=26** (✓/✗ через `&#10003;` / `&#10007;`).
+- Маркер **`[*n:…]`** обязателен в `text`.
 - Тег модуля обычно `test`.
+
+### 6.6a. FillTextSlots (1)
+
+**Когда:** сплошной текст книги с пропусками; слоты как у MatchPair (9/156); слова выбираются из банка (не набор).
+
+```json
+{
+  "text": "Nouzi kova [*6:tuuli]. Kekšimättä [*8:pimeni]. …",
+  "variants": ["tuuli", "pimeni", "vihmapilvi", "…"],
+  "afterWord": "<p style=\"text-align: right;\"><em>Armaš šana -kniigašta</em></p>"
+}
+```
+
+- Канон: **pk=65** (mod 227, L14 #7 / 14.05).
+- Маркер **`[*n:ANSWERS]`** в одном `text` (как FillGapWithChoice).
+- UI: слот `pair-slot bg-light` + clear; банк кнопок внизу; клик слот → клик слово.
+- `afterWord` — HTML между текстом и банком (источник).
+- Не путать с **FillBlankText** (ввод) и **MatchPairSentenceSlot** (нумерованные строки).
 
 ### 6.7. SentenceAssembly (1)
 
@@ -435,7 +454,7 @@ Lesson
    - `exercise_type` = точная строка enum
    - `has_answers_check` = true/false по §4
    - `data` = JSON
-6. Новый pk — следующий свободный (сейчас max 59; pk 24 отсутствует — не переиспользовать без нужды).
+6. Новый pk — следующий свободный (сейчас max 65; pk 24 отсутствует — не переиспользовать без нужды).
 7. Если есть аудио — `LessonSpeech` на модуль (тег `listen` появится при save).
 8. Проверить в UI: `/lessons/{lessonId}/{moduleId}` — рендер, проверка, confetti, мобильная вёрстка.
 9. При деплое контента: dump/loaddata `lessons` (как для HTML), не забыть теги после admin-save.
@@ -461,7 +480,7 @@ Lesson
 
 ## 8. Workflow: добавить новый тип (разработка)
 
-Когда UI нельзя выразить 13 существующими типами:
+Когда UI нельзя выразить существующими типами:
 
 1. Класс в `app/lessons/exercises/<name>_exercise.py` → `ExerciseSchema` (`schema`, `fill_default`).
 2. Экспорт в `app/lessons/exercises/__init__.py`.
@@ -567,6 +586,7 @@ pk **24** в фикстуре отсутствует.
 Предложение / текст              → FillBlankText      [6*:on] или [6*:on{olen}]
 Ячейка таблицы                   → FillBlankTable     [7*:vanha kana]  /  {span}
 Тест с вариантами                → FillGapWithChoice  [*4:Kozlovalla]
+Сплошной текст + слоты + банк    → FillTextSlots      [*6:tuuli] + variants
 Пары слово↔слово                 → MatchPair
 Пары слово↔несколько             → MatchPairMultiple
 Имя/лексема → предложение        → MatchPairSentenceSlot

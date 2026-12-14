@@ -1,0 +1,301 @@
+<template>
+  <div class="fill-text-slots-exercise">
+    <h5 v-if="data.title" class="exercise-title mb-3">
+      {{ data.title }}
+    </h5>
+
+    <div class="passage question-text mb-2">
+      <template v-for="(part, partIndex) in textParts" :key="partIndex">
+        <span v-if="!part.isGap">{{ part.text }}</span>
+        <span
+          v-else
+          class="inline-slot-wrap position-relative input-wrapper"
+          @click="selectGap(part.gapIndex)"
+        >
+          <span
+            class="slot-box position-relative"
+            :style="{ minWidth: `${Math.max(part.width, 3) * 0.55}em` }"
+          >
+            <span
+              class="pair-slot bg-light form-control"
+              :class="{ 'slot-active': selectedGapIndex === part.gapIndex }"
+              :style="{ color: slotColor(part.gapIndex) }"
+            >
+              {{ gapAnswers[part.gapIndex] || '\u00a0' }}
+            </span>
+            <div
+              v-if="isShowHints && hintForField[part.gapIndex]"
+              class="hint-overlay"
+            >
+              {{ correctAnswers[part.gapIndex].join(' / ') }}
+            </div>
+          </span>
+          <button
+            class="btn btn-link btn-clear btn-sm"
+            :class="{
+              'text-black': !!gapAnswers[part.gapIndex],
+              'text-secondary': !gapAnswers[part.gapIndex]
+            }"
+            :disabled="!gapAnswers[part.gapIndex]"
+            @click.stop="clearSlot(part.gapIndex)"
+          >
+            <font-awesome-icon :icon="['fas', 'delete-left']" />
+          </button>
+          <span
+            v-if="results[part.gapIndex] !== undefined"
+            class="position-absolute result-icon"
+            aria-hidden="true"
+          >
+            <font-awesome-icon
+              :icon="results[part.gapIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
+              :class="results[part.gapIndex] ? 'text-success' : 'text-danger'"
+            />
+          </span>
+        </span>
+      </template>
+    </div>
+
+    <div v-if="afterWordHtml" class="afterwords-section">
+      <div v-html="afterWordHtml"></div>
+    </div>
+
+    <div class="divider mt-1">
+      <hr />
+    </div>
+
+    <div class="pairs-container fixed-height mt-3">
+      <button
+        v-for="(variant, index) in shuffledVariants"
+        :key="index"
+        class="btn btn-outline-secondary btn-sm pair-button"
+        :disabled="isVariantUsed(variant)"
+        @click="selectVariant(variant)"
+      >
+        {{ variant }}
+      </button>
+    </div>
+
+    <div class="d-flex justify-content-end mt-2">
+      <div v-if="hasCheck" class="btn-group">
+        <HintButton @show-hint="toggleShowHints" />
+        <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
+          <font-awesome-icon :icon="['fas', 'spell-check']" />
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import HintButton from '@/components/ui/HintButtonComponent.vue';
+import { confettiMixin } from '@/mixins/confettiMixin.js';
+
+const GAP_SPLIT_RE = /(\[\*\d+:[^\]]+\])/;
+const GAP_PARSE_RE = /\[\*(\d+):([^\]]+)\]/;
+
+export default {
+  name: 'FillTextSlotsExercise',
+  mixins: [confettiMixin],
+  components: { HintButton },
+  props: {
+    data: {
+      type: Object,
+      required: true,
+    },
+    hasCheck: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  data() {
+    const gapCount = (this.data.text.match(/\[\*\d+:[^\]]+\]/g) || []).length;
+    return {
+      selectedGapIndex: 0,
+      gapAnswers: Array(gapCount).fill(''),
+      shuffledVariants: [],
+      results: [],
+      isShowHints: false,
+      hintForField: [],
+    };
+  },
+  computed: {
+    afterWordHtml() {
+      return this.data.afterWord || null;
+    },
+    textParts() {
+      const parts = this.data.text.split(GAP_SPLIT_RE).filter(Boolean);
+      let gapIndex = 0;
+      return parts.map((part) => {
+        const match = part.match(GAP_PARSE_RE);
+        if (match) {
+          const item = {
+            isGap: true,
+            gapIndex,
+            width: parseInt(match[1], 10) || 4,
+            text: part,
+          };
+          gapIndex += 1;
+          return item;
+        }
+        return { isGap: false, text: part };
+      });
+    },
+    correctAnswers() {
+      const answers = [];
+      const re = /\[\*\d+:([^\]]+)\]/g;
+      let match;
+      while ((match = re.exec(this.data.text)) !== null) {
+        answers.push(match[1].split('|'));
+      }
+      return answers;
+    },
+  },
+  created() {
+    this.shuffledVariants = this.shuffleArray([...(this.data.variants || [])]);
+    this.hintForField = Array(this.correctAnswers.length).fill(false);
+  },
+  methods: {
+    shuffleArray(array) {
+      const shuffled = array.slice();
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    },
+    slotColor(gapIndex) {
+      if (this.results[gapIndex] === undefined) return 'black';
+      return this.results[gapIndex] ? 'green' : 'red';
+    },
+    selectGap(gapIndex) {
+      this.selectedGapIndex = gapIndex;
+      this.resetResults();
+    },
+    clearSlot(gapIndex) {
+      const next = this.gapAnswers.slice();
+      next[gapIndex] = '';
+      this.gapAnswers = next;
+      this.selectedGapIndex = gapIndex;
+      this.resetResults();
+    },
+    isVariantUsed(variant) {
+      const idx = this.gapAnswers.indexOf(variant);
+      return idx !== -1 && idx !== this.selectedGapIndex;
+    },
+    selectVariant(variant) {
+      if (this.selectedGapIndex === null || this.selectedGapIndex === undefined) return;
+      if (this.isVariantUsed(variant)) return;
+      const next = this.gapAnswers.slice();
+      next[this.selectedGapIndex] = variant;
+      this.gapAnswers = next;
+      this.resetResults();
+
+      let nextEmpty = next.findIndex((a, i) => i > this.selectedGapIndex && a === '');
+      if (nextEmpty === -1) nextEmpty = next.findIndex((a) => a === '');
+      if (nextEmpty !== -1) this.selectedGapIndex = nextEmpty;
+    },
+    resetResults() {
+      this.results = [];
+    },
+    toggleShowHints(show) {
+      this.isShowHints = show;
+      this.hintForField = Array(this.correctAnswers.length).fill(!!show);
+    },
+    checkAnswers() {
+      this.results = this.correctAnswers.map((correct, index) =>
+        correct.includes(this.gapAnswers[index])
+      );
+      if (this.results.length && this.results.every(Boolean)) {
+        this.launchConfetti();
+      }
+    },
+  },
+};
+</script>
+
+<style scoped>
+.question-text {
+  font-size: 1.125em;
+  line-height: 2;
+}
+
+.inline-slot-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.35em 0 0.15em;
+  position: relative;
+}
+
+.slot-box {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.9em;
+}
+
+.pair-slot {
+  border: 1px dashed #ddd !important;
+  padding: 0.15rem 0.45rem;
+  text-align: center;
+  display: block;
+  width: 100%;
+  min-height: 1.75em;
+  line-height: 1.4;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.slot-active {
+  border-color: #007bff !important;
+  background-color: #e9f5ff !important;
+}
+
+.btn-clear {
+  padding: 0 0.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pairs-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.pairs-container.fixed-height {
+  min-height: 2.5em;
+  align-items: flex-start;
+}
+
+.pair-button {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 100%;
+}
+
+.result-icon {
+  width: 1em;
+  top: 50%;
+  right: 1.2em;
+  transform: translateY(-50%);
+  z-index: 3;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Hint covers the slot box itself (MatchPair-style) */
+.slot-box .hint-overlay {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: calc(100% - 2px);
+  line-height: 1.6;
+  z-index: 10;
+}
+</style>

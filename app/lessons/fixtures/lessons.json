@@ -11971,5 +11971,55 @@
       "object_id": 226,
       "code": "14.4"
     }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 227,
+    "fields": {
+      "lesson": 14,
+      "number": 7,
+      "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Liziä tekstah šanat.</strong></span></p>\n\n<h4 style=\"text-align: center;\"><strong>Ukonjyry</strong></h4>",
+      "tags": [
+        11,
+        13
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 173,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/be5eca48-23e1-4dc2-946c-d64b4690b5fa.mp3",
+      "content_type": 14,
+      "object_id": 227,
+      "code": "14.5"
+    }
+  },
+  {
+    "model": "lessons.exercise",
+    "pk": 65,
+    "fields": {
+      "module": 227,
+      "exercise_type": "FillTextSlots",
+      "data": {
+        "text": "Lapšet oldih jovella ongittamašša kalua. Nouzi kova [*6:tuuli]. Kekšimättä [*8:pimeni]. Lapšet kačahettih [*8:taivahah]. Šielä oli šuuri mušta [*10:vihmapilvi]. Jo räisytti [*6:tulda]. Kodvazin jälgeh kuulu [*8:ukonjyry]. Pellon piällä nägy reunakkeh kerdah kakši korgieda [*12:ukonvemmeldä]. Kaikki [*6:linnut] peitiäčettih, vain [*10:piäkšyzet] lenneldih alahakkali. Šidä rubei [*8:vihmumah]. Lapšet lähettih hyppiämäh kodih. Kuni hyö tuldih, läbi [*10:kaššuttih].",
+        "variants": [
+          "vihmapilvi",
+          "linnut",
+          "ukonjyry",
+          "kaššuttih",
+          "vihmumah",
+          "taivahah",
+          "tuuli",
+          "ukonvemmeldä",
+          "piäkšyzet",
+          "tulda",
+          "pimeni"
+        ],
+        "afterWord": "<p style=\"text-align: right; margin-bottom: 0;\"><em><span style=\"font-size:1em;\">Armaš šana -kniigašta</span></em></p>"
+      },
+      "has_answers_check": true
+    }
   }
 ]

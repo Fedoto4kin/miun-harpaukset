@@ -27,19 +27,20 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Буквы в слове (фонетика) | `FillBlank` (3) |
 | Слоги → слово | `SyllableAssembly` |
 | Тест radio/checkbox | `FillGapWithChoice` (`[*n:…]`) |
+| Сплошной текст + слоты MatchPair + банк | `FillTextSlots` (`[*n:…]` + `variants`) |
 | Собрать предложение | `SentenceAssembly` / `…Prefilled` |
 | Лексема → предложение-слот | `MatchPairSentenceSlot` (формат pk=31!) |
 | Один word → несколько pair | `MatchPairMultiple` |
 | Филворд / загадка | `FillWord` / `InteractiveHint` |
 | Рисование на фоне | `CanvasDrawing` |
 
-Каноны для копирования: Table pk 15–16; Text pk 6; MatchPair pk 54/39; FillBlank pk 2; Slot pk 31; Gap pk 22.
+Каноны для копирования: Table pk 15–16; Text pk 6; MatchPair pk 54/39; FillBlank pk 2; Slot pk 31; Gap pk 22; FillTextSlots pk 65.
 
 ## Маркеры (не смешивать)
 
 - `FillBlank`: `[**:ANSWERS]` (звёздочки = ширина; `\|` = альтернативы)
 - `FillBlankText` / `FillBlankTable`: `[n*:ANSWERS{PREFILLED}]`; в Table ещё `{TEXT}` = span
-- `FillGapWithChoice`: `[*n:ANSWERS]` (звезда **перед** числом)
+- `FillGapWithChoice` / `FillTextSlots`: `[*n:ANSWERS]` (звезда **перед** числом)
 - SentenceAssembly*: слоты в `answers` через `|`
 - Свободный пропуск без ключа: `[N*:-]` + `has_answers_check=false`
 - Мягкий знак в данных: **U+02BC `ʼ`**; альтернативы только `|`, не `/`
@@ -51,7 +52,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 - `MatchPairSentenceSlot`: писать `{variants, questions:[{pairs:[{pair, sentence}]}]}` как pk=31 — **не** копировать schema `fill_default` (там устаревший MatchPair/`word`).
 - Table: `rows`/`cols` = реальные размеры `table`; `class` — массив вроде `["table-borderless"]` (Vue `:class` также примет string).
 - Проверка ответов на клиенте; admin `data` при save по схеме не валидируется.
-- Новый pk exercise — следующий после max в фикстуре (сейчас 59; pk 24 отсутствует).
+- Новый pk exercise — следующий после max в фикстуре (сейчас 65; pk 24 отсутствует).
 
 ## Новый тип в коде
 

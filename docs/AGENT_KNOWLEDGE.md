@@ -119,6 +119,7 @@ API в основном **read-only**. Запись — через Django Admin.
 | FillBlankTable | FillBlankTableExercise | FillBlankTableExerciseComponent |
 | MatchPairSentenceSlot | MatchPairSlotsExercise | MatchPairSentenceSlotExerciseComponent |
 | FillGapWithChoice | FillGapWithChoiceExercise | FillGapWithChoiceExerciseComponent |
+| FillTextSlots | FillTextSlotsExercise | FillTextSlotsExerciseComponent |
 | FillWord | FillWordExercise | FillWordExerciseComponent |
 | CanvasDrawing | CanvasDrawingExercise | CanvasDrawingExerciseComponent |
 
