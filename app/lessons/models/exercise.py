@@ -49,10 +49,18 @@ class Exercise(models.Model):
     )
     data = models.JSONField(encoder=DjangoJSONEncoder, default=dict, blank=True)
     has_answers_check = models.BooleanField(default=True)
+    order = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        default=None,
+        verbose_name="порядок",
+        help_text="Порядок на модуле; пусто — не задан (среди пустых — по id).",
+    )
 
     class Meta:
         verbose_name = "Annanda"
         verbose_name_plural = "Annandat"
+        ordering = ["order", "id"]
 
     def __str__(self):
         return f"{self.get_exercise_type_display()}: {self.module}"
