@@ -10,8 +10,11 @@
           <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
             :class="part.type === 'text' ? 'part-text' : 'part-blank'">
             <span v-if="part.type === 'text'">{{ part.value }}</span>
-            <span v-else class="form-control input-field" disabled
-              :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
+            <template v-else>
+              <span class="form-control input-field" disabled
+                :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
+              <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
+            </template>
           </div>
         </div>
       </div>
@@ -23,25 +26,28 @@
           class="part position-relative input-wrapper"
           :class="part.type === 'text' ? 'part-text' : 'part-blank'">
           <span v-if="part.type === 'text'">{{ part.value }}</span>
-          <input v-else v-model="userAnswers[textIndex][sentenceIndex][partIndex]"
-            :ref="'inputField' + textIndex + '-' + sentenceIndex + '-' + partIndex" :style="{
-              ...inlineBlankStyle(sentence, part),
-              color: results[textIndex][sentenceIndex][partIndex] === undefined ? 'black' : results[textIndex][sentenceIndex][partIndex] ? 'green' : 'red'
-            }" class="form-control input-field" @input="handleInputChange"
-            @focus="handleFocus(textIndex, sentenceIndex, partIndex)"
-            @blur="handleBlur(textIndex, sentenceIndex, partIndex)" />
+          <template v-else>
+            <input v-model="userAnswers[textIndex][sentenceIndex][partIndex]"
+              :ref="'inputField' + textIndex + '-' + sentenceIndex + '-' + partIndex" :style="{
+                ...inlineBlankStyle(sentence, part),
+                color: results[textIndex][sentenceIndex][partIndex] === undefined ? 'black' : results[textIndex][sentenceIndex][partIndex] ? 'green' : 'red'
+              }" class="form-control input-field" @input="handleInputChange"
+              @focus="handleFocus(textIndex, sentenceIndex, partIndex)"
+              @blur="handleBlur(textIndex, sentenceIndex, partIndex)" />
+            <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
 
-          <!-- Подсказка поверх поля ввода -->
-          <div v-if="isShowHints && hintForField[textIndex]?.[sentenceIndex]?.[partIndex]" class="hint-overlay"
-            :style="inlineBlankStyle(sentence, part)">
-            {{ part.correctAnswers.join(', ') }}
-          </div>
+            <!-- Подсказка поверх поля ввода -->
+            <div v-if="isShowHints && hintForField[textIndex]?.[sentenceIndex]?.[partIndex]" class="hint-overlay"
+              :style="inlineBlankStyle(sentence, part)">
+              {{ part.correctAnswers.join(', ') }}
+            </div>
 
-          <span v-if="results[textIndex][sentenceIndex][partIndex] !== undefined" class="position-absolute result-icon">
-            <font-awesome-icon
-              :icon="results[textIndex][sentenceIndex][partIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
-              :class="results[textIndex][sentenceIndex][partIndex] ? 'text-success' : 'text-danger'" />
-          </span>
+            <span v-if="results[textIndex][sentenceIndex][partIndex] !== undefined" class="position-absolute result-icon">
+              <font-awesome-icon
+                :icon="results[textIndex][sentenceIndex][partIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
+                :class="results[textIndex][sentenceIndex][partIndex] ? 'text-success' : 'text-danger'" />
+            </span>
+          </template>
         </div>
       </div>
     </div>
@@ -153,6 +159,7 @@ export default {
             placeholderLength: Number(match[1]) + 2,
             correctAnswers: match[2].split('|'),
             prefilledValue: prefilledValue,
+            trailing: '',
           });
           lastIndex = match.index + match[0].length;
         }
@@ -162,8 +169,33 @@ export default {
             value: sentence.slice(lastIndex),
           });
         }
-        return parts;
+        return this.glueTrailingPunctuation(parts);
       });
+    },
+    // Запятая/точка после input — отдельный flex-item и уезжает на новую строку; клеим к blank.
+    glueTrailingPunctuation(parts) {
+      const glued = [];
+      const punctRe = /^([,.;:!?…]+)(\s*)/;
+      for (const part of parts) {
+        if (
+          part.type === 'text'
+          && glued.length
+          && glued[glued.length - 1].type === 'blank'
+        ) {
+          const m = part.value.match(punctRe);
+          if (m) {
+            const prev = glued[glued.length - 1];
+            prev.trailing = (prev.trailing || '') + m[1] + m[2];
+            const rest = part.value.slice(m[0].length);
+            if (rest) {
+              glued.push({ type: 'text', value: rest });
+            }
+            continue;
+          }
+        }
+        glued.push(part);
+      }
+      return glued;
     },
     parseData() {
       this.userAnswers = this.parsedTexts.map((textObj) =>
@@ -322,11 +354,24 @@ export default {
   padding-right: 0.5rem;
 }
 
+.sentence-row--inline .part-blank {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
 .sentence-row--inline .input-field {
   display: inline-block;
   width: auto;
   min-width: 40px;
-  margin: 0 0.2em;
+  margin: 0 0.15em 0 0.2em;
+}
+
+.blank-trailing {
+  flex: 0 0 auto;
+  white-space: pre;
 }
 
 .sentence-row--pair {

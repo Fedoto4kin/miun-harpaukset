@@ -10694,5 +10694,63 @@
                 11
             ]
         }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 206,
+        "fields": {
+            "lesson": 12,
+            "number": 9,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane aziešanat oigieh muodoh, kuundele šanelenda.</strong></span></p>\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Smirnovin päivä</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 60,
+        "fields": {
+            "module": 206,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Ruadopäivinä myö [10*:noužemma{noušša}] aivokkazeh, šeiččimen čuasun aigah, [12*:peziečemmä{peziečie}], [13*:šuoriečemma{šuoriečie}]. Jyrgi da Kirʼu [8*:männäh{männä}] tanhuoh. Muatko [10*:varuštau{varuštua}] huomnešpalua. Mie [10*:noššatan{noššattua}] lapšet, [7*:autan{auttua}] Arsʼolla čistie hambahat da šuoriečie, [12*:šuvittelen{šuvitella}] Olʼon piädä. Huomnešpalan šyödyöh mie tyttärenke [7*:mänen{männä}] jalgazin školah, žentän kuin [6*:ruan{ruadua}] šielä opaštajana, a Olʼo [9*:opaštuu{opaštuo}] enžimäzeššä kluassašša. Jyrgi da Kirʼu mašinalla [10*:šuatetah{šuattua}] Arsʼon lapšinpäiväkodih. Ruaduasʼsʼa myö [10*:tiijämmä{tiediä}], što hänellä šielä on hyvä: hänenke [9*:kizatah{kizata}], händä [9*:kačotah{kaččuo}], aijalleh [10*:šyötetäh{šyöttiä}] da muata [8*:pannah{panna}]. Päiväkoista mužikat [8*:ajetah{ajua}] ruavolla."
+                        ]
+                    },
+                    {
+                        "text": [
+                            "Mie da Olʼo [15*:murginoičemma{murginoija}] školašša puolenpäivän aigah, šielä on hyvä šyöndäpaikka da keittäjät [12*:varuššetah{varuštua}] ylen magieda šyömistä. Buabo [7*:tulou{tulla}] školah Olʼuo vaš 14 čuasun aigah da hyö [8*:männäh{männä}] kodih. Koissa Olʼo [12*:muuttuačou{muuttuačie}], [6*:juou{juuva}] čuajuo, [8*:luadiu{luadie}] kaikki kodiruavot da žen jälgeh [8*:lähtöy{lähtie}] gulʼaimah pihalla. Urokat školašša [7*:ollah{olla}] 15 čuasuh šuat, ka miula on vielä kaikenmuosʼtʼa ruaduo 17 čuasuh šuat. Ruavon jälgeh mie [7*:mänen{männä}] päiväkodih Arsʼuo vaš da yheššä myö [9*:lähemmä{lähtie}] kodih. Matalla myö [9*:kävymmä{käyvä}] laukkah da [9*:oššamma{oštua}] šyömistä."
+                        ]
+                    },
+                    {
+                        "text": [
+                            "Jyrgi da Kirʼu [14*:myöštiäčetäh{myöštiäčie}] kodih 18 čuasun aigah da [8*:ruatah{ruadua}] tanhuošša. Myö, naizet, [12*:varuššamma{varuštua}] šyömistä. Myö [14*:illasʼsʼamma{illasʼtʼua}] 19 čuasun aigah, žen jälgeh mie da Olʼo [9*:pežemmä{peššä}] aštiet, Jyrgi [8*:kizuau{kizata}] Arsʼonke, buatʼko [8*:kaččou{kaččuo}] televiizorua, a muatko [9*:nieglou{niegluo}] meilä varoin noskazie ali alazie, Kirʼu [7*:istuu{istuo}] internetašša. 21 čuasun aigah mie [7*:autan{auttua}] lapšilla peziečie da riiččiečie, Jyrgi [7*:lugou{lugie}] heilä šuarnoida. Lähellä 22 čuasuo myö [13*:laškiečemma{laškiečie}] muata."
+                        ]
+                    },
+                    {
+                        "text": [
+                            "Joudupäivinä myö [8*:olemma{olla}] läbi päivät lapšinke: [11*:čurajamma{čurata}] velospetoilla, konʼkilla ali šukšiloilla, [10*:kizuamma{kizata}] miäččyh, [11*:kävelemmä{kävellä}] gostissa Mikulʼnʼalla, miun vanhemmin luona. Šuovattana [13*:kylbiečemmä{kylbiečie}] kylyššä."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 155,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/12/63058f62-0d8b-4773-81da-0d3bdafd4d90.mp3",
+            "content_type": 14,
+            "object_id": 206,
+            "code": "12.6"
+        }
     }
 ]
