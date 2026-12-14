@@ -4,11 +4,13 @@
       <div class="content-container">
         <div class="table-responsive" v-html="html_content"></div>
         <div v-if="exercises && exercises.length > 0" class="exercise-container mt-2">
-          <ExerciseFactory 
-            v-for="(exercise, index) in exercises" 
-            :key="index" 
-            :exercise="exercise" 
-          />
+          <div
+            v-for="(exercise, index) in exercises"
+            :key="index"
+            class="exercise-block"
+          >
+            <ExerciseFactory :exercise="exercise" />
+          </div>
         </div>
         <GrammarCommentsComponent 
           v-if="grammar_comment"
@@ -54,6 +56,9 @@ export default {
 
 .exercise-container {
   width: 97%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 @media (max-width: 600px) {

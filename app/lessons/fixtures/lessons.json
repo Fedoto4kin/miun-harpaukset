@@ -3211,7 +3211,8 @@
           }
         ]
       },
-      "has_answers_check": true
+      "has_answers_check": true,
+      "order": 2
     }
   },
   {
@@ -3265,7 +3266,8 @@
           }
         ]
       },
-      "has_answers_check": true
+      "has_answers_check": true,
+      "order": 1
     }
   },
   {

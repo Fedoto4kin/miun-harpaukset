@@ -1,8 +1,6 @@
 <template>
   <div class="fill-blank-text-exercise">
-    <h5 v-if="data.title" class="exercise-title mb-3">
-      {{ data.title }}
-    </h5>
+    <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
     <div v-if="parsedExample.length" class="example-section">
       <div class="example-text">
         <div v-for="(sentence, sentenceIndex) in parsedExample" :key="'ex-' + sentenceIndex"

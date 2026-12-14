@@ -29,7 +29,7 @@ class TagSerializer(serializers.ModelSerializer):
 class ExerciseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Exercise
-        fields = ["id", "exercise_type", "data", "has_answers_check"]
+        fields = ["id", "exercise_type", "data", "has_answers_check", "order"]
 
 
 class GrammarCommentSerializer(serializers.ModelSerializer):

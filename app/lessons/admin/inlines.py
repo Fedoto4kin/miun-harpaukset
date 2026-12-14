@@ -44,7 +44,7 @@ class ExerciseInline(NestedStackedInline):
     form = ExerciseForm
     # classes = ('collapse',)
     extra = 0
-    fields = ("exercise_type", "data", "has_answers_check")
+    fields = ("order", "exercise_type", "data", "has_answers_check")
 
 
 class ModuleInline(NestedStackedInline):
