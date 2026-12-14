@@ -2,36 +2,43 @@
     <div class="interactive-hint-exercise" :class="rootClass">
         <div v-for="(question, index) in data.questions" :key="index" class="hint-question mb-3">
             <div class="question-content">
-                <div class="text-with-hint position-relative d-inline-flex align-items-center">
-                    <div class="question-text position-relative">
-                        {{ question.text }}
-                        <!-- обычный layout (загадки 8.12 и т.п.): ключ поверх текста вопроса -->
-                        <div
-                            v-if="!isFullLayout && activeHintIndex === index"
-                            class="hint-overlay hint-left"
-                        >
-                            {{ question.answer }}
-                        </div>
+                <div v-if="isFullLayout" class="hint-lemma-cell">
+                    <span class="hint-width-sizer" aria-hidden="true">{{ widestAnswer }}</span>
+                    <div class="text-with-hint">
+                        <div class="question-text">{{ question.text }}</div>
+                    </div>
+                    <div
+                        v-if="activeHintIndex === index"
+                        class="hint-overlay hint-row-overlay"
+                    >
+                        {{ question.answer }}
                     </div>
                 </div>
+
+                <template v-else>
+                    <div class="text-with-hint position-relative d-inline-flex align-items-center">
+                        <div class="question-text position-relative">
+                            {{ question.text }}
+                            <div
+                                v-if="activeHintIndex === index"
+                                class="hint-overlay hint-left"
+                            >
+                                {{ question.answer }}
+                            </div>
+                        </div>
+                    </div>
+                </template>
 
                 <button
                     v-if="question.hint_button !== false"
                     type="button"
-                    class="btn border-dark ms-2 flex-shrink-0 hint-key-btn"
+                    class="btn border-dark flex-shrink-0 hint-key-btn"
                     :class="activeHintIndex === index ? 'btn-secondary' : 'btn-light'"
                     title="Jiävi otvietat"
                     @click="toggleHint(index)"
                 >
                     <font-awesome-icon :icon="['fas', 'key']" />
                 </button>
-                <!-- layout=full: внутри content (после padding ряда), как отступ у 8.12 -->
-                <div
-                    v-if="isFullLayout && activeHintIndex === index"
-                    class="hint-overlay hint-row-overlay"
-                >
-                    {{ question.answer }}
-                </div>
             </div>
         </div>
         <div v-if="data.afterWord" class="after-word mt-3" v-html="data.afterWord"></div>
@@ -66,6 +73,13 @@ export default {
                 'hint-layout-full': this.isFullLayout,
             };
         },
+        widestAnswer() {
+            const questions = (this.data && this.data.questions) || [];
+            return questions.reduce((best, q) => {
+                const a = (q && q.answer) || '';
+                return a.length > best.length ? a : best;
+            }, '');
+        },
     },
     watch: {
         activeHintIndex(index) {
@@ -85,7 +99,6 @@ export default {
         },
         ensureOutsideClickListener() {
             if (this.outsideClickListener) return;
-            // после текущего клика по кнопке, иначе сразу закроется
             setTimeout(() => {
                 this.outsideClickListener = (e) => {
                     if (e.target.closest && e.target.closest('.hint-key-btn')) {
@@ -162,53 +175,79 @@ export default {
 }
 
 /*
- * layout=full: лемма слева, кнопка справа;
- * жёлтый оверлей — на всю полосу до кнопки.
+ * layout=full: у левого края; ширина по самому длинному ключу;
+ * лемма слева, кнопка сразу справа от полосы; без центрирования страницы.
  */
+.hint-layout-full {
+    text-align: left;
+}
+
 .hint-layout-full .hint-question {
-    width: 100%;
-    min-height: 2.375rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: auto;
+    box-sizing: border-box;
 }
 
 .hint-layout-full .question-content {
-    position: relative;
     flex-wrap: nowrap;
+    justify-content: flex-start;
     align-items: center;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.5rem;
+}
+
+.hint-layout-full .hint-lemma-cell {
+    display: grid;
+    grid-template-columns: max-content;
+    grid-template-rows: auto;
+    align-items: center;
+    justify-items: start;
+    position: relative;
     min-height: 2.375rem;
+    box-sizing: border-box;
+}
+
+.hint-layout-full .hint-width-sizer {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    font-size: 1em;
+    line-height: 1.2;
+    padding: 0 0.5em;
 }
 
 .hint-layout-full .text-with-hint {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.hint-layout-full .question-content .hint-key-btn {
-    position: relative;
-    z-index: 2;
-    margin-left: auto;
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: center;
+    z-index: 0;
+    padding: 0 0.5em;
 }
 
 .hint-layout-full .hint-row-overlay {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 3rem;
-    width: auto;
-    height: auto;
-    min-height: 2.375rem;
+    grid-area: 1 / 1;
+    justify-self: stretch;
+    align-self: stretch;
+    z-index: 1;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     text-align: left;
     padding: 0 0.5em;
     font-size: 1em;
     line-height: 1.2;
-    z-index: 1;
     box-sizing: border-box;
     background-color: #fff3cd;
+}
+
+.hint-layout-full .hint-key-btn {
+    margin: 0;
+    position: relative;
+    z-index: 2;
 }
 </style>
