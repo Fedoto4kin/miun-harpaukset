@@ -171,7 +171,7 @@ export default {
   border: 1px solid #dee2e6;
   border-radius: 0.25rem;
   background: #fff;
-  cursor: crosshair;
+  cursor: url('@/assets/img/cursor-pen.svg') 3 21, crosshair;
   touch-action: none;
 }
 
