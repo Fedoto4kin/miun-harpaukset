@@ -1,4 +1,5 @@
 # exercises/__init__.py
+from .canvas_drawing_exercise import CanvasDrawingExercise
 from .contracts import ExerciseSchema
 from .fill_blank_exercise import FillBlankExercise
 from .fill_blank_table_exercise import FillBlankTableExercise
@@ -14,6 +15,7 @@ from .sentence_assembly_simple_exercise import SentenceAssemblySimpleExercise
 from .syllable_assembly_exercise import SyllableAssemblyExercise
 
 __all__ = [
+    "CanvasDrawingExercise",
     "ExerciseSchema",
     "FillBlankExercise",
     "FillBlankTableExercise",

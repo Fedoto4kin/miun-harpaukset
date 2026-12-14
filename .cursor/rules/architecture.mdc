@@ -44,4 +44,5 @@ alwaysApply: true
 - Client: `client/README.md`
 - Бэклог: `backlog.md`
 - Морфология / сложения: `.cursor/rules/lexicon-morphology.mdc`, `app/lexicon/compound_split.md`
+- Уроки: HTML `docs/LESSON_HTML_STYLE_GUIDE.md`, задания `docs/LESSON_EXERCISE_GUIDE.md`, заливка по книге `docs/LESSON_FILL_FROM_BOOK.md`
 - Расширенная база знаний: `docs/AGENT_KNOWLEDGE.md`

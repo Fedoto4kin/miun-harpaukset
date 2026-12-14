@@ -1,0 +1,58 @@
+---
+description: Гайд по оформлению и добавлению заданий Annanda (Exercise.data + типы); приоритет — добавление через Cursor
+globs: app/lessons/fixtures/lessons.json,app/lessons/exercises/**/*.py,app/lessons/models/exercise.py,client/src/components/lessons/exercises/**/*
+alwaysApply: false
+---
+
+# Задания уроков (Annanda)
+
+Полный гайд (выбор типа по книге, маркеры, каноны pk, workflow Cursor, новый тип): `docs/LESSON_EXERCISE_GUIDE.md`.
+Чеклист только для нового типа в коде: `.cursor/rules/exercises.mdc`.
+HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
+
+## Разделение ролей
+
+- **`Module.html_content`** — формулировка задания (инструкция `1.25em` + `margin-left: 40px`), банк слов, картинки.
+- **`Exercise`** — `exercise_type` + JSON `data` + `has_answers_check`.
+- **Теги** `write` / `task` / `game` / `test` — жанр; `listen` / `key` — авто по speech / `has_answers_check` (signals).
+- Не каждое задание из книги = Exercise: свободный/устный ответ → HTML-only модуль.
+
+## Выбор типа (частота L1–12)
+
+| Жест | Тип |
+|---|---|
+| Таблица с пропусками | `FillBlankTable` (21) |
+| Текст/предложения с пропусками | `FillBlankText` (16) |
+| Пары A↔B | `MatchPair` (7) |
+| Буквы в слове (фонетика) | `FillBlank` (3) |
+| Слоги → слово | `SyllableAssembly` |
+| Тест radio/checkbox | `FillGapWithChoice` (`[*n:…]`) |
+| Собрать предложение | `SentenceAssembly` / `…Prefilled` |
+| Лексема → предложение-слот | `MatchPairSentenceSlot` (формат pk=31!) |
+| Один word → несколько pair | `MatchPairMultiple` |
+| Филворд / загадка | `FillWord` / `InteractiveHint` |
+| Рисование на фоне | `CanvasDrawing` |
+
+Каноны для копирования: Table pk 15–16; Text pk 6; MatchPair pk 54/39; FillBlank pk 2; Slot pk 31; Gap pk 22.
+
+## Маркеры (не смешивать)
+
+- `FillBlank`: `[**:ANSWERS]` (звёздочки = ширина; `\|` = альтернативы)
+- `FillBlankText` / `FillBlankTable`: `[n*:ANSWERS{PREFILLED}]`; в Table ещё `{TEXT}` = span
+- `FillGapWithChoice`: `[*n:ANSWERS]` (звезда **перед** числом)
+- SentenceAssembly*: слоты в `answers` через `|`
+- Свободный пропуск без ключа: `[N*:-]` + `has_answers_check=false`
+- Мягкий знак в данных: **U+02BC `ʼ`**; альтернативы только `|`, не `/`
+
+## Инварианты при правке/добавлении
+
+- Строка `exercise_type` = enum = `case` в `ExerciseFabricComponent.vue`.
+- Не менять форму JSON существующего типа без миграции всего контента.
+- `MatchPairSentenceSlot`: писать `{variants, questions:[{pairs:[{pair, sentence}]}]}` как pk=31 — **не** копировать schema `fill_default` (там устаревший MatchPair/`word`).
+- Table: `rows`/`cols` = реальные размеры `table`; `class` — массив вроде `["table-borderless"]` (Vue `:class` также примет string).
+- Проверка ответов на клиенте; admin `data` при save по схеме не валидируется.
+- Новый pk exercise — следующий после max в фикстуре (сейчас 59; pk 24 отсутствует).
+
+## Новый тип в коде
+
+Схема → `__init__.py` → `ExerciseType` → `type_to_schema_class` → Vue variant + fabric `case` → миграция choices → тест `fill_default`/`validate` → обновить `docs/LESSON_EXERCISE_GUIDE.md`.

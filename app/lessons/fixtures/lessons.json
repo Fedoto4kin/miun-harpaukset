@@ -6010,6 +6010,35 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 59,
+        "fields": {
+            "module": 205,
+            "exercise_type": "CanvasDrawing",
+            "data": {
+                "items": [
+                    {
+                        "image": "/media/uploads/2026/12/14/resized_01_4.png",
+                        "caption": "puoliyhekšän"
+                    },
+                    {
+                        "image": "/media/uploads/2026/12/14/resized_01_4.png",
+                        "caption": "viizi minuuttua yhettätoista"
+                    },
+                    {
+                        "image": "/media/uploads/2026/12/14/resized_01_4.png",
+                        "caption": "kakšikymmendä minuuttua viideh"
+                    },
+                    {
+                        "image": "/media/uploads/2026/12/14/resized_01_4.png",
+                        "caption": "viizitoista minuuttua nellättä"
+                    }
+                ]
+            },
+            "has_answers_check": false
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -10651,6 +10680,18 @@
             "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>&Scaron;ano, &auml;ij&auml;go aigua on.</strong></span></p>\r\n\r\n<table border=\"0\" cellpadding=\"1\" cellspacing=\"1\" class=\"table table-borderless\" style=\"width:500px;\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/19/resized_01_1.png\" style=\"width: 124px; height: 120px;\" /></td>\r\n\t\t\t<td style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/19/resized_01_2.png\" style=\"width: 124px; height: 120px;\" /></td>\r\n\t\t\t<td style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/19/resized_01_3.png\" style=\"width: 124px; height: 120px;\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center;\">6:00<br />\r\n\t\t\t7:05<br />\r\n\t\t\t8:10<br />\r\n\t\t\t9:20</td>\r\n\t\t\t<td style=\"text-align: center;\">10:25<br />\r\n\t\t\t11:30<br />\r\n\t\t\t12:35<br />\r\n\t\t\t13:40</td>\r\n\t\t\t<td style=\"text-align: center;\">14:45<br />\r\n\t\t\t15:50<br />\r\n\t\t\t16:55<br />\r\n\t\t\t17:00</td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>",
             "tags": [
                 7
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 205,
+        "fields": {
+            "lesson": 12,
+            "number": 8,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Resuiče strelkazet čuasuloih.</strong></span></p>",
+            "tags": [
+                11
             ]
         }
     }

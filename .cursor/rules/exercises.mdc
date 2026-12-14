@@ -1,12 +1,14 @@
 ---
-description: Как добавлять и менять типы упражнений
+description: Как добавлять и менять типы упражнений (код); контент/маркеры — в LESSON_EXERCISE_GUIDE
 globs: app/lessons/exercises/**/*.py,app/lessons/models/exercise.py,client/src/components/lessons/exercises/**/*
 alwaysApply: false
 ---
 
-# Система упражнений
+# Система упражнений (код)
 
 Упражнение = JSON в `Exercise.data` + `exercise_type` + опциональная проверка `has_answers_check`.
+
+**Оформление контента, маркеры, выбор типа по книге, каноны pk:** `docs/LESSON_EXERCISE_GUIDE.md` и `.cursor/rules/lesson-exercises-guide.mdc`.
 
 ## Backend (контракт)
 
@@ -31,3 +33,4 @@ alwaysApply: false
 - Строка `exercise_type` должна совпадать на бэке и во фронте
 - Не менять форму JSON существующих типов без миграции контента/фикстур
 - Проверка ответов — на клиенте; API только отдаёт `data`
+- После нового типа обновить `docs/LESSON_EXERCISE_GUIDE.md` (§3, §6) и таблицу в `docs/AGENT_KNOWLEDGE.md`

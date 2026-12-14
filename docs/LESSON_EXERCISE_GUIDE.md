@@ -1,0 +1,579 @@
+# Гайд по оформлению заданий (Annanda)
+
+Практическое руководство по интерактивным упражнениям курса **«Miun harpaukšet karielan kieleh»**: как выбрать тип, собрать `Exercise.data`, связать с HTML-подводкой модуля и (при необходимости) добавить новый тип в код.
+
+Составлено по аудиту **57** объектов `lessons.exercise` в [`app/lessons/fixtures/lessons.json`](../app/lessons/fixtures/lessons.json) (уроки 1–12; в 13–25 упражнений пока нет), схемам в [`app/lessons/exercises/`](../app/lessons/exercises/), Vue-фабрике и учебнику-источнику `Novak_Miun_harpaukset_v_petcat.pdf`.
+
+Смежные документы:
+
+- HTML подводок и тегов модулей — [`docs/LESSON_HTML_STYLE_GUIDE.md`](LESSON_HTML_STYLE_GUIDE.md)
+- Короткий чеклист нового типа — [`.cursor/rules/exercises.mdc`](../.cursor/rules/exercises.mdc)
+- Компактное правило для агента — [`.cursor/rules/lesson-exercises-guide.mdc`](../.cursor/rules/lesson-exercises-guide.mdc)
+
+---
+
+## 1. Архитектура
+
+```
+Lesson
+  └── Module (Palane)
+        ├── html_content     ← формулировка задания (CKEditor)
+        ├── tags             ← write / task / listen / key / game / test
+        ├── speeches[]       ← аудио → авто-тег listen
+        └── exercises[]      ← Annanda: exercise_type + data + has_answers_check
+              └── ExerciseFabricComponent → variants/*.vue
+```
+
+| Слой | Путь |
+|---|---|
+| Модель + enum | `app/lessons/models/exercise.py` |
+| JSON Schema | `app/lessons/exercises/*.py` (`ExerciseSchema`) |
+| Фабрика Vue | `client/src/components/lessons/exercises/ExerciseFabricComponent.vue` |
+| API | `ExerciseSerializer`: `id`, `exercise_type`, `data`, `has_answers_check` |
+
+**Инварианты:**
+
+- Строка `exercise_type` совпадает на бэке (`ExerciseType.value`), в фикстуре и в `case` фабрики.
+- Проверка ответов — **только на клиенте**; API отдаёт JSON as-is.
+- Runtime-валидации `data` при save в admin **нет** (есть `schema.validate()` и тест `test_exercise_schemas.py` на `fill_default()`).
+- Пустой `data` / `{}` при `pre_save` заполняется из `fill_default()`.
+
+Показ: после HTML модуля рендерятся все `exercises` модуля (`ModuleContentComponent`). Порядок — по PK / порядку создания (явного `ordering` у Exercise нет). На одном модуле может быть несколько Annanda (эталон: L9 #2, module 156 → pk 39 + 40).
+
+---
+
+## 2. Роли: HTML, теги, JSON
+
+| Что | Где | Зачем |
+|---|---|---|
+| Формулировка («Täyttä…», «Yhtyä…») | `Module.html_content` | Инструкция ученику; оформление — HTML-гайд (`1.25em` + `margin-left: 40px`) |
+| Жанр блока | `Module.tags` | Иконки в UI: `write`, `task`, `listen`, `key`, `game`, `test` |
+| Интерактив + ключ | `Exercise.data` | Пропуски, пары, слоты, поле филворда |
+| Кнопка «проверить» / ключ | `has_answers_check` | См. §4; тег `key` ставится сигналом автоматически |
+
+**Не всё задание из книги = Exercise.** ~26 модулей с тегами `task`/`write`/`game`/`test` **без** `Exercise` — свободный ответ, устно, «посмотри на картинку». Для таких достаточно HTML + тегов.
+
+Типичные комбо на модулях с exercise:
+
+| Комбо | Смысл |
+|---|---|
+| `write` + `listen` + `key` | Письменное с проверкой и аудио |
+| `task` + `listen` + `key` | Задание/вопросы с проверкой |
+| `test` + `listen` + `key` | Тест с выбором (`FillGapWithChoice`) |
+| `game` | Игра (`FillWord`, `InteractiveHint`, часть MatchPair) |
+| `write` без `key` | Свободный ввод (`has_answers_check=False`) |
+
+Теги `listen` и `key` в admin скрыты виджетом и **пересчитываются сигналами** (`app/lessons/signals.py`):
+
+- `listen` — если у модуля есть `LessonSpeech`
+- `key` — если есть хотя бы один `Exercise` с `has_answers_check=True`
+
+Не проставляйте их вручную в фикстуре «наугад» — при следующем save через admin они перезапишутся. В dump/loaddata сигналы с `raw=True` пропускаются, поэтому в фикстуре теги уже сохранены как снимок.
+
+---
+
+## 3. Выбор типа по заданию из книги
+
+Источник: учебник Новак. Сначала определите **педагогический жест**, потом тип:
+
+| Задание в книге / методике | Тип | Частота в L1–12 |
+|---|---|---:|
+| Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 21 |
+| Предложения / текст с пропусками | **FillBlankText** | 16 |
+| Сопоставить пары (антонимы, перевод, «слово↔слово») | **MatchPair** | 7 |
+| Вставить буквы/дифтонги в слово (ранние уроки) | **FillBlank** | 3 |
+| Собрать слово из слогов | **SyllableAssembly** | 2 |
+| Тест: верно/неверно или выбор из вариантов | **FillGapWithChoice** | 2 |
+| Собрать предложение из групп слов | **SentenceAssembly** | 1 |
+| То же, но часть слотов уже заполнена + пример | **SentenceAssemblyPrefilled** | 1 |
+| Подставить имя/лексему в предложение-слот | **MatchPairSentenceSlot** | 1 |
+| Один признак → несколько голов (или наоборот) | **MatchPairMultiple** | 1 |
+| Филворд | **FillWord** | 1 |
+| Загадка / ответ по кнопке-подсказке | **InteractiveHint** | 1 |
+| Рисование на фоне (циферблаты и т.п.) | **CanvasDrawing** | 1 |
+| Только обсуждение / свободный ответ / устно | HTML-only модуль | — |
+
+Правила отбора:
+
+1. **Таблица с ячейками** → `FillBlankTable`, даже если в книге это «список в две колонки».
+2. **Связный текст / нумерованные предложения** → `FillBlankText`.
+3. **Одна буква/слог внутри слова, без таблицы** (фонетика L1–2) → `FillBlank` (`[**:…]`, не `[n*:…]`).
+4. **Выбор из готовых вариантов** (в т.ч. ✓/✗) → `FillGapWithChoice` (`[*n:…]`).
+5. Не изобретайте новый тип, пока задачу закрывает существующий. Новый тип — только если UI-поведение принципиально другое (см. §8).
+
+---
+
+## 4. `has_answers_check` и проверка на клиенте
+
+| Значение | Когда |
+|---|---|
+| `true` (по умолчанию) | Есть ключ; тег `key` на модуле; confetti / кнопка проверки где поддерживается |
+| `false` | Свободный ввод, банк слов снаружи, игра без «ключа» |
+
+В фикстуре `False` у pk **13, 32, 33, 43, 56**.
+
+Как Vue использует prop `hasCheck`:
+
+| Тип | Поведение |
+|---|---|
+| FillBlankText, FillBlankTable, FillGapWithChoice | Кнопка проверки через `v-if="hasCheck"` |
+| FillBlank, SyllableAssembly | Live-проверка на вводе; кнопка не нужна |
+| MatchPair*, SentenceAssembly* | Кнопка проверки всегда (prop почти не гейтит) |
+| InteractiveHint | Подсказка по удержанию; проверки нет |
+| FillWord | Слово засчитывается при нахождении; `hasCheck` нет |
+| CanvasDrawing | Свободное рисование; `hasCheck` не используется |
+
+Для свободных пропусков без ключа в Text/Table пишите `[N*:-]` и ставьте `has_answers_check=false`.
+
+---
+
+## 5. Шпаргалка маркеров
+
+Три **разных** диалекта — не смешивать:
+
+| Паттерн | Типы | Смысл |
+|---|---|---|
+| `[**:ANSWERS]` | **FillBlank** | Число `*` = ширина поля; ответы через `\|` |
+| `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable** | `n` = ширина; `{PREFILLED}` опционально (часто «исправь форму») |
+| `[*n:ANSWERS]` | **FillGapWithChoice** | Звезда **перед** числом; правильный ответ в маркере; варианты в `variants` |
+| `{TEXT}` | **FillBlankTable** | Текст в span (не input) |
+| `A\|B\|C` в `answers` | SentenceAssembly* | Разделитель слотов |
+| `"row:col"` | FillWord `prefilledWords` | 1-based координаты ячеек |
+
+Дополнительно:
+
+- Альтернативные правильные ответы — **`|`**, не `/` (пример: `[**:ie|ua]`, `[*4:lehmiä|poččie|kanua]`).
+- Мягкий знак в ключах и текстах — канон **U+02BC `ʼ`**. FillBlankText/Table нормализуют `'’ʼ` при сравнении, но в данных пишите `ʼ`.
+- Ширина `n` / число `*`: ориентир на длину ответа (часто 4–7; встречается до 24).
+- `[N*:-]` — пустой пропуск без ключа (~30 в фикстуре).
+
+Семантика `{PREFILLED}` в Text/Table: в поле показывается значение из `{}`, а правильный ответ — то, что до `{…}`. Типичный сценарий «найди ошибку»: `[6*:on{olen}]` (показано `olen`, верно `on`). Обратный порядок в маркере — ошибка автора.
+
+---
+
+## 6. Карточки типов (схемы и каноны)
+
+Канонические pk — эталоны для копирования при добавлении через Cursor. Полный реестр pk → урок/модуль — в §9.
+
+### 6.1. FillBlankTable (21)
+
+**Когда:** падежные/числовые таблицы, «ед. ↔ мн.», колонки форм.
+
+```json
+{
+  "cols": 2,
+  "rows": 6,
+  "class": ["table-borderless"],
+  "table": [
+    [
+      {"content": "vanhat kanat [7*:vanha kana]"},
+      {"content": "puuhizet venehet [7*:puuhine veneh]"}
+    ]
+  ]
+}
+```
+
+- Канон: **pk=16** (mod 85, L5), **pk=15** (mod 84, L5).
+- `rows` / `cols` должны соответствовать `len(table)` и длине строк (в старых данных `rows` иногда занижен — для новых не повторять).
+- `class` таблицы: строка (`"table-borderless"`) или массив — Vue `:class` принимает оба; в схеме заявлен `string`, в канонах L5 — массив. Для новых предпочитайте **массив** `["table-borderless"]` как в pk 15/16.
+- Ячейка: `{ "content": "…", "class": ["table-info"]? }`.
+- HTML в `content` допустим точечно (`<mark>`, бейджи), но без нужды не усложняйте.
+
+### 6.2. FillBlankText (16)
+
+**Когда:** предложения/абзацы с пропусками.
+
+```json
+{
+  "texts": [
+    {
+      "text": [
+        "Katti [6*:on] linnašša.",
+        "Mie [6*:olen] karielane."
+      ]
+    }
+  ]
+}
+```
+
+- Канон: **pk=6** (mod 52, L3), **pk=29** (mod 132, L7).
+- Опционально: `title`, `example` (строка с тем же маркером), `afterWord` (HTML под текстом).
+- Несколько блоков в `texts[]` — отдельные группы на экране.
+- check=false + `[N*:-]`: pk 13, 43, 56.
+
+### 6.3. MatchPair (7)
+
+**Когда:** однозначное сопоставление A↔B.
+
+```json
+{
+  "title": "Taba",
+  "questions": [
+    {
+      "pairs": [
+        {"pair": "abiekaš", "word": "veššelä"},
+        {"pair": "laiska", "word": "ruadaja"}
+      ]
+    }
+  ]
+}
+```
+
+- Канон: **pk=54** (один `questions[0]` × много pairs), **pk=39** (с `title`).
+- Предпочтительный стиль: **один** question-блок со многими `pairs`. Альтернатива в фикстуре — много questions по одному pair (pk 25, 44, 50); для новых не размножайте без причины.
+- Проверка по **индексу** после shuffle UI: `pair` сопоставляется с `word` той же записи. Дубликаты `word` допустимы только если ключ однозначен по записи.
+- Два exercise на модуле: 39 + 40 (разные `title`).
+
+### 6.4. FillBlank (3)
+
+**Когда:** фонетика / вставка букв внутри слова (L1–2).
+
+```json
+[
+  {
+    "text": "ua, uo, iä, ie, yö:",
+    "order": 1,
+    "questions": [
+      {"question": "l[**:iä]vä"},
+      {"question": "n[**:ie|ua]gla"}
+    ]
+  }
+]
+```
+
+- Канон: **pk=2**, **pk=1**.
+- Корень JSON — **массив** блоков (не объект!).
+- Маркер только `[**:…]` (звёздочки, без числа впереди).
+
+### 6.5. SyllableAssembly (2)
+
+```json
+{
+  "questions": [
+    {"word": "omahine", "syllables": ["ne", "o", "hi", "ma"]}
+  ]
+}
+```
+
+- Канон: **pk=3**, **pk=5**.
+- `syllables` — перемешанный набор; эталон — склейка в `word` (case-insensitive).
+
+### 6.6. FillGapWithChoice (2)
+
+**Когда:** тест с radio/checkbox.
+
+```json
+{
+  "questions": [
+    {
+      "text": "Oksʼo Smirnova eläy [*4:Kozlovalla].",
+      "type": "radio",
+      "variants": ["Kozlovalla", "Mikulʼnʼalla", "Kagrapuussalla"]
+    },
+    {
+      "text": "Smirnovat pijetäh [*4:lehmiä|poččie|kanua].",
+      "type": "checkbox",
+      "variants": ["lehmiä", "hevostʼa", "poččie", "kanua"]
+    }
+  ]
+}
+```
+
+- Канон: **pk=22** (текст + варианты), **pk=26** (✓/✗ через `&#10003;` / `&#10007;`).
+- Маркер **`[*n:…]`** обязателен в `text` (схема с `pattern`).
+- Тег модуля обычно `test`.
+
+### 6.7. SentenceAssembly (1)
+
+```json
+{
+  "groups": [
+    {"group": 1, "words": ["Mie", "Šie"]},
+    {"group": 2, "words": ["pagizet", "elän"]},
+    {"group": 3, "words": ["Tolmačušša.", "karielakši."]}
+  ],
+  "answers": [
+    "Mie|elän|Tolmačušša.",
+    "Šie|pagizet|karielakši."
+  ],
+  "template": {"count": 6, "slots": 3}
+}
+```
+
+- Канон: **pk=8** (mod 54, L3).
+- `template.slots` = число частей в каждой строке `answers`; `count` = сколько предложений собирает ученик.
+- Все допустимые комбинации перечисляйте в `answers`.
+
+### 6.8. SentenceAssemblyPrefilled (1)
+
+Как SentenceAssembly, плюс:
+
+```json
+"template": {
+  "count": 8,
+  "slots": 4,
+  "examples": [["Buabo", "on", "muamon ali tuaton", "muamo."]],
+  "prefillers": [["Diedo", "on", "", ""]]
+}
+```
+
+- Канон: **pk=19** (mod 93, L6).
+- В `groups.words` допустим HTML (`buabo<b>n</b>`).
+- `prefillers[i][j]` — фиксированный слот (`""` = заполняет ученик).
+
+### 6.9. MatchPairSentenceSlot (1)
+
+**Фактическая форма данных** (как в pk=31 и Vue-компоненте) — **не** совпадает с `fill_default`/схемой (схема ошибочно переиспользует MatchPair с `word`):
+
+```json
+{
+  "variants": ["Nadʼo", "Sergo", "Onto", "…"],
+  "questions": [
+    {
+      "pairs": [
+        {
+          "pair": "Onto",
+          "sentence": "Hiän on Darʼun da Riigon vunukka, …"
+        }
+      ]
+    }
+  ]
+}
+```
+
+- Канон: **pk=31** (mod 138, L7).
+- `variants` — банк кнопок; `pair` — правильный ярлык для `sentence`.
+- При добавлении копируйте **фикстуру/компонент**, не `fill_default()` схемы. Долг: выровнять schema под реальный JSON (см. §10).
+
+### 6.10. MatchPairMultiple (1)
+
+Как MatchPair, но `pair` может быть **строкой или массивом** (один `word` → несколько голов):
+
+```json
+{
+  "questions": [
+    {
+      "pairs": [
+        {"pair": "piä", "word": "kiherä"},
+        {"pair": ["nenä", "tukka"], "word": "pitkä"}
+      ]
+    }
+  ]
+}
+```
+
+- Канон: **pk=35** (mod 149, L8).
+- Выбранный вариант **не** исчезает из банка (можно использовать повторно).
+
+### 6.11. FillWord (1)
+
+```json
+{
+  "field": ["rdapitčolis", "arupzekakvk", "…"],
+  "words": ["kulmat", "luomet", "…"],
+  "prefilledWords": {
+    "čolka": ["1:7", "1:8", "1:9", "2:8", "2:9"]
+  }
+}
+```
+
+- Канон: **pk=33** (mod 145, L8), обычно `has_answers_check=false`, тег `game`.
+- `field` — строки одинаковой длины (буквы поля); координаты **1-based** `row:col`.
+- `prefilledWords` опционален (уже «найденные» при старте).
+
+### 6.12. InteractiveHint (1)
+
+```json
+{
+  "questions": [
+    {
+      "text": "Kakši čikosʼtʼa reunakkeh eletäh, toine toista ei nähä.",
+      "answer": "Šilmät",
+      "hint_button": true
+    }
+  ]
+}
+```
+
+- Канон: **pk=38** (mod 153, L8).
+- Ответ показывается удержанием кнопки-подсказки; автопроверки ввода нет.
+
+### 6.13. CanvasDrawing (1)
+
+```json
+{
+  "items": [
+    {
+      "image": "/media/uploads/2026/12/14/resized_01_4.png",
+      "caption": "puoliyhekšän"
+    }
+  ]
+}
+```
+
+- Канон: **pk=59** (mod 205, L12 #8), `has_answers_check=false`, тег `write`.
+- Каждый item — canvas с фоном `image` и подписью `caption`; карандаш + очистка холста; проверки нет.
+
+---
+
+## 7. Workflow: добавить задание через Cursor
+
+Целевой сценарий — уроки 13–25 и правки L1–12.
+
+### 7.1. Контент (типовой путь)
+
+1. **Найти/создать Module** в нужном уроке (`order`, теги жанра `write`/`task`/`game`/`test`).
+2. **HTML-подводка** по [`LESSON_HTML_STYLE_GUIDE.md`](LESSON_HTML_STYLE_GUIDE.md):
+   ```html
+   <p style="margin-left: 40px;"><span style="font-size:1.25em;"><strong>Täyttä tyhjät.</strong></span></p>
+   ```
+   Банк слов, картинки, пример — в HTML; интерактив — в Exercise.
+3. **Выбрать тип** по §3; скопировать канон pk из §6 как скелет.
+4. **Собрать `data`**: UTF-8, мягкий знак `ʼ`, альтернативы через `|`, корректные маркеры для типа.
+5. **Добавить объект** `lessons.exercise` в фикстуру **или** создать через admin inline:
+   - `module` = pk модуля
+   - `exercise_type` = точная строка enum
+   - `has_answers_check` = true/false по §4
+   - `data` = JSON
+6. Новый pk — следующий свободный (сейчас max 59; pk 24 отсутствует — не переиспользовать без нужды).
+7. Если есть аудио — `LessonSpeech` на модуль (тег `listen` появится при save).
+8. Проверить в UI: `/lessons/{lessonId}/{moduleId}` — рендер, проверка, confetti, мобильная вёрстка.
+9. При деплое контента: dump/loaddata `lessons` (как для HTML), не забыть теги после admin-save.
+
+### 7.2. Чеклист автора (перед сдачей)
+
+- [ ] Тип подходит к жесту из книги (§3)
+- [ ] Маркеры из правильного диалекта (§5)
+- [ ] `has_answers_check` согласован с наличием ключа и ожиданием тега `key`
+- [ ] Мягкий знак `ʼ` (U+02BC)
+- [ ] Для Table: `rows`/`cols` = реальные размеры; без рассинхрона
+- [ ] Для SentenceAssembly*: все валидные предложения в `answers`
+- [ ] Для MatchPairSentenceSlot: формат pk=31 (`variants` + `sentence`), не fill_default
+- [ ] HTML-подводка не дублирует весь интерактив «вручную» inputs (исключение L9.14 уже зафиксировано в HTML-гайде)
+
+### 7.3. Правка существующего
+
+- Менять форму JSON существующего типа **без** миграции контента всех 57 записей нельзя.
+- Точечные правки ключей/опечаток в `data` — ок.
+- Смена `exercise_type` у живого exercise — только вместе с полной пересборкой `data` под новую схему.
+
+---
+
+## 8. Workflow: добавить новый тип (разработка)
+
+Когда UI нельзя выразить 13 существующими типами:
+
+1. Класс в `app/lessons/exercises/<name>_exercise.py` → `ExerciseSchema` (`schema`, `fill_default`).
+2. Экспорт в `app/lessons/exercises/__init__.py`.
+3. Значение в `ExerciseType` (`models/exercise.py`).
+4. Маппинг в `Exercise.get_exercise_schema_instance`.
+5. Vue-компонент в `client/src/components/lessons/exercises/variants/`.
+6. `case` в `ExerciseFabricComponent.vue` (имя = `ExerciseType.value`).
+7. Миграция `AlterField` на `exercise_type` choices.
+8. Тест: `fill_default()` проходит `validate()` (`app/lessons/tests/test_exercise_schemas.py`).
+9. Обновить этот гайд (§3, §6) и таблицу в `docs/AGENT_KNOWLEDGE.md`.
+
+Props компонента: минимум `data`; если проверка опциональна — уважать `hasCheck`.
+
+Краткий чеклист без прозы: [`.cursor/rules/exercises.mdc`](../.cursor/rules/exercises.mdc).
+
+---
+
+## 9. Реестр упражнений L1–12
+
+| pk | type | check | L | mod | # | теги (снимок) |
+|---:|------|:-----:|--:|----:|--:|------|
+| 1 | FillBlank | ✓ | 1 | 20 | 6 | write+key |
+| 2 | FillBlank | ✓ | 1 | 24 | 10 | write+key |
+| 3 | SyllableAssembly | ✓ | 1 | 22 | 8 | write+key |
+| 4 | FillBlank | ✓ | 2 | 39 | 10 | write+key |
+| 5 | SyllableAssembly | ✓ | 2 | 41 | 12 | write+key |
+| 6 | FillBlankText | ✓ | 3 | 52 | 10 | write+listen+key |
+| 7 | FillBlankText | ✓ | 3 | 53 | 11 | task+listen+key |
+| 8 | SentenceAssembly | ✓ | 3 | 54 | 12 | write+listen+key |
+| 9 | FillBlankText | ✓ | 3 | 55 | 13 | write+listen+key |
+| 10 | FillBlankText | ✓ | 4 | 71 | 12 | game+listen+key |
+| 11 | MatchPair | ✓ | 5 | 72 | 2 | write+listen+key |
+| 12 | FillBlankText | ✓ | 5 | 78 | 6 | task+listen+key |
+| 13 | FillBlankText | ✗ | 5 | 75 | 5 | write |
+| 14 | FillBlankTable | ✓ | 5 | 82 | 10 | write+listen+key |
+| 15 | FillBlankTable | ✓ | 5 | 84 | 13 | write+listen+key |
+| 16 | FillBlankTable | ✓ | 5 | 85 | 14 | write+listen+key |
+| 17 | FillBlankTable | ✓ | 5 | 86 | 15 | task+listen+key |
+| 18 | FillBlankText | ✓ | 5 | 87 | 16 | task+listen+key |
+| 19 | SentenceAssemblyPrefilled | ✓ | 6 | 93 | 5 | write+listen+key |
+| 20 | FillBlankTable | ✓ | 6 | 94 | 6 | write+listen+key |
+| 21 | FillBlankTable | ✓ | 6 | 96 | 8 | write+listen+key |
+| 22 | FillGapWithChoice | ✓ | 6 | 97 | 9 | listen+test+key |
+| 23 | FillBlankTable | ✓ | 6 | 124 | 11 | task+listen+key |
+| 25 | MatchPair | ✓ | 6 | 126 | 13 | game+listen+key |
+| 26 | FillGapWithChoice | ✓ | 3 | 57 | 15 | listen+test+key |
+| 27 | FillBlankText | ✓ | 7 | 129 | 3 | write+listen+key |
+| 28 | FillBlankTable | ✓ | 7 | 131 | 5 | write+key |
+| 29 | FillBlankText | ✓ | 7 | 132 | 6 | write+listen+key |
+| 30 | FillBlankText | ✓ | 7 | 137 | 11 | task+listen+key |
+| 31 | MatchPairSentenceSlot | ✓ | 7 | 138 | 12 | task+listen+key |
+| 32 | FillBlankTable | ✗ | 7 | 140 | 14 | write |
+| 33 | FillWord | ✗ | 8 | 145 | 4 | game |
+| 34 | FillBlankTable | ✓ | 8 | 146 | 5 | write+listen+key |
+| 35 | MatchPairMultiple | ✓ | 8 | 149 | 8 | task+listen+key |
+| 36 | FillBlankTable | ✓ | 8 | 150 | 9 | task+listen+key |
+| 37 | FillBlankTable | ✓ | 8 | 152 | 11 | write+listen+key |
+| 38 | InteractiveHint | ✓ | 8 | 153 | 12 | game+listen+key |
+| 39 | MatchPair | ✓ | 9 | 156 | 2 | task+listen+key |
+| 40 | MatchPair | ✓ | 9 | 156 | 2 | task+listen+key |
+| 41 | FillBlankTable | ✓ | 9 | 160 | 6 | task+listen+key |
+| 42 | FillBlankText | ✓ | 9 | 161 | 7 | task+listen+key |
+| 43 | FillBlankText | ✗ | 9 | 164 | 10 | task |
+| 44 | MatchPair | ✓ | 9 | 166 | 12 | task+listen+key |
+| 45 | FillBlankTable | ✓ | 10 | 175 | 6 | write+listen+key |
+| 46 | FillBlankTable | ✓ | 10 | 176 | 7 | write+listen+key |
+| 47 | FillBlankTable | ✓ | 10 | 177 | 8 | write+listen+key |
+| 48 | FillBlankTable | ✓ | 11 | 186 | 4 | write+listen+key |
+| 49 | FillBlankTable | ✓ | 11 | 188 | 6 | write+listen+key |
+| 50 | MatchPair | ✓ | 11 | 190 | 8 | task+listen+key |
+| 51 | FillBlankTable | ✓ | 11 | 191 | 9 | write+listen+key |
+| 52 | FillBlankText | ✓ | 11 | 192 | 10 | write+listen+key |
+| 53 | FillBlankText | ✓ | 11 | 193 | 11 | write+listen+key |
+| 54 | MatchPair | ✓ | 11 | 194 | 12 | listen+key |
+| 55 | FillBlankTable | ✓ | 11 | 196 | 14 | write+listen+key |
+| 56 | FillBlankText | ✗ | 11 | 197 | 15 | write |
+| 57 | FillBlankTable | ✓ | 12 | 201 | 4 | write+listen+key |
+| 58 | FillBlankText | ✓ | 12 | 202 | 5 | write+listen+key |
+| 59 | CanvasDrawing | ✗ | 12 | 205 | 8 | write |
+
+pk **24** в фикстуре отсутствует.
+
+---
+
+## 10. Известный долг и расхождения
+
+Не блокеры для новых заданий, но учитывать:
+
+1. **MatchPairSentenceSlot**: схема/`fill_default` = MatchPair (`word`), реальные данные и Vue = `variants` + `sentence`. Авторский источник истины — pk=31 + компонент.
+2. **FillBlankTable `class`**: схема `string`, в фикстуре часто `list` (и пустой `[]`). Vue принимает оба.
+3. **`rows` ≠ `len(table)`** у части старых Table (pk 21, 28, 45, 48, 49, 57) — для новых выравнивать.
+4. **Нет runtime validate** в admin — опечатка в маркере всплывёт только в UI.
+5. **HTML внутри JSON** (`afterWord`, ячейки, `<b>` в words) — допустимо точечно; не превращать Exercise в второй CKEditor.
+6. **L9.14** — CSS-квиз в HTML модуля, не Exercise (зафиксировано в HTML-гайде).
+7. **Проверка апострофов** единообразна в Text/Table; в других типах сравнение чаще «как есть» + `toLowerCase` — пишите канон `ʼ` сразу.
+
+---
+
+## 11. Быстрый выбор маркера (памятка)
+
+```
+Внутри слова, буквы/дифтонги     → FillBlank          [**:ie|ua]
+Предложение / текст              → FillBlankText      [6*:on] или [6*:on{olen}]
+Ячейка таблицы                   → FillBlankTable     [7*:vanha kana]  /  {span}
+Тест с вариантами                → FillGapWithChoice  [*4:Kozlovalla]
+Пары слово↔слово                 → MatchPair
+Пары слово↔несколько             → MatchPairMultiple
+Имя/лексема → предложение        → MatchPairSentenceSlot
+Слоги → слово                    → SyllableAssembly
+Слова → предложение              → SentenceAssembly[+Prefilled]
+Филворд                          → FillWord
+Загадка с подсказкой             → InteractiveHint
+Рисование на картинке-фоне       → CanvasDrawing
+Устно / свободно                 → только HTML модуля
+```

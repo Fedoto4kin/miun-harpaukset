@@ -40,6 +40,7 @@ import {
     faChevronDown,
     faTable,
     faArrowUpRightFromSquare,
+    faEraser,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
@@ -84,6 +85,7 @@ library.add(
     faChevronDown,
     faTable,
     faArrowUpRightFromSquare,
+    faEraser,
 );
 
 export { FontAwesomeIcon };

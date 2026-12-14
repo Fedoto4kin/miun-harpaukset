@@ -120,8 +120,11 @@ API в основном **read-only**. Запись — через Django Admin.
 | MatchPairSentenceSlot | MatchPairSlotsExercise | MatchPairSentenceSlotExerciseComponent |
 | FillGapWithChoice | FillGapWithChoiceExercise | FillGapWithChoiceExerciseComponent |
 | FillWord | FillWordExercise | FillWordExerciseComponent |
+| CanvasDrawing | CanvasDrawingExercise | CanvasDrawingExerciseComponent |
 
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
+Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.
+Заполнение модуля по книге (цикл пересказ → ok → заливка) — `docs/LESSON_FILL_FROM_BOOK.md`, правило `.cursor/rules/lesson-fill-from-book.mdc`.
 
 ## 6. Frontend-маршруты
 

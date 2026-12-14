@@ -27,6 +27,7 @@ class ExerciseType(Enum):
     )
     FILL_GAP_WITH_CHOICE = ("FillGapWithChoice", "Fill Gap with Choice")
     FILL_WORD = ("FillWord", "Fillword Game")
+    CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
 
     def __init__(self, value, label):
         self._value_ = value
@@ -60,6 +61,7 @@ class Exercise(models.Model):
         Returns an instance of the schema class for the current exercise type
         """
         from ..exercises import (
+            CanvasDrawingExercise,
             FillBlankExercise,
             FillBlankTableExercise,
             FillBlankTextExercise,
@@ -76,6 +78,7 @@ class Exercise(models.Model):
 
         # Mapping of exercise types to schema classes
         type_to_schema_class = {
+            ExerciseType.CANVAS_DRAWING.value: CanvasDrawingExercise,
             ExerciseType.FILL_BLANK.value: FillBlankExercise,
             ExerciseType.FILL_BLANK_TABLE.value: FillBlankTableExercise,
             ExerciseType.FILL_BLANK_TEXT.value: FillBlankTextExercise,

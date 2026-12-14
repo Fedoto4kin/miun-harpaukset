@@ -16,6 +16,7 @@ import MatchPairSentenceSlotExercise from './variants/MatchPairSentenceSlotExerc
 import FillWordExercise from './variants/FillWordExerciseComponent.vue';
 import MatchPairMultiplyExercise from './variants/MatchPairMultiplyExerciseComponent.vue';
 import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.vue';
+import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
 
 export default {
   name: 'ExerciseFactory',
@@ -52,6 +53,8 @@ export default {
           return FillGapWithChoiceExercise;
         case 'FillWord':
           return FillWordExercise;
+        case 'CanvasDrawing':
+          return CanvasDrawingExercise;
         default:
           return null;
       }
