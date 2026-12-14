@@ -128,7 +128,7 @@ API в основном **read-only**. Запись — через Django Admin.
 
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
 Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.
-Заполнение модуля по книге (цикл пересказ → ok → заливка) — `docs/LESSON_FILL_FROM_BOOK.md`, правило `.cursor/rules/lesson-fill-from-book.mdc`.
+Заполнение модуля по книге (цикл пересказ → ok → заливка → **сверка с PDF/Avuamet/словарём**) — `docs/LESSON_FILL_FROM_BOOK.md` §4b, правило `.cursor/rules/lesson-fill-from-book.mdc`. Агентный ввод орфографии ненадёжен; без отчёта «сверка: ок» модуль не считается залитым.
 
 ## 6. Frontend-маршруты
 
