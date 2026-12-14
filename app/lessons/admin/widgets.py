@@ -9,8 +9,11 @@ class HideListenTagWidget(forms.CheckboxSelectMultiple):
         all_tags = Tag.objects.all()
         if value is None:
             value = []
+        selected_pks = {int(v) for v in value if str(v).isdigit()}
         hidden_tags = [
-            tag for tag in all_tags if tag.code in ["listen", "key"] and tag.pk in value
+            tag
+            for tag in all_tags
+            if tag.code in ["listen", "key"] and tag.pk in selected_pks
         ]
         visible_tags = [tag for tag in all_tags if tag.code not in ["listen", "key"]]
 

@@ -1,0 +1,38 @@
+---
+description: Гайд и инварианты оформления HTML в модулях уроков (Module.html_content) и грамматических комментариях (GrammarComment.html_content)
+globs: app/lessons/fixtures/lessons.json,app/krl/ckeditor5*,app/static_src/css/ckeditor5_content.css,app/static_src/js/ckeditor5_insert_badge.js
+alwaysApply: false
+---
+
+# Оформление HTML уроков (CKEditor 5 + Bootstrap 5)
+
+Полный гайд с примерами по типам модулей, памяткой CKEditor 5 и аудитом уроков 1–12: `docs/LESSON_HTML_STYLE_GUIDE.md`.
+
+## Модули (`Module.html_content`)
+
+- **Обложка (модуль № 1):** только `<p>[[widget:lesson_cover]]</p>` (без тегов, упражнений и комментария).
+- **Типографика:**
+  - `h3` / `h4` (`text-align: center`) — заголовки разделов, текстов, таблиц (рендерятся шрифтом `MHKKFont-head`).
+  - `<p style="margin-left: 40px;"><span style="font-size:1.25em;"><strong>...</strong></span></p>` — инструкция / подводка к упражнению.
+  - `<span style="font-size:1.12em;">` — основной читаемый текст (диалоги, рассказы, списки слов); `1em` (без `span`) — плотные грамматические таблицы.
+- **Таблицы Bootstrap / CKEditor 5:** `figure.table > table` (формат CKEditor 5, поддержан мостом `client/src/assets/css/content-tables.css`) или `<table class="table table-bordered|table-borderless mx-auto">`; без HTML4-атрибутов (`border`, `cellpadding`, `cellspacing`, `align`).
+  - Подсветки ячеек: `table-info` (шапки, памятки `remember`), `table-warning` (акцентные колонки/местоимения), `table-active` (угловая пустая ячейка).
+  - Пресеты ширины: `max-width: 500px` / `600px` (компактные) или `width: 100%` (широкие; на клиенте есть обёртка `.table-responsive`).
+- **Пословицы (`proverbs`):** `<div class="card">` → `.card-header` (`<h4><span style="font-size:1.25em;"><strong>Šanapolvet</strong></span></h4>`) → `.card-body` (`style="background-color: #fff3cd;"`) → `<p class="lead">`.
+- **Бейджи:** `<span style="white-space: nowrap;">word <span class="badge badge-secondary bg-secondary" style="font-size:0.7em;">5</span></span>` (обязателен пробел между словом и бейджем).
+- **Изображения:** добавляйте `class="img-fluid"` (или `max-width: 100%; height: auto;`), не оборачивайте `<img>` в `<strong>`.
+
+## Грамматические комментарии (`GrammarComment.html_content`)
+
+- Компонент `GrammarCommentsComponent.vue` сам стилизует `h1..h4`, `ul`/`ol`, `li`, `table`/`th`/`td`, `blockquote`, `code` — не дублировать их инлайново.
+- Термины — `<strong>`, карельские примеры — `<em>`, переводы — в кавычках `‘...’`, подзаголовки — `<h4>`.
+- Не оставлять legacy `<b>`/`<i>`, `style="margin-bottom:13px"` и ручные `<br />` по ширине строки.
+- Широкие таблицы внутри комментария оборачивать в `<div class="table-responsive">` вручную (в отличие от модулей, компонент сам её не добавляет).
+- Всегда заполнять служебное поле `summary` (используется в Django Admin, на фронт не отдаётся).
+
+## Совместимость с `WordSelectionLookup` и карельской орфографией
+
+- Пишите UTF-8 напрямую (`ä`, `ö`, `š`, `č`, `ž`), мягкий знак — канон **U+02BC `ʼ`** (не `&rsquo;` / `&#39;`), тире — `–` (`&ndash;`).
+- **Запрещены `&shy;` (`\u00AD`)** и случайные пустые теги внутри слова — на touch-устройствах `WordSelectionLookup` читает слово из одного `TEXT_NODE`.
+- Не оставлять пустые хвосты `<p>&nbsp;</p>` в конце модуля.
+- Интерактивные задания делать через `Exercise`, не через встроенный `<style>` + `<input>` (как в `L9.14`).

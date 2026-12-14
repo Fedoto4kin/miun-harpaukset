@@ -7,6 +7,7 @@ from django.utils.html import format_html
 from nested_admin import NestedModelAdmin
 
 from ..models import Exercise, GrammarComment, Lesson, LessonSpeech, Module
+from ..signals import check_and_update_key_tag, check_and_update_listen_tag
 from .forms import ExerciseForm, LessonSpeechForm, ModuleForm
 from .inlines import (
     ExerciseInline,
@@ -96,10 +97,21 @@ class ModuleAdmin(NestedModelAdmin):
     has_grammar_comment.boolean = True
     has_grammar_comment.short_description = "Грамматика"
 
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        check_and_update_listen_tag(form.instance)
+        check_and_update_key_tag(form.instance)
+
 
 class LessonAdmin(NestedModelAdmin):
     list_display = ("__str__", "description", "upload_sound_button")
     inlines = [LessonSpeechNestedInline, ModuleInline]
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        for module in form.instance.modules.all():
+            check_and_update_listen_tag(module)
+            check_and_update_key_tag(module)
 
     def upload_sound_button(self, obj):
         if obj.lesson_speeches.exists():
