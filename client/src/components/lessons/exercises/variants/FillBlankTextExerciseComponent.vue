@@ -5,7 +5,7 @@
     </h5>
     <div v-if="parsedExample.length" class="example-section">
       <div class="example-text">
-        <div v-for="(sentence, sentenceIndex) in parsedExample" :key="sentenceIndex"
+        <div v-for="(sentence, sentenceIndex) in parsedExample" :key="'ex-' + sentenceIndex"
           class="sentence-row" :class="sentenceRowClass(sentence)">
           <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
             :class="part.type === 'text' ? 'part-text' : 'part-blank'">
@@ -19,13 +19,39 @@
         </div>
       </div>
     </div>
-    <div v-for="(textObj, textIndex) in parsedTexts" :key="textIndex" class="text-section">
+    <div
+      v-for="(textObj, textIndex) in parsedTexts"
+      :key="textIndex"
+      class="text-section"
+      :class="{ 'text-section--spaced': textObj.example.length || textObj.exampleAfter.length }"
+    >
+      <div v-if="textObj.example.length" class="example-section">
+        <div class="example-text">
+          <div v-for="(sentence, sentenceIndex) in textObj.example" :key="'gex-' + textIndex + '-' + sentenceIndex"
+            class="sentence-row" :class="sentenceRowClass(sentence)">
+            <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
+              :class="part.type === 'text' ? 'part-text' : 'part-blank'">
+              <span v-if="part.type === 'text'">{{ part.value }}</span>
+              <template v-else>
+                <span class="form-control input-field" disabled
+                  :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
+                <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
       <div v-for="(sentence, sentenceIndex) in textObj.text" :key="sentenceIndex"
         class="sentence-row" :class="sentenceRowClass(sentence)">
         <div v-for="(part, partIndex) in sentence" :key="partIndex"
           class="part position-relative input-wrapper"
           :class="part.type === 'text' ? 'part-text' : 'part-blank'">
           <span v-if="part.type === 'text'">{{ part.value }}</span>
+          <template v-else-if="part.isExample">
+            <span class="form-control input-field input-field--example" disabled
+              :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
+            <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
+          </template>
           <template v-else>
             <input v-model="userAnswers[textIndex][sentenceIndex][partIndex]"
               :ref="'inputField' + textIndex + '-' + sentenceIndex + '-' + partIndex" :style="{
@@ -48,6 +74,22 @@
                 :class="results[textIndex][sentenceIndex][partIndex] ? 'text-success' : 'text-danger'" />
             </span>
           </template>
+        </div>
+      </div>
+      <div v-if="textObj.exampleAfter.length" class="example-section example-section--after">
+        <div class="example-text">
+          <div v-for="(sentence, sentenceIndex) in textObj.exampleAfter" :key="'gexa-' + textIndex + '-' + sentenceIndex"
+            class="sentence-row" :class="sentenceRowClass(sentence)">
+            <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
+              :class="part.type === 'text' ? 'part-text' : 'part-blank'">
+              <span v-if="part.type === 'text'">{{ part.value }}</span>
+              <template v-else>
+                <span class="form-control input-field" disabled
+                  :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
+                <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
+              </template>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -117,13 +159,60 @@ export default {
       if (!this.data.texts) {
         return [];
       }
-      return this.data.texts.map((textObj) => ({
-        hint: textObj.hint,
-        text: this.parseText(textObj.text),
-      }));
+      return this.data.texts.map((textObj) => {
+        const toLines = (raw) => {
+          if (Array.isArray(raw)) return raw.filter(Boolean);
+          return raw ? [raw] : [];
+        };
+        const exampleLines = toLines(textObj.example);
+        const exampleAfterLines = toLines(textObj.exampleAfter);
+        return {
+          hint: textObj.hint,
+          example: exampleLines.length ? this.parseText(exampleLines) : [],
+          exampleAfter: exampleAfterLines.length ? this.parseText(exampleAfterLines) : [],
+          text: this.parseText(this.normalizeTextLines(textObj.text)),
+        };
+      });
     },
   },
   methods: {
+    /**
+     * text[] items:
+     * - string — целая строка (как раньше; всегда свой ряд)
+     * - { content|text, newLine? } — блок; newLine:true начинает новый ряд
+     */
+    normalizeTextLines(items) {
+      if (!items || !items.length) return [];
+      const lines = [];
+      let buf = [];
+      const flush = () => {
+        if (!buf.length) return;
+        lines.push(buf.join(' '));
+        buf = [];
+      };
+      items.forEach((item, index) => {
+        if (typeof item === 'string') {
+          flush();
+          if (item) lines.push(item);
+          return;
+        }
+        if (!item || typeof item !== 'object') return;
+        const content = item.content ?? item.text ?? '';
+        if (!content) return;
+        if (index === 0 || !buf.length) {
+          buf = [content];
+          return;
+        }
+        if (item.newLine) {
+          flush();
+          buf = [content];
+        } else {
+          buf.push(content);
+        }
+      });
+      flush();
+      return lines;
+    },
     // Только «[вопрос] слова [ответ]» (как /lessons/3/55) — иначе обычный inline
     isPairSentence(sentence) {
       if (!sentence || sentence.length !== 3) return false;
@@ -153,13 +242,15 @@ export default {
               value: sentence.slice(lastIndex, match.index),
             });
           }
-          const prefilledValue = match[3] ? match[3].slice(1, -1) : '';
+          const prefilledRaw = match[3] ? match[3].slice(1, -1) : '';
+          const isExample = prefilledRaw === 'ex';
           parts.push({
             type: 'blank',
             id: match[1],
             placeholderLength: Number(match[1]) + 2,
             correctAnswers: match[2].split('|'),
-            prefilledValue: prefilledValue,
+            prefilledValue: isExample ? '' : prefilledRaw,
+            isExample,
             trailing: '',
           });
           lastIndex = match.index + match[0].length;
@@ -201,7 +292,9 @@ export default {
     parseData() {
       this.userAnswers = this.parsedTexts.map((textObj) =>
         textObj.text.map((sentence) =>
-          sentence.map((part) => (part.type === 'blank' ? part.prefilledValue : ''))
+          sentence.map((part) => (
+            part.type === 'blank' && !part.isExample ? part.prefilledValue : ''
+          ))
         )
       );
       this.results = this.parsedTexts.map((textObj) =>
@@ -237,7 +330,7 @@ export default {
         this.hintForField = this.parsedTexts.map((textObj) =>
           textObj.text.map((sentence) =>
             sentence.map((part) =>
-              part.type === 'blank'
+              part.type === 'blank' && !part.isExample
             )
           )
         );
@@ -255,7 +348,7 @@ export default {
       this.parsedTexts.forEach((textObj, textIndex) => {
         textObj.text.forEach((sentence, sentenceIndex) => {
           sentence.forEach((part, partIndex) => {
-            if (part.type === 'blank') {
+            if (part.type === 'blank' && !part.isExample) {
               const isCorrect = answersMatch(
                 this.userAnswers[textIndex][sentenceIndex][partIndex],
                 part.correctAnswers
@@ -347,6 +440,23 @@ export default {
 .fill-blank-text-exercise {
   font-size: 1.125em;
   overflow-x: clip;
+}
+
+.text-section--spaced {
+  margin-bottom: 1.25rem;
+}
+
+.example-section {
+  margin-bottom: 0.35rem;
+}
+
+.example-section .input-field:disabled,
+.input-field--example:disabled {
+  background: transparent;
+  opacity: 1;
+  color: #2c3e50;
+  font-weight: 600;
+  cursor: default;
 }
 
 .sentence-row--inline {
