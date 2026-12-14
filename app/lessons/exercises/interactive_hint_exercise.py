@@ -23,7 +23,13 @@ class InteractiveHintExercise(ExerciseSchema):
                         "required": ["text", "answer"],
                     },
                     "minItems": 1,
-                }
+                },
+                "afterWord": {"type": "string"},
+                "layout": {
+                    "type": "string",
+                    "enum": ["full"],
+                    "description": "full: ряд как у загадок, блок леммы на 100% ширины, ключ одной строкой поверх",
+                },
             },
             "required": ["questions"],
         }

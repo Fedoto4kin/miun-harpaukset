@@ -17,6 +17,8 @@ class FillBlankTableExercise(ExerciseSchema):
             - "cols": number of columns in the table.
             - "class": (optional) CSS classes for the table.
             - "table": represents the content of the table as an array of rows, where each row is an array of cells.
+            - "tables": (optional) array of {rows, cols, class?, table} — several tables in one exercise;
+              if set, top-level "table"/"rows"/"cols" are ignored.
             - Each cell is an object with the following properties:
                 - "class": (optional) an array of CSS classes for the cell.
                 - "content": the content of the cell, which may include patterns like [n*:ANSWERS{PREFILLED}] or {TEXT}.
@@ -57,13 +59,37 @@ class FillBlankTableExercise(ExerciseSchema):
                                     "type": "string",
                                     "description": "Content of the cell, may include fill-in-the-blank patterns with optional prefilled values",
                                 },
+                                "colspan": {"type": "integer"},
+                                "rowspan": {"type": "integer"},
                             },
                             "required": ["content"],
                         },
                     },
                 },
+                "tables": {
+                    "type": "array",
+                    "description": "Several tables in one exercise (alternative to single table)",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "rows": {"type": "integer"},
+                            "cols": {"type": "integer"},
+                            "class": {
+                                "oneOf": [
+                                    {"type": "string"},
+                                    {"type": "array", "items": {"type": "string"}},
+                                ]
+                            },
+                            "table": {"type": "array"},
+                        },
+                        "required": ["table"],
+                    },
+                },
             },
-            "required": ["rows", "cols", "table"],
+            "anyOf": [
+                {"required": ["rows", "cols", "table"]},
+                {"required": ["tables"]},
+            ],
         }
 
     def fill_default(self):
