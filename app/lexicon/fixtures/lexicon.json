@@ -1806751,1878 +1806751,6 @@
 },
 {
   "model": "lexicon.wordform",
-  "pk": 265262,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 1,
-    "form": "mie",
-    "form_clean": "mie",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265263,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 1,
-    "form": "šie",
-    "form_clean": "šie",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265264,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 1,
-    "form": "hiän",
-    "form_clean": "hiän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265265,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 14,
-    "form": "myö",
-    "form_clean": "myö",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265266,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 14,
-    "form": "työ",
-    "form_clean": "työ",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265267,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 14,
-    "form": "hyö",
-    "form_clean": "hyö",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265268,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 1,
-    "form": "tämä",
-    "form_clean": "tämä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265269,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 1,
-    "form": "tua",
-    "form_clean": "tua",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265270,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 1,
-    "form": "že",
-    "form_clean": "že",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265271,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 14,
-    "form": "nämä",
-    "form_clean": "nämä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265272,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 14,
-    "form": "nua",
-    "form_clean": "nua",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265273,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 14,
-    "form": "ne",
-    "form_clean": "ne",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265274,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 2,
-    "form": "miun",
-    "form_clean": "miun",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265275,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 2,
-    "form": "šiun",
-    "form_clean": "šiun",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265276,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 2,
-    "form": "hänen",
-    "form_clean": "hänen",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265277,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 15,
-    "form": "miän",
-    "form_clean": "miän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265278,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 15,
-    "form": "tiän",
-    "form_clean": "tiän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265279,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 15,
-    "form": "hiän",
-    "form_clean": "hiän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265280,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 2,
-    "form": "tämän",
-    "form_clean": "tämän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265281,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 2,
-    "form": "tuan",
-    "form_clean": "tuan",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265282,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 2,
-    "form": "žen",
-    "form_clean": "žen",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265283,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 15,
-    "form": "näin",
-    "form_clean": "näin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265284,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 15,
-    "form": "noin",
-    "form_clean": "noin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265285,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 15,
-    "form": "niin",
-    "form_clean": "niin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265286,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 3,
-    "form": "miut",
-    "form_clean": "miut",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265287,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 3,
-    "form": "šiut",
-    "form_clean": "šiut",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265288,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 3,
-    "form": "hänet",
-    "form_clean": "hänet",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265289,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 16,
-    "form": "miät",
-    "form_clean": "miät",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265290,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 16,
-    "form": "tiät",
-    "form_clean": "tiät",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265291,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 16,
-    "form": "hiät",
-    "form_clean": "hiät",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265292,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 3,
-    "form": "tädä",
-    "form_clean": "tädä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265293,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 3,
-    "form": "tuada",
-    "form_clean": "tuada",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265294,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 3,
-    "form": "šidä",
-    "form_clean": "šidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265295,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 16,
-    "form": "näidä",
-    "form_clean": "näidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265296,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 16,
-    "form": "noida",
-    "form_clean": "noida",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265297,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 16,
-    "form": "niidä",
-    "form_clean": "niidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265298,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 28,
-    "form": "milma",
-    "form_clean": "milma",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265299,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 28,
-    "form": "šilma",
-    "form_clean": "šilma",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265300,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 28,
-    "form": "händä",
-    "form_clean": "händä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265301,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 29,
-    "form": "meidä",
-    "form_clean": "meidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265302,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 29,
-    "form": "teidä",
-    "form_clean": "teidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265303,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 29,
-    "form": "heidä",
-    "form_clean": "heidä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265304,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 28,
-    "form": "tämän",
-    "form_clean": "tämän",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265305,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 28,
-    "form": "tuan",
-    "form_clean": "tuan",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265306,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 28,
-    "form": "žen",
-    "form_clean": "žen",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265307,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 29,
-    "form": "näin",
-    "form_clean": "näin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265308,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 29,
-    "form": "noin",
-    "form_clean": "noin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265309,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 29,
-    "form": "niin",
-    "form_clean": "niin",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265310,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 6,
-    "form": "miušša",
-    "form_clean": "miušša",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265311,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 6,
-    "form": "šiušša",
-    "form_clean": "šiušša",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265312,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 6,
-    "form": "häneššä",
-    "form_clean": "häneššä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265313,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 19,
-    "form": "meissä",
-    "form_clean": "meissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265314,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 19,
-    "form": "teissä",
-    "form_clean": "teissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265315,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 19,
-    "form": "heissä",
-    "form_clean": "heissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265316,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 6,
-    "form": "täššä",
-    "form_clean": "täššä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265317,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 6,
-    "form": "tuašša",
-    "form_clean": "tuašša",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265318,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 6,
-    "form": "šissä",
-    "form_clean": "šissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265319,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 19,
-    "form": "näissä",
-    "form_clean": "näissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265320,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 19,
-    "form": "noissa",
-    "form_clean": "noissa",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265321,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 19,
-    "form": "niissä",
-    "form_clean": "niissä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265322,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 7,
-    "form": "miušta",
-    "form_clean": "miušta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265323,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 7,
-    "form": "šiušta",
-    "form_clean": "šiušta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265324,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 7,
-    "form": "häneštä",
-    "form_clean": "häneštä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265325,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 20,
-    "form": "meistä",
-    "form_clean": "meistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265326,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 20,
-    "form": "teistä",
-    "form_clean": "teistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265327,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 20,
-    "form": "heistä",
-    "form_clean": "heistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265328,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 7,
-    "form": "täštä",
-    "form_clean": "täštä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265329,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 7,
-    "form": "tuašta",
-    "form_clean": "tuašta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265330,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 7,
-    "form": "šistä",
-    "form_clean": "šistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265331,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 20,
-    "form": "näistä",
-    "form_clean": "näistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265332,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 20,
-    "form": "noista",
-    "form_clean": "noista",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265333,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 20,
-    "form": "niistä",
-    "form_clean": "niistä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265334,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 8,
-    "form": "miuh",
-    "form_clean": "miuh",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265335,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 8,
-    "form": "šiuh",
-    "form_clean": "šiuh",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265336,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 8,
-    "form": "häneh",
-    "form_clean": "häneh",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265337,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 21,
-    "form": "meih",
-    "form_clean": "meih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265338,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 21,
-    "form": "teih",
-    "form_clean": "teih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265339,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 21,
-    "form": "heih",
-    "form_clean": "heih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265340,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 8,
-    "form": "täh",
-    "form_clean": "täh",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265341,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 8,
-    "form": "tuah",
-    "form_clean": "tuah",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265342,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 8,
-    "form": "ših",
-    "form_clean": "ših",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265343,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 21,
-    "form": "näih",
-    "form_clean": "näih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265344,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 21,
-    "form": "noih",
-    "form_clean": "noih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265345,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 21,
-    "form": "niih",
-    "form_clean": "niih",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265346,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 9,
-    "form": "miula",
-    "form_clean": "miula",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265347,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 9,
-    "form": "šiula",
-    "form_clean": "šiula",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265348,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 9,
-    "form": "hänellä",
-    "form_clean": "hänellä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265349,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 22,
-    "form": "meilä",
-    "form_clean": "meilä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265350,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 22,
-    "form": "teilä",
-    "form_clean": "teilä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265351,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 22,
-    "form": "heilä",
-    "form_clean": "heilä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265352,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 9,
-    "form": "tällä",
-    "form_clean": "tällä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265353,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 9,
-    "form": "tuala",
-    "form_clean": "tuala",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265354,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 9,
-    "form": "šillä",
-    "form_clean": "šillä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265355,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 22,
-    "form": "näilä",
-    "form_clean": "näilä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265356,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 22,
-    "form": "noila",
-    "form_clean": "noila",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265357,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 22,
-    "form": "niillä",
-    "form_clean": "niillä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265358,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 10,
-    "form": "miulda",
-    "form_clean": "miulda",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265359,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 10,
-    "form": "šiulda",
-    "form_clean": "šiulda",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265360,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 10,
-    "form": "häneldä",
-    "form_clean": "häneldä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265361,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 23,
-    "form": "meildä",
-    "form_clean": "meildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265362,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 23,
-    "form": "teildä",
-    "form_clean": "teildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265363,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 23,
-    "form": "heildä",
-    "form_clean": "heildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265364,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 10,
-    "form": "täldä",
-    "form_clean": "täldä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265365,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 10,
-    "form": "tualda",
-    "form_clean": "tualda",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265366,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 10,
-    "form": "šildä",
-    "form_clean": "šildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265367,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 23,
-    "form": "näildä",
-    "form_clean": "näildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265368,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 23,
-    "form": "noilda",
-    "form_clean": "noilda",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265369,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 23,
-    "form": "niildä",
-    "form_clean": "niildä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265370,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 4,
-    "form": "miuna",
-    "form_clean": "miuna",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265371,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 4,
-    "form": "šiuna",
-    "form_clean": "šiuna",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265372,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 4,
-    "form": "hänenä",
-    "form_clean": "hänenä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265373,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 17,
-    "form": "meinä",
-    "form_clean": "meinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265374,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 17,
-    "form": "teinä",
-    "form_clean": "teinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265375,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 17,
-    "form": "heinä",
-    "form_clean": "heinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265376,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 4,
-    "form": "tänä",
-    "form_clean": "tänä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265377,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 4,
-    "form": "tuana",
-    "form_clean": "tuana",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265378,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 4,
-    "form": "šinä",
-    "form_clean": "šinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265379,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 17,
-    "form": "näinä",
-    "form_clean": "näinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265380,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 17,
-    "form": "noina",
-    "form_clean": "noina",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265381,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 17,
-    "form": "niinä",
-    "form_clean": "niinä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265382,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 5,
-    "form": "miukši",
-    "form_clean": "miukši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265383,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 5,
-    "form": "šiukši",
-    "form_clean": "šiukši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265384,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 5,
-    "form": "hänekši",
-    "form_clean": "hänekši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265385,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 18,
-    "form": "meiksi",
-    "form_clean": "meiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265386,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 18,
-    "form": "teiksi",
-    "form_clean": "teiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265387,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 18,
-    "form": "heiksi",
-    "form_clean": "heiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265388,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 5,
-    "form": "täkši",
-    "form_clean": "täkši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265389,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 5,
-    "form": "tuakši",
-    "form_clean": "tuakši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265390,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 5,
-    "form": "šiksi",
-    "form_clean": "šiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265391,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 18,
-    "form": "näiksi",
-    "form_clean": "näiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265392,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 18,
-    "form": "noiksi",
-    "form_clean": "noiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265393,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 18,
-    "form": "niiksi",
-    "form_clean": "niiksi",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265394,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 12,
-    "form": "miunke",
-    "form_clean": "miunke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265395,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 12,
-    "form": "šiunke",
-    "form_clean": "šiunke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265396,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 12,
-    "form": "hänenke",
-    "form_clean": "hänenke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265397,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 25,
-    "form": "meinke",
-    "form_clean": "meinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265398,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 25,
-    "form": "teinke",
-    "form_clean": "teinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265399,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 25,
-    "form": "heinke",
-    "form_clean": "heinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265400,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 12,
-    "form": "tämänke",
-    "form_clean": "tämänke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265401,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 12,
-    "form": "tuanke",
-    "form_clean": "tuanke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265402,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 12,
-    "form": "ženke",
-    "form_clean": "ženke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265403,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 25,
-    "form": "näinke",
-    "form_clean": "näinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265404,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 25,
-    "form": "noinke",
-    "form_clean": "noinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265405,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 25,
-    "form": "niinke",
-    "form_clean": "niinke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265406,
-  "fields": {
-    "word": 4619,
-    "grammar_form": 11,
-    "form": "miutta",
-    "form_clean": "miutta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265407,
-  "fields": {
-    "word": 5447,
-    "grammar_form": 11,
-    "form": "šiutta",
-    "form_clean": "šiutta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265408,
-  "fields": {
-    "word": 3747,
-    "grammar_form": 11,
-    "form": "hänettä",
-    "form_clean": "hänettä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265409,
-  "fields": {
-    "word": 4717,
-    "grammar_form": 24,
-    "form": "meittä",
-    "form_clean": "meittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265410,
-  "fields": {
-    "word": 5786,
-    "grammar_form": 24,
-    "form": "teittä",
-    "form_clean": "teittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265411,
-  "fields": {
-    "word": 3796,
-    "grammar_form": 24,
-    "form": "heittä",
-    "form_clean": "heittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265412,
-  "fields": {
-    "word": 5795,
-    "grammar_form": 11,
-    "form": "tättä",
-    "form_clean": "tättä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265413,
-  "fields": {
-    "word": 5730,
-    "grammar_form": 11,
-    "form": "tuatta",
-    "form_clean": "tuatta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265414,
-  "fields": {
-    "word": 5607,
-    "grammar_form": 11,
-    "form": "šittä",
-    "form_clean": "šittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265415,
-  "fields": {
-    "word": 4836,
-    "grammar_form": 24,
-    "form": "näittä",
-    "form_clean": "näittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265416,
-  "fields": {
-    "word": 4805,
-    "grammar_form": 24,
-    "form": "noitta",
-    "form_clean": "noitta",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265417,
-  "fields": {
-    "word": 4749,
-    "grammar_form": 24,
-    "form": "niittä",
-    "form_clean": "niittä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
   "pk": 265874,
   "fields": {
     "word": 3629,
@@ -1809925,162 +1808053,6 @@
     "grammar_form": 27,
     "form": "kaikkein",
     "form_clean": "kaikkein",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265983,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 1,
-    "form": "ken",
-    "form_clean": "ken",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265984,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 2,
-    "form": "kenen",
-    "form_clean": "kenen",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265985,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 3,
-    "form": "kedä",
-    "form_clean": "kedä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265986,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 4,
-    "form": "kenenä",
-    "form_clean": "kenenä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265987,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 5,
-    "form": "kenekši",
-    "form_clean": "kenekši",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265988,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 6,
-    "form": "keneššä",
-    "form_clean": "keneššä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265989,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 7,
-    "form": "keneštä",
-    "form_clean": "keneštä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265990,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 8,
-    "form": "keneh",
-    "form_clean": "keneh",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265991,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 9,
-    "form": "kenellä",
-    "form_clean": "kenellä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265992,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 10,
-    "form": "keneldä",
-    "form_clean": "keneldä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265993,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 11,
-    "form": "kenettä",
-    "form_clean": "kenettä",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265994,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 12,
-    "form": "kenenke",
-    "form_clean": "kenenke",
-    "alt_spellings": [],
-    "alt_spellings_clean": []
-  }
-},
-{
-  "model": "lexicon.wordform",
-  "pk": 265995,
-  "fields": {
-    "word": 4053,
-    "grammar_form": 13,
-    "form": "kenečči",
-    "form_clean": "kenečči",
     "alt_spellings": [],
     "alt_spellings_clean": []
   }
@@ -2319519,6 +2317491,2082 @@
     "form_clean": "ölläkembi",
     "alt_spellings": [],
     "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308546,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 1,
+    "form": "mie",
+    "form_clean": "mie",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308547,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 1,
+    "form": "šie",
+    "form_clean": "šie",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308548,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 1,
+    "form": "hiän",
+    "form_clean": "hiän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308549,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 14,
+    "form": "myö",
+    "form_clean": "myö",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308550,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 14,
+    "form": "työ",
+    "form_clean": "työ",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308551,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 14,
+    "form": "hyö",
+    "form_clean": "hyö",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308552,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 1,
+    "form": "tämä",
+    "form_clean": "tämä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308553,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 1,
+    "form": "tua",
+    "form_clean": "tua",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308554,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 1,
+    "form": "že",
+    "form_clean": "že",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308555,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 14,
+    "form": "nämä",
+    "form_clean": "nämä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308556,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 14,
+    "form": "nua",
+    "form_clean": "nua",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308557,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 14,
+    "form": "ne",
+    "form_clean": "ne",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308558,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 2,
+    "form": "miun",
+    "form_clean": "miun",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308559,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 2,
+    "form": "šiun",
+    "form_clean": "šiun",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308560,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 2,
+    "form": "hänen",
+    "form_clean": "hänen",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308561,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 15,
+    "form": "miän",
+    "form_clean": "miän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308562,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 15,
+    "form": "tiän",
+    "form_clean": "tiän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308563,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 15,
+    "form": "hiän",
+    "form_clean": "hiän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308564,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 2,
+    "form": "tämän",
+    "form_clean": "tämän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308565,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 2,
+    "form": "tuan",
+    "form_clean": "tuan",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308566,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 2,
+    "form": "žen",
+    "form_clean": "žen",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308567,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 15,
+    "form": "näin",
+    "form_clean": "näin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308568,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 15,
+    "form": "noin",
+    "form_clean": "noin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308569,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 15,
+    "form": "niin",
+    "form_clean": "niin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308570,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 3,
+    "form": "miut",
+    "form_clean": "miut",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308571,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 3,
+    "form": "šiut",
+    "form_clean": "šiut",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308572,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 3,
+    "form": "hänet",
+    "form_clean": "hänet",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308573,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 16,
+    "form": "miät",
+    "form_clean": "miät",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308574,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 16,
+    "form": "tiät",
+    "form_clean": "tiät",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308575,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 16,
+    "form": "hiät",
+    "form_clean": "hiät",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308576,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 3,
+    "form": "tädä",
+    "form_clean": "tädä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308577,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 3,
+    "form": "tuada",
+    "form_clean": "tuada",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308578,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 3,
+    "form": "šidä",
+    "form_clean": "šidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308579,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 16,
+    "form": "näidä",
+    "form_clean": "näidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308580,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 16,
+    "form": "noida",
+    "form_clean": "noida",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308581,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 16,
+    "form": "niidä",
+    "form_clean": "niidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308582,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 28,
+    "form": "milma",
+    "form_clean": "milma",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308583,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 28,
+    "form": "šilma",
+    "form_clean": "šilma",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308584,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 28,
+    "form": "händä",
+    "form_clean": "händä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308585,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 29,
+    "form": "meidä",
+    "form_clean": "meidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308586,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 29,
+    "form": "teidä",
+    "form_clean": "teidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308587,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 29,
+    "form": "heidä",
+    "form_clean": "heidä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308588,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 28,
+    "form": "tämän",
+    "form_clean": "tämän",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308589,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 28,
+    "form": "tuan",
+    "form_clean": "tuan",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308590,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 28,
+    "form": "žen",
+    "form_clean": "žen",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308591,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 29,
+    "form": "näin",
+    "form_clean": "näin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308592,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 29,
+    "form": "noin",
+    "form_clean": "noin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308593,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 29,
+    "form": "niin",
+    "form_clean": "niin",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308594,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 6,
+    "form": "miušša",
+    "form_clean": "miušša",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308595,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 6,
+    "form": "šiušša",
+    "form_clean": "šiušša",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308596,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 6,
+    "form": "häneššä",
+    "form_clean": "häneššä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308597,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 19,
+    "form": "meissä",
+    "form_clean": "meissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308598,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 19,
+    "form": "teissä",
+    "form_clean": "teissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308599,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 19,
+    "form": "heissä",
+    "form_clean": "heissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308600,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 6,
+    "form": "täššä",
+    "form_clean": "täššä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308601,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 6,
+    "form": "tuašša",
+    "form_clean": "tuašša",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308602,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 6,
+    "form": "šissä",
+    "form_clean": "šissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308603,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 19,
+    "form": "näissä",
+    "form_clean": "näissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308604,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 19,
+    "form": "noissa",
+    "form_clean": "noissa",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308605,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 19,
+    "form": "niissä",
+    "form_clean": "niissä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308606,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 7,
+    "form": "miušta",
+    "form_clean": "miušta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308607,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 7,
+    "form": "šiušta",
+    "form_clean": "šiušta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308608,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 7,
+    "form": "häneštä",
+    "form_clean": "häneštä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308609,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 20,
+    "form": "meistä",
+    "form_clean": "meistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308610,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 20,
+    "form": "teistä",
+    "form_clean": "teistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308611,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 20,
+    "form": "heistä",
+    "form_clean": "heistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308612,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 7,
+    "form": "täštä",
+    "form_clean": "täštä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308613,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 7,
+    "form": "tuašta",
+    "form_clean": "tuašta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308614,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 7,
+    "form": "šistä",
+    "form_clean": "šistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308615,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 20,
+    "form": "näistä",
+    "form_clean": "näistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308616,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 20,
+    "form": "noista",
+    "form_clean": "noista",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308617,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 20,
+    "form": "niistä",
+    "form_clean": "niistä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308618,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 8,
+    "form": "miuh",
+    "form_clean": "miuh",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308619,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 8,
+    "form": "šiuh",
+    "form_clean": "šiuh",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308620,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 8,
+    "form": "häneh",
+    "form_clean": "häneh",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308621,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 21,
+    "form": "meih",
+    "form_clean": "meih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308622,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 21,
+    "form": "teih",
+    "form_clean": "teih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308623,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 21,
+    "form": "heih",
+    "form_clean": "heih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308624,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 8,
+    "form": "täh",
+    "form_clean": "täh",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308625,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 8,
+    "form": "tuah",
+    "form_clean": "tuah",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308626,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 8,
+    "form": "ših",
+    "form_clean": "ših",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308627,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 21,
+    "form": "näih",
+    "form_clean": "näih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308628,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 21,
+    "form": "noih",
+    "form_clean": "noih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308629,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 21,
+    "form": "niih",
+    "form_clean": "niih",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308630,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 9,
+    "form": "miula",
+    "form_clean": "miula",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308631,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 9,
+    "form": "šiula",
+    "form_clean": "šiula",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308632,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 9,
+    "form": "hänellä",
+    "form_clean": "hänellä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308633,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 22,
+    "form": "meilä",
+    "form_clean": "meilä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308634,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 22,
+    "form": "teilä",
+    "form_clean": "teilä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308635,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 22,
+    "form": "heilä",
+    "form_clean": "heilä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308636,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 9,
+    "form": "tällä",
+    "form_clean": "tällä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308637,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 9,
+    "form": "tuala",
+    "form_clean": "tuala",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308638,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 9,
+    "form": "šillä",
+    "form_clean": "šillä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308639,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 22,
+    "form": "näilä",
+    "form_clean": "näilä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308640,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 22,
+    "form": "noila",
+    "form_clean": "noila",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308641,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 22,
+    "form": "niillä",
+    "form_clean": "niillä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308642,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 10,
+    "form": "miulda",
+    "form_clean": "miulda",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308643,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 10,
+    "form": "šiulda",
+    "form_clean": "šiulda",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308644,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 10,
+    "form": "häneldä",
+    "form_clean": "häneldä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308645,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 23,
+    "form": "meildä",
+    "form_clean": "meildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308646,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 23,
+    "form": "teildä",
+    "form_clean": "teildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308647,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 23,
+    "form": "heildä",
+    "form_clean": "heildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308648,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 10,
+    "form": "täldä",
+    "form_clean": "täldä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308649,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 10,
+    "form": "tualda",
+    "form_clean": "tualda",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308650,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 10,
+    "form": "šildä",
+    "form_clean": "šildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308651,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 23,
+    "form": "näildä",
+    "form_clean": "näildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308652,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 23,
+    "form": "noilda",
+    "form_clean": "noilda",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308653,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 23,
+    "form": "niildä",
+    "form_clean": "niildä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308654,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 4,
+    "form": "miuna",
+    "form_clean": "miuna",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308655,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 4,
+    "form": "šiuna",
+    "form_clean": "šiuna",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308656,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 4,
+    "form": "hänenä",
+    "form_clean": "hänenä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308657,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 17,
+    "form": "meinä",
+    "form_clean": "meinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308658,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 17,
+    "form": "teinä",
+    "form_clean": "teinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308659,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 17,
+    "form": "heinä",
+    "form_clean": "heinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308660,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 4,
+    "form": "tänä",
+    "form_clean": "tänä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308661,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 4,
+    "form": "tuana",
+    "form_clean": "tuana",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308662,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 4,
+    "form": "šinä",
+    "form_clean": "šinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308663,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 17,
+    "form": "näinä",
+    "form_clean": "näinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308664,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 17,
+    "form": "noina",
+    "form_clean": "noina",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308665,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 17,
+    "form": "niinä",
+    "form_clean": "niinä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308666,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 5,
+    "form": "miukši",
+    "form_clean": "miukši",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308667,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 5,
+    "form": "šiukši",
+    "form_clean": "šiukši",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308668,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 5,
+    "form": "hänekši",
+    "form_clean": "hänekši",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308669,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 18,
+    "form": "meiksi",
+    "form_clean": "meiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308670,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 18,
+    "form": "teiksi",
+    "form_clean": "teiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308671,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 18,
+    "form": "heiksi",
+    "form_clean": "heiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308672,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 5,
+    "form": "täkši",
+    "form_clean": "täkši",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308673,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 5,
+    "form": "tuakši",
+    "form_clean": "tuakši",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308674,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 5,
+    "form": "šiksi",
+    "form_clean": "šiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308675,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 18,
+    "form": "näiksi",
+    "form_clean": "näiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308676,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 18,
+    "form": "noiksi",
+    "form_clean": "noiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308677,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 18,
+    "form": "niiksi",
+    "form_clean": "niiksi",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308678,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 12,
+    "form": "miunke",
+    "form_clean": "miunke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308679,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 12,
+    "form": "šiunke",
+    "form_clean": "šiunke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308680,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 12,
+    "form": "hänenke",
+    "form_clean": "hänenke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308681,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 25,
+    "form": "meinke",
+    "form_clean": "meinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308682,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 25,
+    "form": "teinke",
+    "form_clean": "teinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308683,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 25,
+    "form": "heinke",
+    "form_clean": "heinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308684,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 12,
+    "form": "tämänke",
+    "form_clean": "tämänke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308685,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 12,
+    "form": "tuanke",
+    "form_clean": "tuanke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308686,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 12,
+    "form": "ženke",
+    "form_clean": "ženke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308687,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 25,
+    "form": "näinke",
+    "form_clean": "näinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308688,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 25,
+    "form": "noinke",
+    "form_clean": "noinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308689,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 25,
+    "form": "niinke",
+    "form_clean": "niinke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308690,
+  "fields": {
+    "word": 4619,
+    "grammar_form": 11,
+    "form": "miutta",
+    "form_clean": "miutta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308691,
+  "fields": {
+    "word": 5447,
+    "grammar_form": 11,
+    "form": "šiutta",
+    "form_clean": "šiutta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308692,
+  "fields": {
+    "word": 3747,
+    "grammar_form": 11,
+    "form": "hänettä",
+    "form_clean": "hänettä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308693,
+  "fields": {
+    "word": 4717,
+    "grammar_form": 24,
+    "form": "meittä",
+    "form_clean": "meittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308694,
+  "fields": {
+    "word": 5786,
+    "grammar_form": 24,
+    "form": "teittä",
+    "form_clean": "teittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308695,
+  "fields": {
+    "word": 3796,
+    "grammar_form": 24,
+    "form": "heittä",
+    "form_clean": "heittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308696,
+  "fields": {
+    "word": 5795,
+    "grammar_form": 11,
+    "form": "tättä",
+    "form_clean": "tättä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308697,
+  "fields": {
+    "word": 5730,
+    "grammar_form": 11,
+    "form": "tuatta",
+    "form_clean": "tuatta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308698,
+  "fields": {
+    "word": 5607,
+    "grammar_form": 11,
+    "form": "šittä",
+    "form_clean": "šittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308699,
+  "fields": {
+    "word": 4836,
+    "grammar_form": 24,
+    "form": "näittä",
+    "form_clean": "näittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308700,
+  "fields": {
+    "word": 4805,
+    "grammar_form": 24,
+    "form": "noitta",
+    "form_clean": "noitta",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308701,
+  "fields": {
+    "word": 4749,
+    "grammar_form": 24,
+    "form": "niittä",
+    "form_clean": "niittä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308702,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 1,
+    "form": "ken",
+    "form_clean": "ken",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308703,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 14,
+    "form": "ket",
+    "form_clean": "ket",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308704,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 2,
+    "form": "kenen",
+    "form_clean": "kenen",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308705,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 3,
+    "form": "kedä",
+    "form_clean": "kedä",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308706,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 4,
+    "form": "kenä",
+    "form_clean": "kenä",
+    "alt_spellings": [
+      "kenenä"
+    ],
+    "alt_spellings_clean": [
+      "kenenä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308707,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 5,
+    "form": "kekši",
+    "form_clean": "kekši",
+    "alt_spellings": [
+      "kenekši"
+    ],
+    "alt_spellings_clean": [
+      "kenekši"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308708,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 6,
+    "form": "keššä",
+    "form_clean": "keššä",
+    "alt_spellings": [
+      "keneššä"
+    ],
+    "alt_spellings_clean": [
+      "keneššä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308709,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 7,
+    "form": "keštä",
+    "form_clean": "keštä",
+    "alt_spellings": [
+      "keneštä"
+    ],
+    "alt_spellings_clean": [
+      "keneštä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308710,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 8,
+    "form": "keh",
+    "form_clean": "keh",
+    "alt_spellings": [
+      "keneh"
+    ],
+    "alt_spellings_clean": [
+      "keneh"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308711,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 9,
+    "form": "kellä",
+    "form_clean": "kellä",
+    "alt_spellings": [
+      "kenellä"
+    ],
+    "alt_spellings_clean": [
+      "kenellä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308712,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 10,
+    "form": "keldä",
+    "form_clean": "keldä",
+    "alt_spellings": [
+      "keneldä"
+    ],
+    "alt_spellings_clean": [
+      "keneldä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308713,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 11,
+    "form": "kettä",
+    "form_clean": "kettä",
+    "alt_spellings": [
+      "kenettä"
+    ],
+    "alt_spellings_clean": [
+      "kenettä"
+    ]
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308714,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 12,
+    "form": "kenenke",
+    "form_clean": "kenenke",
+    "alt_spellings": [],
+    "alt_spellings_clean": []
+  }
+},
+{
+  "model": "lexicon.wordform",
+  "pk": 308715,
+  "fields": {
+    "word": 4053,
+    "grammar_form": 13,
+    "form": "kečči",
+    "form_clean": "kečči",
+    "alt_spellings": [
+      "kenečči"
+    ],
+    "alt_spellings_clean": [
+      "kenečči"
+    ]
   }
 }
 ]

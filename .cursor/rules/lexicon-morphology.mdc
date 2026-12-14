@@ -32,7 +32,7 @@ alwaysApply: true
 ## Оффлайн-пайплайн (пересборка данных)
 
 1. `import_stems` — `lexicon/stem_import/` (парсер `<code>` из `orig`)
-2. `import_pronouns` — 12 личных/указательных
+2. `import_pronouns` — 12 личных/указательных + вопросительный `ken` (короткий `ke-`, длинный `kene-` в alts)
 3. `import_negation_verb` — готовая парадигма `ei` (`v. negat.`; не из Stem)
 4. `generate_wordforms --pos=s.|a.|pron.|v.` — `lexicon/wordform_gen/`
 5. `generate_diminutives` — продуктивные `-ne` (category=`diminutive`; не затирается regenerate s.)

@@ -3,7 +3,7 @@
 
 Генератор: lexicon.wordform_gen (не runtime).
 s./a./pron. — именная парадигма; v. — глаголы (фазы 1–2).
-pron.: пропускает леммы из Mestoimenia (готовые таблицы, category=pron).
+pron.: пропускает готовые таблицы (Mestoimenia + ken и др. вопросительные).
 """
 
 from django.core.management.base import BaseCommand
@@ -11,13 +11,15 @@ from django.db import transaction
 
 from lexicon.models import GrammarForm, Word, WordForm
 from lexicon.ortho import normalize_soft_sign
-from lexicon.pronoun_import.data import INDECLINABLE_LEMMAS
+from lexicon.pronoun_import.data import INDECLINABLE_LEMMAS, INTERROGATIVE_PARADIGMS
 from lexicon.pronoun_import.data import LEMMAS as PERSONAL_PRONOUN_LEMMAS
 from lexicon.wordform_gen import generate_noun_forms, generate_verb_forms
 from lexicon.wordform_gen.rules_verbs import VERB_FORM_META
 
 SUPPORTED_POS = ("s.", "a.", "v.", "pron.")
 _PERSONAL_PRON = frozenset(lemma for lemma, _ in PERSONAL_PRONOUN_LEMMAS)
+_INTERROGATIVE_PRON = frozenset(INTERROGATIVE_PARADIGMS)
+_READY_PRON = _PERSONAL_PRON | _INTERROGATIVE_PRON
 _INDECL_PRON = frozenset(INDECLINABLE_LEMMAS)
 
 
@@ -33,10 +35,7 @@ def ensure_verb_grammar_forms() -> dict:
             },
         )
     codes = [c for c, *_ in VERB_FORM_META]
-    return {
-        gf.code: gf
-        for gf in GrammarForm.objects.filter(code__in=codes)
-    }
+    return {gf.code: gf for gf in GrammarForm.objects.filter(code__in=codes)}
 
 
 class Command(BaseCommand):
@@ -68,8 +67,7 @@ class Command(BaseCommand):
         else:
             category = GrammarForm.Category.NOUN
             gf_map = {
-                gf.code: gf
-                for gf in GrammarForm.objects.filter(category=category)
+                gf.code: gf for gf in GrammarForm.objects.filter(category=category)
             }
 
         if not gf_map:
@@ -79,11 +77,7 @@ class Command(BaseCommand):
             )
             return
 
-        qs = (
-            Word.objects.filter(pos__abbr=pos)
-            .prefetch_related("stems")
-            .order_by("id")
-        )
+        qs = Word.objects.filter(pos__abbr=pos).prefetch_related("stems").order_by("id")
         if limit:
             qs = list(qs[:limit])
         else:
@@ -94,7 +88,7 @@ class Command(BaseCommand):
         words_skip = 0
 
         for word in qs:
-            if pos == "pron." and word.word_clean.lower() in _PERSONAL_PRON:
+            if pos == "pron." and word.word_clean.lower() in _READY_PRON:
                 words_skip += 1
                 continue
 
@@ -169,7 +163,7 @@ class Command(BaseCommand):
                 word__pos__abbr=pos,
             )
             if pos == "pron.":
-                qs_del = qs_del.exclude(word__word_clean__in=_PERSONAL_PRON)
+                qs_del = qs_del.exclude(word__word_clean__in=_READY_PRON)
 
             # Сохранить ручные альты: (word_id, grammar_form_id, form) → list
             preserved_alts = {}
@@ -192,9 +186,7 @@ class Command(BaseCommand):
                     word__pos__abbr=pos,
                 )
                 if pos == "pron.":
-                    restore_qs = restore_qs.exclude(
-                        word__word_clean__in=_PERSONAL_PRON
-                    )
+                    restore_qs = restore_qs.exclude(word__word_clean__in=_PERSONAL_PRON)
                 to_update = []
                 for wf in restore_qs.iterator():
                     key = (wf.word_id, wf.grammar_form_id, wf.form)
@@ -202,9 +194,7 @@ class Command(BaseCommand):
                     if not alts:
                         continue
                     wf.alt_spellings = alts
-                    wf.alt_spellings_clean = [
-                        Word.search_prepare(a) for a in alts
-                    ]
+                    wf.alt_spellings_clean = [Word.search_prepare(a) for a in alts]
                     to_update.append(wf)
                 if to_update:
                     WordForm.objects.bulk_update(

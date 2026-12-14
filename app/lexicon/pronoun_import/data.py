@@ -19,6 +19,29 @@ INDECLINABLE_LEMMAS: List[str] = [
     "moneš",
 ]
 
+# Вопросительные с готовой парадигмой (не generate из Stem).
+# ken: Grammatika «ken (kene-, ke-)»; учебник/уроки — короткий ряд ke-
+# (Kenä, Kekši, Kellä…). Длинные kene- — alt_spellings для поиска.
+# Значение: code → (primary_form, [alt_spellings])
+INTERROGATIVE_PARADIGMS: Dict[str, Dict[str, Tuple[str, List[str]]]] = {
+    "ken": {
+        "nom_sg": ("ken", []),
+        "nom_pl": ("ket", []),
+        "gen_sg": ("kenen", []),
+        "part_sg": ("kedä", []),
+        "ess_sg": ("kenä", ["kenenä"]),
+        "transl_sg": ("kekši", ["kenekši"]),
+        "iness_sg": ("keššä", ["keneššä"]),
+        "elat_sg": ("keštä", ["keneštä"]),
+        "ill_sg": ("keh", ["keneh"]),
+        "ades_sg": ("kellä", ["kenellä"]),
+        "ablat_sg": ("keldä", ["keneldä"]),
+        "abess_sg": ("kettä", ["kenettä"]),
+        "com_sg": ("kenenke", []),
+        "prol_sg": ("kečči", ["kenečči"]),
+    },
+}
+
 # (lemma, number) — number: "sg" | "pl"
 LEMMAS: List[Tuple[str, str]] = [
     ("mie", "sg"),
