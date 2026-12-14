@@ -10854,5 +10854,29 @@
             "object_id": 210,
             "code": "12.9"
         }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 211,
+        "fields": {
+            "lesson": 12,
+            "number": 14,
+            "html_content": "<p><span style=\"font-size:1.12em;\">– Terveh!<br />\n– Tervehyttä šiula!<br />\n– Kuin šilma kučutah?<br />\n– Milma kučutah Katti. A kuin šilma kučutah?<br />\n– Milma kučutah Drʼuša. Katti, mityš familʼja šiula on?<br />\n– Mie olen Katti Smorodova.<br />\n– Katti, mityš izännimi šiula on?<br />\n– Mie olen Jekaterina Gavrilovna.<br />\n– O! Mie tiijän šiun tuattuo, hiän ennen ruado miun diedonke.<br />\n– Drʼuša, a mityš familʼja on šiula da mistä päin šie olet?<br />\n– Miun familʼja on Simonov, mie šynnyin Tolmačušša, opaššuin Lihoslavlʼan pedučiliščašša, nyt ruan školašša. Mie olen opaštaja. A šie jogo ruat ali vielä opaššut?<br />\n– Mie jo kakši vuotta kuin elän Tverissä. Mie ruan Gorʼkoin biblʼotekašša. Mie olen biblʼotekari.<br />\n– Katti, midä šie šuačet ruadua jouduaijalla?<br />\n– Mie šuačen lugie kniigua, kuunnella muuzikkua, kaččuo televiizorua, niegluo, ommella. Kežällä šuačen kävellä meččäh gribah da marjah. Ylen šuačen kupaija jovešša.<br />\n– Ylen hyvin! Ken šilma opašti ombelomah da nieglomah? Nämä ollah ylen hyvät naizen nerot!<br />\n– Milma opašti nieglomah miun buabo, konža mie olin vielä lapšena. A ombelomah mie iče opaššuin žurnualua myötʼ. Mie ombelin iččiellä varoin sinizen kežäplatʼjan.<br />\n– Katti, olet moločča!<br />\n– Passibo, Drʼuša! A šie kuin vietät omua jouduaigua?<br />\n– Mie olen kalaniekka. Pieneštä šuat kävelin tuatonke jovella ongittamah da laškomah verkoloida. Ylen šuačen kalarokkua!<br />\n– Da, tämä on vesʼma hyvä aijanvietändä!<br />\n– Katti, midä rubiet ruadamah huomena illalla?<br />\n– Da nimidä, Drʼuša, huomena illalla mie olen joudava.<br />\n– Läkki kinoh?<br />\n– Ka, läkki!<br />\n– Vaštuačemma huomena kinoteatran ieššä šeiččimen čuasun aigah!<br />\n– Hyvä! Tulen!<br />\n– Ka nyt miula pidäy jo lähtie! Kaikkie hyviä šiula, Katti!<br />\n– Passibo, Drʼuša, i šiula kaikkie hyviä! Nägiečemmä huomena!</span></p>",
+            "tags": [
+                4,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 159,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/12/698af8cf-fdd1-48f7-a339-83eae2efea13.mp3",
+            "content_type": 14,
+            "object_id": 211,
+            "code": "12.10"
+        }
     }
 ]
