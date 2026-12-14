@@ -8059,7 +8059,7 @@
       "title": "(nelläštoista) urokka",
       "slogan": "Vuotta myöt’ lindu laulau",
       "description": "Šiä. Vuuven aijat. Kuut. Nedelin päivät. Suutkat. Konža?\r\nEssiva, adessiva. Aziešanoin muuttuačenda. Translativa (Miksi?)",
-      "is_enabled": false
+      "is_enabled": true
     }
   },
   {
@@ -10769,7 +10769,7 @@
     "fields": {
       "lesson": 12,
       "number": 10,
-      "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä tekstašta kaikki iččiehizet aziešanat.</strong></span></p>\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve teksta Olʼon / Jyrrin puolešta.</strong></span></p>\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Smirnovin päivä</strong></span></p>\n<p><span style=\"font-size:1.12em;\">Ruadopäivinä myö noužemma aivokkazeh, šeiččimen čuasun aigah, peziečemmä, šuoriečemma. Jyrgi da Kirʼu männäh tanhuoh. Muatko varuštau huomnešpalua. Mie noššatan lapšet, autan Arsʼolla čistie hambahat da šuoriečie, šuvittelen Olʼon piädä. Huomnešpalan šyödyöh mie tyttärenke mänen jalgazin školah, žentän kuin ruan šielä opaštajana, a Olʼo opaštuu enžimäzeššä kluassašša. Jyrgi da Kirʼu mašinalla šuatetah Arsʼon lapšinpäiväkodih. Ruaduasʼsʼa myö tiijämmä, što hänellä šielä on hyvä: hänenke kizatah, händä kačotah, aijalleh šyötetäh da muata pannah. Päiväkoista mužikat ajetah ruavolla.</span></p>\n<p><span style=\"font-size:1.12em;\">Mie da Olʼo murginoičemma školašša puolenpäivän aigah, šielä on hyvä šyöndäpaikka da keittäjät varuššetah ylen magieda šyömistä. Buabo tulou školah Olʼuo vaš 14 čuasun aigah da hyö männäh kodih. Koissa Olʼo muuttuačou, juou čuajuo, luadiu kaikki kodiruavot da žen jälgeh lähtöy gulʼaimah pihalla. Urokat školašša ollah 15 čuasuh šuat, ka miula on vielä kaikenmuosʼtʼa ruaduo 17 čuasuh šuat. Ruavon jälgeh mie mänen päiväkodih Arsʼuo vaš da yheššä myö lähemmä kodih. Matalla myö kävymmä laukkah da oššamma šyömistä.</span></p>\n<p><span style=\"font-size:1.12em;\">Jyrgi da Kirʼu myöštiäčetäh kodih 18 čuasun aigah da ruatah tanhuošša. Myö, naizet, varuššamma šyömistä. Myö illasʼsʼamma 19 čuasun aigah, žen jälgeh mie da Olʼo pežemmä aštiet, Jyrgi kizuau Arsʼonke, buatʼko kaččou televiizorua, a muatko nieglou meilä varoin noskazie ali alazie, Kirʼu istuu internetašša. 21 čuasun aigah mie autan lapšilla peziečie da riiččiečie, Jyrgi lugou heilä šuarnoida. Lähellä 22 čuasuo myö laškiečemma muata.</span></p>\n<p><span style=\"font-size:1.12em;\">Joudupäivinä myö olemma läbi päivät lapšinke: čurajamma velospetoilla, konʼkilla ali šukšiloilla, kizuamma miäččyh, kävelemmä gostissa Mikulʼnʼalla, miun vanhemmin luona. Šuovattana kylbiečemmä kylyššä.</span></p>",
+      "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä tekstašta kaikki iččiehizet aziešanat.<br />\nLuve teksta Olʼon / Jyrrin puolešta.</strong></span></p>\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Smirnovin päivä</strong></span></p>\n<p><span style=\"font-size:1.12em;\">Ruadopäivinä myö noužemma aivokkazeh, šeiččimen čuasun aigah, peziečemmä, šuoriečemma. Jyrgi da Kirʼu männäh tanhuoh. Muatko varuštau huomnešpalua. Mie noššatan lapšet, autan Arsʼolla čistie hambahat da šuoriečie, šuvittelen Olʼon piädä. Huomnešpalan šyödyöh mie tyttärenke mänen jalgazin školah, žentän kuin ruan šielä opaštajana, a Olʼo opaštuu enžimäzeššä kluassašša. Jyrgi da Kirʼu mašinalla šuatetah Arsʼon lapšinpäiväkodih. Ruaduasʼsʼa myö tiijämmä, što hänellä šielä on hyvä: hänenke kizatah, händä kačotah, aijalleh šyötetäh da muata pannah. Päiväkoista mužikat ajetah ruavolla.</span></p>\n<p><span style=\"font-size:1.12em;\">Mie da Olʼo murginoičemma školašša puolenpäivän aigah, šielä on hyvä šyöndäpaikka da keittäjät varuššetah ylen magieda šyömistä. Buabo tulou školah Olʼuo vaš 14 čuasun aigah da hyö männäh kodih. Koissa Olʼo muuttuačou, juou čuajuo, luadiu kaikki kodiruavot da žen jälgeh lähtöy gulʼaimah pihalla. Urokat školašša ollah 15 čuasuh šuat, ka miula on vielä kaikenmuosʼtʼa ruaduo 17 čuasuh šuat. Ruavon jälgeh mie mänen päiväkodih Arsʼuo vaš da yheššä myö lähemmä kodih. Matalla myö kävymmä laukkah da oššamma šyömistä.</span></p>\n<p><span style=\"font-size:1.12em;\">Jyrgi da Kirʼu myöštiäčetäh kodih 18 čuasun aigah da ruatah tanhuošša. Myö, naizet, varuššamma šyömistä. Myö illasʼsʼamma 19 čuasun aigah, žen jälgeh mie da Olʼo pežemmä aštiet, Jyrgi kizuau Arsʼonke, buatʼko kaččou televiizorua, a muatko nieglou meilä varoin noskazie ali alazie, Kirʼu istuu internetašša. 21 čuasun aigah mie autan lapšilla peziečie da riiččiečie, Jyrgi lugou heilä šuarnoida. Lähellä 22 čuasuo myö laškiečemma muata.</span></p>\n<p><span style=\"font-size:1.12em;\">Joudupäivinä myö olemma läbi päivät lapšinke: čurajamma velospetoilla, konʼkilla ali šukšiloilla, kizuamma miäččyh, kävelemmä gostissa Mikulʼnʼalla, miun vanhemmin luona. Šuovattana kylbiečemmä kylyššä.</span></p>",
       "tags": [
         7
       ]
@@ -11851,6 +11851,125 @@
       "content_type": 14,
       "object_id": 220,
       "code": "13.7"
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 168,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/5fdbbb52-06a9-474f-ac25-a9aeabbb00ca.mp3",
+      "content_type": 12,
+      "object_id": 14,
+      "code": "14.0"
+    }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 222,
+    "fields": {
+      "lesson": 14,
+      "number": 2,
+      "html_content": "<table class=\"table table-borderless mx-auto\" style=\"width:500px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>***</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Čirone, čorone,<br />\n\t\t\tTule miän pihalla,<br />\n\t\t\tŠyötän, juotan,<br />\n\t\t\tSkammizella issutan,<br />\n\t\t\tŠillan korvašša lebäytän,<br />\n\t\t\tGoran alla šuatan,<br />\n\t\t\tRuučan tagah ehätän,<br />\n\t\t\tKandozella šeizatan,<br />\n\t\t\tVerejän šagaralda kačahan,<br />\n\t\t\tJällesti muhahan.</span></td>\n\t\t</tr>\n\t</tbody>\n</table>",
+      "tags": [
+        9,
+        13
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 169,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/8fa48085-a8f8-47e5-b044-283082a56247.mp3",
+      "content_type": 14,
+      "object_id": 222,
+      "code": "14.1"
+    }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 223,
+    "fields": {
+      "lesson": 14,
+      "number": 3,
+      "html_content": "<h4 style=\"text-align: center;\"><strong>Šiä</strong></h4>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td class=\"table-info\"><span style=\"font-size:1.12em;\">pouda / kajoš päivä<br />\n\t\t\tčirone čirottau / päiväne paistau<br />\n\t\t\ttuulou<br />\n\t\t\ttuulennenä<br />\n\t\t\ttyyni šiä<br />\n\t\t\tvihmuu / vihmašiä<br />\n\t\t\tčihmerdäy vihmua / unettau<br />\n\t\t\tpilvi<br />\n\t\t\tpilvišiä<br />\n\t\t\ttumana</span></td>\n\t\t\t<td class=\"table-info\"><span style=\"font-size:1.12em;\">ukonjyry<br />\n\t\t\tukonvemmelʼ<br />\n\t\t\traisʼ<br />\n\t\t\tlunda laškou<br />\n\t\t\tpöyry<br />\n\t\t\tpöyryöy<br />\n\t\t\tpakkane paugau<br />\n\t\t\thalla<br />\n\t\t\tpihalla on ägie<br />\n\t\t\tpihalla on vilu</span></td>\n\t\t</tr>\n\t</tbody>\n</table>",
+      "tags": [
+        3,
+        13
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 170,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/2794d084-1467-4280-bada-ac126e855583.mp3",
+      "content_type": 14,
+      "object_id": 223,
+      "code": "14.2"
+    }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 224,
+    "fields": {
+      "lesson": 14,
+      "number": 4,
+      "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Mityš šiä tämpiänä on? Mityš šiä oli eglein? Mityš šiä lieu huomena?</strong></span></p>",
+      "tags": [
+        7
+      ]
+    }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 225,
+    "fields": {
+      "lesson": 14,
+      "number": 5,
+      "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luaji oma dialoga primierua myötʼ.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">– Allo!<br />\n\t\t\t– Terveh Nata! Täššä on Ivo!<br />\n\t\t\t– Terveh Ivo! Kuin elät?<br />\n\t\t\t– Passibo, hyvin. Mityš šiä teilä on?<br />\n\t\t\t– Petroskoissa vihmuu läbi päivät. Taivaš on katettu pilvilöillä. Emmä nähnyn čirosʼtʼa jo kolme nedelie. Pihalla on vilu. Ka mityš šiä on Tolmačušša?<br />\n\t\t\t– Päiväne paistau, on pouda, pihalla on ägie. Tule meilä gostih! Rubiemma jovella ajelomah da marjah kävelömäh!<br />\n\t\t\t– Hyvällä mielin tulen!<br />\n\t\t\t– Vuotan!</span></td>\n\t\t</tr>\n\t</tbody>\n</table>",
+      "tags": [
+        4,
+        13
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 171,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/7d6123ca-437b-4eb1-9ea5-9c0849317121.mp3",
+      "content_type": 14,
+      "object_id": 225,
+      "code": "14.3"
+    }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 226,
+    "fields": {
+      "lesson": 14,
+      "number": 6,
+      "html_content": "<h4 style=\"text-align: center;\"><strong>Vihma ukonjyrynke</strong></h4>\n\n<p><span style=\"font-size:1.12em;\">Vihakaldi läheni pilvi. Edähänä kuululdi ukonjyry. Kaikki tyynisty. Tuuleldi vilune tuulut i peitty tuhjozih. Hänellä jällesti puhahti vägövä tuulennenä.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Proidi. Uuveštah kaikki iänettä. Langei kakši, kolme tipahušta i kerdah räiskäi tulda. Jurahti ukko i jurizenda kajuon läksi vozduhua myötʼ.</span></p>\n\n<p style=\"text-align: right;\"><em><span style=\"font-size:1em;\">Karielan kielen učebnikka -kniigašta</span></em></p>",
+      "tags": [
+        9,
+        13
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 172,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/14/3e1f6d61-a168-4978-b677-0b2892586102.mp3",
+      "content_type": 14,
+      "object_id": 226,
+      "code": "14.4"
     }
   }
 ]
