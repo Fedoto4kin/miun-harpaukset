@@ -77,6 +77,8 @@ export default {
     } finally {
       this.loading = false;
       this.updateDocumentTitle();
+      // Список уроков появляется только после loading=false — скролл сайдбара к deep-link
+      this.scrollSidebarToActiveLesson();
     }
   },
   computed: {
@@ -128,6 +130,21 @@ export default {
         null;
       this.$router.push({ path: `/lessons/${lesson.number}` });
       this.updateDocumentTitle();
+      this.scrollSidebarToActiveLesson();
+    },
+    scrollSidebarToActiveLesson() {
+      if (!this.activeLesson || this.loading) return;
+
+      this.$nextTick(() => {
+        const sidebar = document.getElementById('lesson-list');
+        const lessonEl = document.getElementById(`heading${this.activeLesson.id}`);
+        if (!sidebar || !lessonEl) return;
+
+        const offset =
+          sidebar.scrollTop +
+          (lessonEl.getBoundingClientRect().top - sidebar.getBoundingClientRect().top);
+        sidebar.scrollTo({ top: Math.max(0, offset - 8), behavior: 'smooth' });
+      });
     },
     handleRoute() {
       const lessonId = this.$route.params.id;
