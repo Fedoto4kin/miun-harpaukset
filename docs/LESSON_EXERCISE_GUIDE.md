@@ -2,7 +2,7 @@
 
 Практическое руководство по интерактивным упражнениям курса **«Miun harpaukšet karielan kieleh»**: как выбрать тип, собрать `Exercise.data`, связать с HTML-подводкой модуля и (при необходимости) добавить новый тип в код.
 
-Составлено по аудиту **57** объектов `lessons.exercise` в [`app/lessons/fixtures/lessons.json`](../app/lessons/fixtures/lessons.json) (уроки 1–12; в 13–25 упражнений пока нет), схемам в [`app/lessons/exercises/`](../app/lessons/exercises/), Vue-фабрике и учебнику-источнику `Novak_Miun_harpaukset_v_petcat.pdf`.
+Составлено по аудиту **68** объектов `lessons.exercise` в [`app/lessons/fixtures/lessons.json`](../app/lessons/fixtures/lessons.json) (уроки 1–14; 15–25 пока без Annanda), схемам в [`app/lessons/exercises/`](../app/lessons/exercises/), Vue-фабрике и учебнику-источнику `Novak_Miun_harpaukset_v_petcat.pdf`.
 
 Смежные документы:
 
@@ -29,7 +29,7 @@ Lesson
 | Модель + enum | `app/lessons/models/exercise.py` |
 | JSON Schema | `app/lessons/exercises/*.py` (`ExerciseSchema`) |
 | Фабрика Vue | `client/src/components/lessons/exercises/ExerciseFabricComponent.vue` |
-| API | `ExerciseSerializer`: `id`, `exercise_type`, `data`, `has_answers_check` |
+| API | `ExerciseSerializer`: `id`, `exercise_type`, `data`, `has_answers_check`, `order` |
 
 **Инварианты:**
 
@@ -38,7 +38,7 @@ Lesson
 - Runtime-валидации `data` при save в admin **нет** (есть `schema.validate()` и тест `test_exercise_schemas.py` на `fill_default()`).
 - Пустой `data` / `{}` при `pre_save` заполняется из `fill_default()`.
 
-Показ: после HTML модуля рендерятся все `exercises` модуля (`ModuleContentComponent`). Порядок — по PK / порядку создания (явного `ordering` у Exercise нет). На одном модуле может быть несколько Annanda (эталон: L9 #2, module 156 → pk 39 + 40).
+Показ: после HTML модуля рендерятся все `exercises` модуля (`ModuleContentComponent`). Порядок — поле **`Exercise.order`** (`null` по умолчанию), затем `id` (`Meta.ordering = ["order", "id"]`). Между блоками на модуле — `gap: 2rem`. На одном модуле может быть несколько Annanda (эталоны: L9 #2 → pk 40 `order=1` + 39 `order=2`; L14 #15 → pk 67/68). Если упражнений > 1 — **явно** проставляйте `order` (1, 2, …); иначе порядок уедет в порядок pk.
 
 ---
 
@@ -76,12 +76,13 @@ Lesson
 
 Источник: учебник Новак. Сначала определите **педагогический жест**, потом тип:
 
-| Задание в книге / методике | Тип | Частота в L1–12 |
+| Задание в книге / методике | Тип | Частота в L1–14 |
 |---|---|---:|
-| Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 21 |
-| Предложения / текст с пропусками | **FillBlankText** | 16 |
+| Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 23 |
+| Предложения / текст с пропусками | **FillBlankText** | 21 |
 | Сопоставить пары (антонимы, перевод, «слово↔слово») | **MatchPair** | 7 |
 | Вставить буквы/дифтонги в слово (ранние уроки) | **FillBlank** | 3 |
+| Загадка / ответ по кнопке-подсказке | **InteractiveHint** | 3 |
 | Собрать слово из слогов | **SyllableAssembly** | 2 |
 | Тест: верно/неверно или выбор из вариантов | **FillGapWithChoice** | 2 |
 | Сплошной текст + слоты (как MatchPair) + банк слов | **FillTextSlots** | 1 |
@@ -90,8 +91,8 @@ Lesson
 | Подставить имя/лексему в предложение-слот | **MatchPairSentenceSlot** | 1 |
 | Один признак → несколько голов (или наоборот) | **MatchPairMultiple** | 1 |
 | Филворд | **FillWord** | 1 |
-| Загадка / ответ по кнопке-подсказке | **InteractiveHint** | 1 |
 | Рисование на фоне (циферблаты и т.п.) | **CanvasDrawing** | 1 |
+| Таблица toži/valehuš (✓/✗) без Exercise | **HTML CSS-квиз** (L9.14, L14 #13) | — |
 | Только обсуждение / свободный ответ / устно | HTML-only модуль | — |
 
 Правила отбора:
@@ -156,7 +157,7 @@ Lesson
 
 Канонические pk — эталоны для копирования при добавлении через Cursor. Полный реестр pk → урок/модуль — в §9.
 
-### 6.1. FillBlankTable (21)
+### 6.1. FillBlankTable (23)
 
 **Когда:** падежные/числовые таблицы, «ед. ↔ мн.», колонки форм.
 
@@ -180,7 +181,7 @@ Lesson
 - Ячейка: `{ "content": "…", "class": ["table-info"]? }`.
 - HTML в `content` допустим точечно (`<mark>`, бейджи), но без нужды не усложняйте.
 
-### 6.2. FillBlankText (16)
+### 6.2. FillBlankText (21)
 
 **Когда:** предложения/абзацы с пропусками.
 
@@ -198,10 +199,11 @@ Lesson
 ```
 
 - Канон: **pk=6** (mod 52, L3), **pk=29** (mod 132, L7).
-- Опционально: `title`, `example` (строка с тем же маркером), `afterWord` (HTML под текстом).
+- Опционально: `title` (HTML через `v-html`, класс `.exercise-title` — **шрифт body**, не `h1`–`h5`), `example` (строка с тем же маркером), `afterWord` (HTML под текстом).
 - Несколько блоков в `texts[]` — отдельные группы на экране.
 - Элемент `text[]`: строка (целый ряд, как раньше) **или** объект `{ "content": "[n*:…]", "newLine": true }` — `newLine: true` явно начинает новый ряд; `{ex}` в prefills = пример (read-only) в том же ряду.
 - check=false + `[N*:-]`: pk 13, 43, 56. Канон рядов с `newLine` / `{ex}`: **pk=66** (mod 229, L14).
+- Два Annanda на одном модуле + `title` с `<mark>` на окончаниях: **pk=67/68** (mod 235, L14 #15; `order` 1/2).
 
 ### 6.3. MatchPair (7)
 
@@ -224,7 +226,7 @@ Lesson
 - Канон: **pk=54** (один `questions[0]` × много pairs), **pk=39** (с `title`).
 - Предпочтительный стиль: **один** question-блок со многими `pairs`. Альтернатива в фикстуре — много questions по одному pair (pk 25, 44, 50); для новых не размножайте без причины.
 - Проверка по **индексу** после shuffle UI: `pair` сопоставляется с `word` той же записи. Дубликаты `word` допустимы только если ключ однозначен по записи.
-- Два exercise на модуле: 39 + 40 (разные `title`).
+- Два exercise на модуле: 39 + 40 (разные `title`; `order` 2 и 1 — Ulgonägö первым). `title` тоже через `.exercise-title` (body-шрифт), не выносить те же ярлыки в `h5` HTML модуля.
 
 ### 6.4. FillBlank (3)
 
@@ -401,7 +403,7 @@ Lesson
 - `field` — строки одинаковой длины (буквы поля); координаты **1-based** `row:col`.
 - `prefilledWords` опционален (уже «найденные» при старте).
 
-### 6.12. InteractiveHint (1)
+### 6.12. InteractiveHint (3)
 
 ```json
 {
@@ -415,8 +417,9 @@ Lesson
 }
 ```
 
-- Канон: **pk=38** (mod 153, L8).
+- Канон: **pk=38** (mod 153, L8); также pk **61** (L12), **69** (L14 #17 / загадки).
 - Ответ показывается удержанием кнопки-подсказки; автопроверки ввода нет.
+- Ключи загадок часто в разделе **Avuamet** в конце учебника, а не на странице упражнения.
 
 ### 6.13. CanvasDrawing (1)
 
@@ -438,7 +441,7 @@ Lesson
 
 ## 7. Workflow: добавить задание через Cursor
 
-Целевой сценарий — уроки 13–25 и правки L1–12.
+Целевой сценарий — уроки 15–25 и правки L1–14.
 
 ### 7.1. Контент (типовой путь)
 
@@ -455,10 +458,11 @@ Lesson
    - `exercise_type` = точная строка enum
    - `has_answers_check` = true/false по §4
    - `data` = JSON
-6. Новый pk — следующий свободный (сейчас max 65; pk 24 отсутствует — не переиспользовать без нужды).
-7. Если есть аудио — `LessonSpeech` на модуль (тег `listen` появится при save).
-8. Проверить в UI: `/lessons/{lessonId}/{moduleId}` — рендер, проверка, confetti, мобильная вёрстка.
-9. При деплое контента: dump/loaddata `lessons` (как для HTML), не забыть теги после admin-save.
+6. Новый pk — следующий свободный (сейчас max **69**; pk 24 отсутствует — не переиспользовать без нужды).
+7. Если на модуле ≥2 Exercise — заполнить `order` (1, 2, …).
+8. Если есть аудио — `LessonSpeech` на модуль (тег `listen` появится при save).
+9. Проверить в UI: `/lessons/{lessonId}/{moduleId}` — рендер, проверка, confetti, мобильная вёрстка.
+10. При деплое контента: dump/loaddata `lessons` (как для HTML), не забыть теги после admin-save.
 
 ### 7.2. Чеклист автора (перед сдачей)
 
@@ -469,11 +473,12 @@ Lesson
 - [ ] Для Table: `rows`/`cols` = реальные размеры; без рассинхрона
 - [ ] Для SentenceAssembly*: все валидные предложения в `answers`
 - [ ] Для MatchPairSentenceSlot: формат pk=31 (`variants` + `sentence`), не fill_default
-- [ ] HTML-подводка не дублирует весь интерактив «вручную» inputs (исключение L9.14 уже зафиксировано в HTML-гайде)
+- [ ] При ≥2 Exercise на модуле — явный `order`
+- [ ] HTML-подводка не дублирует весь интерактив «вручную» inputs (исключения CSS-квиз: L9.14, L14 #13 — HTML-гайд §4.11)
 
 ### 7.3. Правка существующего
 
-- Менять форму JSON существующего типа **без** миграции контента всех 57 записей нельзя.
+- Менять форму JSON существующего типа **без** миграции контента всех записей нельзя.
 - Точечные правки ключей/опечаток в `data` — ок.
 - Смена `exercise_type` у живого exercise — только вместе с полной пересборкой `data` под новую схему.
 
@@ -499,7 +504,7 @@ Props компонента: минимум `data`; если проверка о�
 
 ---
 
-## 9. Реестр упражнений L1–12
+## 9. Реестр упражнений L1–14
 
 | pk | type | check | L | mod | # | теги (снимок) |
 |---:|------|:-----:|--:|----:|--:|------|
@@ -561,8 +566,18 @@ Props компонента: минимум `data`; если проверка о�
 | 57 | FillBlankTable | ✓ | 12 | 201 | 4 | write+listen+key |
 | 58 | FillBlankText | ✓ | 12 | 202 | 5 | write+listen+key |
 | 59 | CanvasDrawing | ✗ | 12 | 205 | 8 | write |
+| 60 | FillBlankText | ✓ | 12 | 206 | 9 | write+listen+key |
+| 61 | InteractiveHint | ✓ | 12 | 210 | 13 | game+listen+key |
+| 62 | FillBlankTable | ✓ | 13 | 214 | 4 | write+listen+key |
+| 63 | FillBlankText | ✗ | 13 | 215 | 5 | write |
+| 64 | FillBlankTable | ✓ | 13 | 216 | 6 | write+listen+key |
+| 65 | FillTextSlots | ✓ | 14 | 227 | 7 | write+listen |
+| 66 | FillBlankText | ✓ | 14 | 229 | 9 | write+key |
+| 67 | FillBlankText | ✓ | 14 | 235 | 15 | write+listen+key (`order=1`) |
+| 68 | FillBlankText | ✓ | 14 | 235 | 15 | write+listen+key (`order=2`) |
+| 69 | InteractiveHint | ✓ | 14 | 237 | 17 | game+listen+key |
 
-pk **24** в фикстуре отсутствует.
+pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2) заданы `order` 2/1.
 
 ---
 
@@ -575,8 +590,9 @@ pk **24** в фикстуре отсутствует.
 3. **`rows` ≠ `len(table)`** у части старых Table (pk 21, 28, 45, 48, 49, 57) — для новых выравнивать.
 4. **Нет runtime validate** в admin — опечатка в маркере всплывёт только в UI.
 5. **HTML внутри JSON** (`afterWord`, ячейки, `<b>` в words) — допустимо точечно; не превращать Exercise в второй CKEditor.
-6. **L9.14** — CSS-квиз в HTML модуля, не Exercise (зафиксировано в HTML-гайде).
+6. **CSS-квиз в HTML** (не Exercise): L9.14 и L14 #13 (toži/valehuš) — см. HTML-гайд §4.11. Не плодить третий вариант без нужды.
 7. **Проверка мягкого знака**: typed-answer типы снимают `ʼ’ʹ'` перед сравнением (см. `exerciseAnswerNormalize.js`); в ключах всё равно пишите канон `ʼ`.
+8. **`Exercise.order`**: nullable; без значения среди «пустых» сортировка по `id`. Для новых мульти-Annanda всегда задавать явно.
 
 ---
 

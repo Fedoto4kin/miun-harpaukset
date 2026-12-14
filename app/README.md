@@ -251,6 +251,24 @@ docker compose -f docker-compose.internal.yml exec -T web \
 
 Подробности пайплайна: `.cursor/rules/lexicon-morphology.mdc`, остатки — `backlog.md` → MORPH-*.
 
+### Уроки: локаль → прод (контент + миграции)
+
+Типичный путь после заливки L13/L14-подобных пакетов:
+
+1. **Прод — страховка** (перед destructive reload / migrate):
+   ```bash
+   mkdir -p ~/backups
+   docker compose -f docker-compose.internal.yml exec -T web \
+     python manage.py dumpdata lessons --indent 4 \
+     > ~/backups/lessons_pre_YYYYMMDD_HHMMSS.json
+   # опционально полный PG:
+   # docker compose -f docker-compose.internal.yml exec -T db \
+   #   pg_dump -U "$PG_USER" -d mhkk -Fc -f /tmp/mhkk_pre.dump
+   ```
+2. Локаль: commit фикстуры + media + код → push.
+3. Прод: `git pull` → `./upgrade.sh` (migrate) → SPA (alpine-копирование, если нет sudo) → `./reload_lessons_fixtures.sh -y`.
+4. Проверка: `https://karielankieleh.ru/api/v0/modules/` (фильтр lesson) и media по **HTTPS** (не `http://127.0.0.1/media` — другой server block → 404).
+
 ### Уроки с прода → локально (полный поток, без SSH с локали)
 
 Схема: **прод (dump) → git commit/push → локаль (pull) → `./reload_lessons_fixtures.sh`**.  

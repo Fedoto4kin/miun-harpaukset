@@ -45,10 +45,13 @@ miun-harpaukset/
 ```
 Lesson (number, title, slogan, description, is_enabled)
   └── Module (number, html_content, tags)
-        ├── Exercise[] (exercise_type, data JSON, has_answers_check)
+        ├── Exercise[] (exercise_type, data JSON, has_answers_check, order?)
+        │     # Meta.ordering = order, id; при ≥2 Annanda на модуле — задавать order явно
         ├── GrammarComment? (OneToOne, html_content, lang, summary)
         └── LessonSpeech? (GenericFK: Lesson | Module)
 ```
+
+Заполнение по книге: `docs/LESSON_FILL_FROM_BOOK.md` (L13–14 эталоны: Заставки для `N.0`, Avuamet для ключей, CSS-квиз toži/valehuš, AIGA bake-PNG, `Exercise.order`).
 
 `Module.html_content` может содержать плейсхолдер `[[widget:lesson_cover]]`.
 
@@ -145,6 +148,8 @@ API в основном **read-only**. Запись — через Django Admin.
 **Local (`docker-compose.yml`):** nginx:80, django:8000, vue serve:8080, postgres, pgadmin:5050.
 
 **Prod (`docker-compose.internal.yml` + host nginx):** контейнеры `mhkk_web`, `mhkk_db`, build-only `mhkk_client`; статика → `/var/www/mhkk_client`. Деплой: `./upgrade.sh` или вручную по `app/README.md`. Без passwordless sudo для SPA: копирование dist через Docker-том (alpine). Апгрейд PG major — dump/restore (§2.1).
+
+Большой деплой уроков (фикстура + миграции): перед `reload_lessons_fixtures` снять дамп в `~/backups/`; после — проверить media по **HTTPS** (localhost HTTP `/media` может 404 из-за другого server block).
 
 ## 8. Админка
 

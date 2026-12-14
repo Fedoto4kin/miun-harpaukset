@@ -17,33 +17,36 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 - **Теги** `write` / `task` / `game` / `test` — жанр; `listen` / `key` — авто по speech / `has_answers_check` (signals).
 - Не каждое задание из книги = Exercise: свободный/устный ответ → HTML-only модуль.
 
-## Выбор типа (частота L1–12)
+## Выбор типа (частота L1–14)
 
 | Жест | Тип |
 |---|---|
-| Таблица с пропусками | `FillBlankTable` (21) |
-| Текст/предложения с пропусками | `FillBlankText` (16) |
+| Таблица с пропусками | `FillBlankTable` (23) |
+| Текст/предложения с пропусками | `FillBlankText` (21) |
 | Пары A↔B | `MatchPair` (7) |
 | Буквы в слове (фонетика) | `FillBlank` (3) |
+| Загадка / подсказка | `InteractiveHint` (3) |
 | Слоги → слово | `SyllableAssembly` |
 | Тест radio/checkbox | `FillGapWithChoice` (`[*n:…]`) |
 | Сплошной текст + слоты MatchPair + банк | `FillTextSlots` (`[*n:…]` + `variants`) |
 | Собрать предложение | `SentenceAssembly` / `…Prefilled` |
 | Лексема → предложение-слот | `MatchPairSentenceSlot` (формат pk=31!) |
 | Один word → несколько pair | `MatchPairMultiple` |
-| Филворд / загадка | `FillWord` / `InteractiveHint` |
+| Филворд | `FillWord` |
 | Рисование на фоне | `CanvasDrawing` |
+| Таблица toži/valehuš | HTML CSS-квиз (L9.14 / L14 #13), не новый тип |
 
-Каноны для копирования: Table pk 15–16; Text pk 6; MatchPair pk 54/39; FillBlank pk 2; Slot pk 31; Gap pk 22; FillTextSlots pk 65.
+Каноны: Table 15–16; Text 6 / `newLine`+`{ex}` **66**; MatchPair 54/39+40 (`order`); FillTextSlots **65**; InteractiveHint 38/69; два Text на модуле **67/68** + `order`.
 
 ## Маркеры (не смешивать)
 
 - `FillBlank`: `[**:ANSWERS]` (звёздочки = ширина; `\|` = альтернативы)
-- `FillBlankText` / `FillBlankTable`: `[n*:ANSWERS{PREFILLED}]`; в Table ещё `{TEXT}` = span
+- `FillBlankText` / `FillBlankTable`: `[n*:ANSWERS{PREFILLED}]`; в Table ещё `{TEXT}` = span; Text: `newLine` / `{ex}`
 - `FillGapWithChoice` / `FillTextSlots`: `[*n:ANSWERS]` (звезда **перед** числом)
 - SentenceAssembly*: слоты в `answers` через `|`
 - Свободный пропуск без ключа: `[N*:-]` + `has_answers_check=false`
-- Мягкий знак в данных: **U+02BC `ʼ`**; альтернативы только `|`, не `/`
+- Мягкий знак в данных: **U+02BC `ʼ`** (typed-check игнорирует `ʼ’ʹ'`); альтернативы только `|`, не `/`
+- `title` у Text/MatchPair/FillTextSlots — body-шрифт (`.exercise-title`), не `h1`–`h5`
 
 ## Инварианты при правке/добавлении
 
@@ -52,7 +55,8 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 - `MatchPairSentenceSlot`: писать `{variants, questions:[{pairs:[{pair, sentence}]}]}` как pk=31 — **не** копировать schema `fill_default` (там устаревший MatchPair/`word`).
 - Table: `rows`/`cols` = реальные размеры `table`; `class` — массив вроде `["table-borderless"]` (Vue `:class` также примет string).
 - Проверка ответов на клиенте; admin `data` при save по схеме не валидируется.
-- Новый pk exercise — следующий после max в фикстуре (сейчас 65; pk 24 отсутствует).
+- `Exercise.order` (`null` ок): при ≥2 Annanda на модуле задавать явно; UI `ordering = order, id`; gap между блоками 2rem.
+- Новый pk exercise — следующий после max в фикстуре (сейчас **69**; pk 24 отсутствует).
 
 ## Новый тип в коде
 
