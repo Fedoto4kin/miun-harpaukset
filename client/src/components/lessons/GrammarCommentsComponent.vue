@@ -145,21 +145,28 @@ export default {
   font-weight: 600;
 }
 
+/* Scoped th/td backgrounds above beat Bootstrap variants — restore them. */
 .comment-content >>> table th.table-info,
 .comment-content >>> table td.table-info,
 .comment-content >>> table tr.table-info > th,
-.comment-content >>> table tr.table-info > td {
-  background-color: #cff4fc;
+.comment-content >>> table tr.table-info > td,
+.comment-content >>> figure.table > table th.table-info,
+.comment-content >>> figure.table > table td.table-info {
+  background-color: var(--bs-table-bg, #cff4fc);
 }
 
 .comment-content >>> table th.table-warning,
-.comment-content >>> table td.table-warning {
-  background-color: #fff3cd;
+.comment-content >>> table td.table-warning,
+.comment-content >>> figure.table > table th.table-warning,
+.comment-content >>> figure.table > table td.table-warning {
+  background-color: var(--bs-table-bg, #fff3cd);
 }
 
 .comment-content >>> table th.table-active,
-.comment-content >>> table td.table-active {
-  background-color: rgba(0, 0, 0, 0.075);
+.comment-content >>> table td.table-active,
+.comment-content >>> figure.table > table th.table-active,
+.comment-content >>> figure.table > table td.table-active {
+  background-color: var(--bs-table-bg, rgba(0, 0, 0, 0.075));
 }
 
 .comment-content >>> table th,

@@ -1,6 +1,10 @@
-/* CKEditor 5 wraps tables in <figure class="table"> and drops Bootstrap
-   `table` / `align="center"`. Variant fills then vanish: BS 5.3 paints
-   .table-info via --bs-table-bg only on cells of `.table`. */
+/*
+ * CKEditor 5 wraps lesson tables as:
+ *   <figure class="table" style="width:…"><table>…</table></figure>
+ * and moves Bootstrap's `table` class onto <figure>. Bootstrap's cell paint
+ * (`.table > :not(caption) > * > *` + `--bs-table-bg` from `.table-info` etc.)
+ * then no longer matches. Bridge the class onto the real <table>.
+ */
 
 figure.table {
   margin-left: auto;
@@ -8,29 +12,38 @@ figure.table {
 }
 
 figure.table > table {
+  --bs-table-color-type: initial;
+  --bs-table-bg-type: initial;
+  --bs-table-color-state: initial;
+  --bs-table-bg-state: initial;
+  --bs-table-color: var(--bs-emphasis-color);
+  --bs-table-bg: var(--bs-body-bg);
+  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-color: var(--bs-emphasis-color);
+  --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
+  --bs-table-active-color: var(--bs-emphasis-color);
+  --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
+  --bs-table-hover-color: var(--bs-emphasis-color);
+  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
   width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-color: var(--bs-table-border-color);
 }
 
-.table-info {
-  background-color: #cff4fc;
+figure.table > table > :not(caption) > * > * {
+  padding: 0.5rem 0.5rem;
+  color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+  background-color: var(--bs-table-bg);
+  border-bottom-width: var(--bs-border-width);
+  box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
 }
 
-tr.table-info > th,
-tr.table-info > td,
-thead.table-info > tr > th,
-thead.table-info > tr > td {
-  background-color: #cff4fc;
+figure.table > table > tbody {
+  vertical-align: inherit;
 }
 
-.table-warning {
-  background-color: #fff3cd;
-}
-
-tr.table-warning > th,
-tr.table-warning > td {
-  background-color: #fff3cd;
-}
-
-.table-active {
-  background-color: rgba(0, 0, 0, 0.075);
+figure.table > table > thead {
+  vertical-align: bottom;
 }
