@@ -10752,5 +10752,107 @@
             "object_id": 206,
             "code": "12.6"
         }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 207,
+        "fields": {
+            "lesson": 12,
+            "number": 10,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä tekstašta kaikki iččiehizet aziešanat.</strong></span></p>\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve teksta Olʼon / Jyrrin puolešta.</strong></span></p>\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Smirnovin päivä</strong></span></p>\n<p><span style=\"font-size:1.12em;\">Ruadopäivinä myö noužemma aivokkazeh, šeiččimen čuasun aigah, peziečemmä, šuoriečemma. Jyrgi da Kirʼu männäh tanhuoh. Muatko varuštau huomnešpalua. Mie noššatan lapšet, autan Arsʼolla čistie hambahat da šuoriečie, šuvittelen Olʼon piädä. Huomnešpalan šyödyöh mie tyttärenke mänen jalgazin školah, žentän kuin ruan šielä opaštajana, a Olʼo opaštuu enžimäzeššä kluassašša. Jyrgi da Kirʼu mašinalla šuatetah Arsʼon lapšinpäiväkodih. Ruaduasʼsʼa myö tiijämmä, što hänellä šielä on hyvä: hänenke kizatah, händä kačotah, aijalleh šyötetäh da muata pannah. Päiväkoista mužikat ajetah ruavolla.</span></p>\n<p><span style=\"font-size:1.12em;\">Mie da Olʼo murginoičemma školašša puolenpäivän aigah, šielä on hyvä šyöndäpaikka da keittäjät varuššetah ylen magieda šyömistä. Buabo tulou školah Olʼuo vaš 14 čuasun aigah da hyö männäh kodih. Koissa Olʼo muuttuačou, juou čuajuo, luadiu kaikki kodiruavot da žen jälgeh lähtöy gulʼaimah pihalla. Urokat školašša ollah 15 čuasuh šuat, ka miula on vielä kaikenmuosʼtʼa ruaduo 17 čuasuh šuat. Ruavon jälgeh mie mänen päiväkodih Arsʼuo vaš da yheššä myö lähemmä kodih. Matalla myö kävymmä laukkah da oššamma šyömistä.</span></p>\n<p><span style=\"font-size:1.12em;\">Jyrgi da Kirʼu myöštiäčetäh kodih 18 čuasun aigah da ruatah tanhuošša. Myö, naizet, varuššamma šyömistä. Myö illasʼsʼamma 19 čuasun aigah, žen jälgeh mie da Olʼo pežemmä aštiet, Jyrgi kizuau Arsʼonke, buatʼko kaččou televiizorua, a muatko nieglou meilä varoin noskazie ali alazie, Kirʼu istuu internetašša. 21 čuasun aigah mie autan lapšilla peziečie da riiččiečie, Jyrgi lugou heilä šuarnoida. Lähellä 22 čuasuo myö laškiečemma muata.</span></p>\n<p><span style=\"font-size:1.12em;\">Joudupäivinä myö olemma läbi päivät lapšinke: čurajamma velospetoilla, konʼkilla ali šukšiloilla, kizuamma miäččyh, kävelemmä gostissa Mikulʼnʼalla, miun vanhemmin luona. Šuovattana kylbiečemmä kylyššä.</span></p>",
+            "tags": [
+                7
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 208,
+        "fields": {
+            "lesson": 12,
+            "number": 11,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Midä voiččou ruadua joudupäivinä? Luve da kiännä.</strong></span></p>\n<figure class=\"table\"><table class=\"table table-borderless mx-auto\" style=\"max-width: 600px;\"><tbody>\n<tr><td><span style=\"font-size:1.12em;\">čurata velospetalla</span></td><td><span style=\"font-size:1.12em;\">käyvä teatrah</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata konʼkilla</span></td><td><span style=\"font-size:1.12em;\">kylbie kylyššä</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata čiballa</span></td><td><span style=\"font-size:1.12em;\">niegluo</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">šoudua šukšiloilla</span></td><td><span style=\"font-size:1.12em;\">ommella</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">kizata futbolah</span></td><td><span style=\"font-size:1.12em;\">lugie</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gostih</span></td><td><span style=\"font-size:1.12em;\">kalaniekuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä marjah</span></td><td><span style=\"font-size:1.12em;\">ohotnikuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gribah</span></td><td><span style=\"font-size:1.12em;\">tancuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä kinoh</span></td><td><span style=\"font-size:1.12em;\">sportuija</span></td></tr>\n</tbody></table></figure>",
+            "tags": [
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 156,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/12/a1f6703d-4101-440f-bcd2-51a08ef572f8.mp3",
+            "content_type": 14,
+            "object_id": 208,
+            "code": "12.7"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 209,
+        "fields": {
+            "lesson": 12,
+            "number": 12,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Šanele omah ruadopäiväh da joudupäiväh näh, avukši ollah kyžymykšet.</strong></span></p>\n<figure class=\"table\"><table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\"><tbody>\n<tr><td><span style=\"font-size:1.12em;\">Midä ruat huomnekšella?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah šie murginoičet?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Midä ruat päivällä?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah šie tulet ruavolda kodih?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Midä ruat illalla?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah šie illasʼsʼat?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Midä ruat yöllä?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah kačot televiizorua?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Mih aigah šie jalgeuvut?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah šie luvet?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Mih aigah šie šyöt huomnešpalua?</span></td><td><span style=\"font-size:1.12em;\">Mih aigah šie laškiečet muata?</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">Mih aigah šie lähet ruavolla?</span></td><td><span style=\"font-size:1.12em;\">Midä šie ruat joudupäivinä?</span></td></tr>\n</tbody></table></figure>",
+            "tags": [
+                2,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 157,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/12/a27ce890-d4e4-4dc9-ac50-f19c7e2ed59e.mp3",
+            "content_type": 14,
+            "object_id": 209,
+            "code": "12.8"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 210,
+        "fields": {
+            "lesson": 12,
+            "number": 13,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kiännä karielakši.</strong></span></p>",
+            "tags": [
+                7,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 61,
+        "fields": {
+            "module": 210,
+            "exercise_type": "InteractiveHint",
+            "data": {
+                "questions": [
+                    {
+                        "text": "Антон просыпается в 6:30. Он умывается, одевается, завтракает и едет в университет на машине. Антон работает преподавателем. Он обедает в университете в 12:00. После работы Антон идёт в библиотеку. Он ужинает в кафе в 18:00. Вечером Антон едет в бассейн. Он приходит домой в 20:00, читает, смотрит телевизор. Антон ложится спать в 22:30.",
+                        "answer": "Onto jalgeuduu 6:30. Hiän peziečöy, šuoriečou, šyöy huomnešpalua da ajau mašinalla universitettah. Onto ruadau opaštajana. Hiän murginoiččou universitetašša 12:00 čuasun aigah. Ruavon jälgeh Onto aštuu biblʼotekkah. Hiän illasʼtʼau 18:00 čuasun aigah kafeškašša. Illalla Onto mänöy basseinah. Hiän tulou kodih 20:00 čuasun aigah, lugou, kaččou televiizorua. Onto laškiečou muata 22:30.",
+                        "hint_button": true
+                    }
+                ]
+            },
+            "has_answers_check": false
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 158,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/12/b1fdb4c4-80ef-4d4f-8042-22079c65488d.mp3",
+            "content_type": 14,
+            "object_id": 210,
+            "code": "12.9"
+        }
     }
 ]

@@ -71,6 +71,7 @@ export default {
 .question-text {
     font-size: 1.1em;
     line-height: 1.6;
+    max-width: 100%;
 }
 
 .answer-indicator {
@@ -87,8 +88,20 @@ export default {
     vertical-align: middle;
 }
 
-.hint-overlay {
-    right: 0px !important;
+/* Длинный перевод поверх абзаца (не однострочный input-hint) */
+.question-text > .hint-overlay {
+    right: 0 !important;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    white-space: pre-wrap;
+    overflow: visible;
+    text-overflow: unset;
+    text-align: left;
+    padding: 0.35em 0.5em;
+    font-size: 1em;
+    line-height: 1.6;
 }
 
 </style>
