@@ -7,32 +7,41 @@
       <div class="words-container">
         <div v-for="(word, index) in words[questionIndex]" :key="index"
           class="d-flex align-items-center mb-2 position-relative">
-          <button class="btn btn-outline-secondary btn-sm word-button me-2" @click="selectWord(questionIndex, index)"
-            :class="{ 'btn-selected': selectedWordIndex === index && selectedQuestionIndex === questionIndex }">
+          <button class="btn btn-outline-secondary btn-sm word-button me-2"
+            @click="!isExample(questionIndex, index) && selectWord(questionIndex, index)"
+            :disabled="isExample(questionIndex, index)"
+            :class="{
+              'btn-selected': selectedWordIndex === index && selectedQuestionIndex === questionIndex,
+              'is-example': isExample(questionIndex, index),
+            }">
             {{ word }}
           </button>
           <div class="input-group pair-slot-container position-relative input-wrapper">
             <span :style="{
               minWidth: `${longestPairLength}em`,
               color: results[questionIndex][index] === undefined ? 'black' : results[questionIndex][index] ? 'green' : 'red'
-            }" class="pair-slot bg-light form-control">
+            }" class="pair-slot form-control"
+              :class="isExample(questionIndex, index) ? 'pair-slot-example' : 'bg-light'">
               {{ userAnswers[questionIndex][index] ? userAnswers[questionIndex][index] : '&nbsp;' }}
             </span>
 
             <!-- Подсказка поверх слота -->
-            <div v-if="isShowHints && hintForField[questionIndex]?.[index]" class="hint-overlay"
+            <div v-if="isShowHints && !isExample(questionIndex, index) && hintForField[questionIndex]?.[index]"
+              class="hint-overlay"
               :style="{ minWidth: `${longestPairLength}em` }">
               {{ getCorrectPair(questionIndex, index) }}
             </div>
 
             <div class="input-group-append">
               <button class="btn btn-link btn-clear btn-sm"
-                :class="{ 'text-black': !!userAnswers[questionIndex][index], 'text-secondary': !userAnswers[questionIndex][index] }"
-                :disabled="!userAnswers[questionIndex][index]" @click="clearSlot(questionIndex, index)">
+                :class="{ 'text-black': !!userAnswers[questionIndex][index] && !isExample(questionIndex, index), 'text-secondary': !userAnswers[questionIndex][index] || isExample(questionIndex, index) }"
+                :disabled="!userAnswers[questionIndex][index] || isExample(questionIndex, index)"
+                @click="clearSlot(questionIndex, index)">
                 <font-awesome-icon :icon="['fas', 'delete-left']" />
               </button>
             </div>
-            <span v-if="results[questionIndex][index] !== undefined" class="position-absolute result-icon">
+            <span v-if="results[questionIndex][index] !== undefined && !isExample(questionIndex, index)"
+              class="position-absolute result-icon">
               <font-awesome-icon :icon="results[questionIndex][index] ? ['fas', 'check'] : ['fas', 'xmark']"
                 :class="results[questionIndex][index] ? 'text-success' : 'text-danger'" />
             </span>
@@ -108,14 +117,23 @@ export default {
     },
   },
   methods: {
+    isExample(questionIndex, index) {
+      return !!this.data.questions[questionIndex]?.pairs[index]?.example;
+    },
     initializeAnswers() {
-      this.userAnswers = this.data.questions.map(question => Array(question.pairs.length).fill(''));
+      this.userAnswers = this.data.questions.map((question) =>
+        question.pairs.map((pair) => (pair.example ? pair.pair : ''))
+      );
       this.words = this.data.questions.map(question => question.pairs.map(pair => pair.word));
       this.shuffleData();
+      this.selectFirstEditableSlot();
     },
     shuffleData() {
       this.words = this.data.questions.map(question => question.pairs.map(pair => pair.word));
-      const allPairs = this.data.questions.flatMap(question => question.pairs.map(pair => pair.pair));
+      // Example pairs stay in the slot and are omitted from the bank
+      const allPairs = this.data.questions.flatMap((question) =>
+        question.pairs.filter((pair) => !pair.example).map((pair) => pair.pair)
+      );
       this.shuffledPairs = this.shuffleArray(allPairs);
     },
     shuffleArray(array) {
@@ -126,7 +144,43 @@ export default {
       }
       return shuffledArray;
     },
+    selectFirstEditableSlot() {
+      for (let q = 0; q < this.userAnswers.length; q++) {
+        const idx = this.userAnswers[q].findIndex(
+          (answer, i) => answer === '' && !this.isExample(q, i)
+        );
+        if (idx !== -1) {
+          this.selectedQuestionIndex = q;
+          this.selectedWordIndex = idx;
+          this.pairsEnabled = true;
+          return;
+        }
+      }
+      this.selectedWordIndex = null;
+      this.pairsEnabled = false;
+    },
+    findNextEmptySlot(fromQuestionIndex, fromWordIndex) {
+      const tryFind = (qStart, wStart) => {
+        for (let q = qStart; q < this.userAnswers.length; q++) {
+          const start = q === qStart ? wStart : 0;
+          for (let i = start; i < this.userAnswers[q].length; i++) {
+            if (this.userAnswers[q][i] === '' && !this.isExample(q, i)) {
+              return { questionIndex: q, wordIndex: i };
+            }
+          }
+        }
+        return null;
+      };
+
+      return (
+        tryFind(fromQuestionIndex, fromWordIndex + 1) ||
+        tryFind(0, 0)
+      );
+    },
     selectWord(questionIndex, index) {
+      if (this.isExample(questionIndex, index)) {
+        return;
+      }
       this.selectedQuestionIndex = questionIndex;
       this.selectedWordIndex = index;
       this.pairsEnabled = true;
@@ -139,7 +193,7 @@ export default {
       this.resetResults();
     },
     selectPair(index) {
-      if (this.selectedWordIndex !== null) {
+      if (this.selectedWordIndex !== null && !this.isExample(this.selectedQuestionIndex, this.selectedWordIndex)) {
         const currentPair = this.userAnswers[this.selectedQuestionIndex][this.selectedWordIndex];
         if (currentPair) {
           this.shuffledPairs.push(currentPair);
@@ -148,45 +202,13 @@ export default {
         this.userAnswers[this.selectedQuestionIndex][this.selectedWordIndex] = this.shuffledPairs[index];
         this.shuffledPairs.splice(index, 1);
 
-        let nextEmptySlotIndex = null;
+        const next = this.findNextEmptySlot(this.selectedQuestionIndex, this.selectedWordIndex);
+        if (next) {
+          this.selectedQuestionIndex = next.questionIndex;
+          this.selectedWordIndex = next.wordIndex;
 
-        for (let i = this.selectedWordIndex + 1; i < this.userAnswers[this.selectedQuestionIndex].length; i++) {
-          if (this.userAnswers[this.selectedQuestionIndex][i] === '') {
-            nextEmptySlotIndex = i;
-            break;
-          }
-        }
-
-        if (nextEmptySlotIndex === null) {
-          nextEmptySlotIndex = this.userAnswers[this.selectedQuestionIndex].findIndex(answer => answer === '');
-        }
-
-        if (nextEmptySlotIndex === -1) {
-          for (let i = this.selectedQuestionIndex + 1; i < this.userAnswers.length; i++) {
-            nextEmptySlotIndex = this.userAnswers[i].findIndex(answer => answer === '');
-            if (nextEmptySlotIndex !== -1) {
-              this.selectedQuestionIndex = i;
-              break;
-            }
-          }
-        }
-
-        if (nextEmptySlotIndex === -1) {
-          for (let i = 0; i <= this.selectedQuestionIndex; i++) {
-            nextEmptySlotIndex = this.userAnswers[i].findIndex(answer => answer === '');
-            if (nextEmptySlotIndex !== -1) {
-              this.selectedQuestionIndex = i;
-              break;
-            }
-          }
-        }
-
-        if (nextEmptySlotIndex !== -1) {
-          this.selectedWordIndex = nextEmptySlotIndex;
-
-          // Показываем подсказку для нового выбранного слота, если включены подсказки
           if (this.isShowHints) {
-            this.updateHintsForSlot(this.selectedQuestionIndex, nextEmptySlotIndex);
+            this.updateHintsForSlot(next.questionIndex, next.wordIndex);
           }
         } else {
           this.pairsEnabled = false;
@@ -195,6 +217,9 @@ export default {
       this.resetResults();
     },
     clearSlot(questionIndex, index) {
+      if (this.isExample(questionIndex, index)) {
+        return;
+      }
       const removedPair = this.userAnswers[questionIndex][index];
       if (removedPair) {
         this.shuffledPairs.push(removedPair);
@@ -329,6 +354,11 @@ export default {
   background-color: rgba(var(--bs-secondary-rgb)) !important;
 }
 
+.word-button.is-example {
+  opacity: 0.85;
+  cursor: default;
+}
+
 .pair-slot-container {
   display: flex;
   align-items: center;
@@ -341,6 +371,12 @@ export default {
   margin-right: 0.5rem;
   position: relative;
   z-index: 1;
+}
+
+.pair-slot-example {
+  background-color: #fff3cd !important;
+  border-color: #ffeaa7 !important;
+  color: #856404 !important;
 }
 
 .divider {

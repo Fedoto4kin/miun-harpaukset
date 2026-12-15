@@ -11,6 +11,8 @@ class MatchPairExercise(ExerciseSchema):
         - "title" (optional): Title of the exercise
         - The "questions" array contains objects with "pairs".
         - Each "pair" object includes a "pair" and its corresponding "word".
+        - Optional "example": true — slot is prefilled with "pair", locked, and
+          that answer is omitted from the bank (book-style worked example).
         """
         return {
             "$schema": "http://json-schema.org/draft-07/schema#",
@@ -29,13 +31,16 @@ class MatchPairExercise(ExerciseSchema):
                                     "properties": {
                                         "pair": {"type": "string"},
                                         "word": {"type": "string"},
+                                        "example": {
+                                            "type": "boolean",
+                                            "description": (
+                                                "If true, prefill and lock this "
+                                                "pair as a worked example"
+                                            ),
+                                        },
                                     },
                                     "required": ["pair", "word"],
                                 },
-                                "examples": [
-                                    {"pair": "paha", "word": "hyvä"},
-                                    {"pair": "levie", "word": "kaida"},
-                                ],
                             }
                         },
                         "required": ["pairs"],

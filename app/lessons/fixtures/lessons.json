@@ -7962,6 +7962,597 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 76,
+        "fields": {
+            "module": 246,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "class": [
+                    "table-borderless"
+                ],
+                "cycle": {
+                    "people": [
+                        {
+                            "id": "oks",
+                            "name": "Oksʼo",
+                            "image": "/media/uploads/2026/12/14/oks_o_color.png",
+                            "places": [
+                                {
+                                    "id": "kodi",
+                                    "angle": "-54deg",
+                                    "label": "kodi",
+                                    "table": 0
+                                },
+                                {
+                                    "dx": 12,
+                                    "dy": 12,
+                                    "id": "ruado",
+                                    "angle": "18deg",
+                                    "label": "ruado",
+                                    "table": 1
+                                },
+                                {
+                                    "dx": -24,
+                                    "dy": 16,
+                                    "id": "laukka",
+                                    "angle": "90deg",
+                                    "label": "laukka",
+                                    "table": 2
+                                },
+                                {
+                                    "dx": -22,
+                                    "id": "kaivo",
+                                    "angle": "162deg",
+                                    "label": "kaivo",
+                                    "table": 3
+                                },
+                                {
+                                    "dy": -24,
+                                    "id": "kyly",
+                                    "angle": "-126deg",
+                                    "label": "kyly",
+                                    "table": 4
+                                }
+                            ],
+                            "defaultPlace": "kodi"
+                        },
+                        {
+                            "id": "jyrgi",
+                            "name": "Jyrgi",
+                            "image": "/media/uploads/2026/12/14/jyrgi_color.png",
+                            "places": [
+                                {
+                                    "id": "kodi",
+                                    "angle": "-54deg",
+                                    "label": "kodi",
+                                    "table": 5
+                                },
+                                {
+                                    "dx": 24,
+                                    "dy": 28,
+                                    "id": "tanhuo",
+                                    "angle": "18deg",
+                                    "label": "tanhuo",
+                                    "table": 6
+                                },
+                                {
+                                    "dx": -16,
+                                    "dy": 16,
+                                    "id": "jogi",
+                                    "angle": "90deg",
+                                    "label": "jogi",
+                                    "table": 7
+                                },
+                                {
+                                    "dx": -22,
+                                    "id": "peldo",
+                                    "angle": "162deg",
+                                    "label": "peldo",
+                                    "table": 8
+                                },
+                                {
+                                    "dx": 12,
+                                    "dy": -22,
+                                    "id": "sadu",
+                                    "angle": "-126deg",
+                                    "label": "sadu",
+                                    "table": 9
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "tables": [
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo on {koissa}."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo mänöy {koista} {ruavolla}."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo on [9*:ruavolla{ruado}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo mänöy [9*:ruavolda{ruado}] [8*:laukkah{laukka}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo on [9*:laukašša{laukka}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo mänöy [9*:laukašta{laukka}] [9*:kaivolla{kaivo}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo on [9*:kaivolla{kaivo}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo mänöy [9*:kaivolda{kaivo}] [6*:kylyh{kyly}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo on [8*:kylyššä{kyly}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Oksʼo mänöy [8*:kylyštä{kyly}] [6*:kodih{kodi}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi on [7*:koissa{kodi}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi mänöy [7*:koista{kodi}] [8*:tanhuoh{tanhuo}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi on [10*:tanhuošša{tanhuo}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi mänöy [10*:tanhuošta{tanhuo}] [8*:jovella{jogi}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi on [8*:jovella{jogi}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi mänöy [8*:jovelda{jogi}] [9*:pellolla{peldo}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi on [9*:pellolla{peldo}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi mänöy [9*:pellolda{peldo}] [6*:saduh{sadu}]."
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "cols": 2,
+                        "rows": 2,
+                        "class": [
+                            "table-borderless"
+                        ],
+                        "table": [
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Missä?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi on [8*:savušša{sadu}]."
+                                }
+                            ],
+                            [
+                                {
+                                    "class": [
+                                        "text-nowrap",
+                                        "pe-3"
+                                    ],
+                                    "content": "<i>Mistä? Kunne?</i>"
+                                },
+                                {
+                                    "content": "Jyrgi mänöy [8*:savušta{sadu}] [6*:kodih{kodi}]."
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 77,
+        "fields": {
+            "module": 247,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Hebone šeizou [8*:goralla{gora}]. Hiän kaččou alah päin.",
+                            "[16*:Berʼogarannalla{Berʼogaranda}] kakši lehmiä on juomašša vettä jovešta.",
+                            "Šuuri važa da pieni važa venytäh [13*:aidarannašša{aidaranda}]. Talon pordahilla istuu koira.",
+                            "A kazi istuu korgien halgopinon piällä. Kazi nägöy, kuin [8*:savušša{sadu}] maguau počči.",
+                            "Kazi nägöy hevon luona [11*:heiniköššä{heinikkö}] venyjän pikkizen.",
+                            "Vain kukko da kanat kävelläh [8*:pihalla{piha}].",
+                            "Hyö kuobiečetah [7*:muašša{mua}] da ečitäh midä-olgah šyödäviä.",
+                            "Linnut da liipukkazet lennelläh. Kazi duumaiččou: ”Olisʼgo nagole kežä, da paistaisʼ päiväne.”"
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 78,
+        "fields": {
+            "module": 248,
+            "exercise_type": "FindErrorHint",
+            "data": {
+                "text": "Lapšet čurissah šukšiloilla gorašša. Muamo tuou einehet ogordašša. Orava kočči okšalla muah. Mie oššan leibiä laukalda. Dorogalda ajau mašina. Oletgo šie koilda? Važa šeizou tanhuoh. Tuo vettä kylyllä! Meččäh kažvau äijä gribua. Tule gostissa! Vezi on kaivolla. Poiga ottau kniigan stolalla.",
+                "errors": [
+                    {
+                        "hint": "goralda",
+                        "surface": "gorašša"
+                    },
+                    {
+                        "hint": "ogordašta",
+                        "surface": "ogordašša"
+                    },
+                    {
+                        "hint": "okšalda",
+                        "surface": "okšalla"
+                    },
+                    {
+                        "hint": "mualla",
+                        "surface": "muah"
+                    },
+                    {
+                        "hint": "laukašta",
+                        "surface": "laukalda"
+                    },
+                    {
+                        "hint": "Dorogalla",
+                        "surface": "Dorogalda"
+                    },
+                    {
+                        "hint": "koissa",
+                        "surface": "koilda"
+                    },
+                    {
+                        "hint": "tanhuošša",
+                        "surface": "tanhuoh"
+                    },
+                    {
+                        "hint": "kylyh",
+                        "surface": "kylyllä"
+                    },
+                    {
+                        "hint": "Mečäššä",
+                        "surface": "Meččäh"
+                    },
+                    {
+                        "hint": "gostih",
+                        "surface": "gostissa"
+                    },
+                    {
+                        "hint": "kaivošša",
+                        "surface": "kaivolla"
+                    },
+                    {
+                        "hint": "stolalda",
+                        "surface": "stolalla"
+                    }
+                ]
+            },
+            "has_answers_check": false,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 79,
+        "fields": {
+            "module": 249,
+            "exercise_type": "MatchPair",
+            "data": {
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "pair": "šyön",
+                                "word": "luzikalla",
+                                "example": true
+                            },
+                            {
+                                "pair": "pilin",
+                                "word": "pilalla"
+                            },
+                            {
+                                "pair": "veššän",
+                                "word": "kirvehellä"
+                            },
+                            {
+                                "pair": "ombelen",
+                                "word": "nieglalla"
+                            },
+                            {
+                                "pair": "niitän",
+                                "word": "kossalla"
+                            },
+                            {
+                                "pair": "leikkuan",
+                                "word": "veičellä"
+                            },
+                            {
+                                "pair": "ongitan",
+                                "word": "ongella"
+                            },
+                            {
+                                "pair": "pyyhin",
+                                "word": "vaššalla"
+                            },
+                            {
+                                "pair": "šoitan",
+                                "word": "šoitulla"
+                            },
+                            {
+                                "pair": "kirjutan",
+                                "word": "kynällä"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -8319,6 +8910,16 @@
             "html_content": "<p>Падежи инессив (<em>inessiva</em>), элатив (<em>elativa</em>), иллатив (<em>illativa</em>), адессив-аллатив (<em>adessiva-allativa</em>) и аблатив (<em>ablativa</em>) называются местными падежами (<em>paikkamuutokšet</em>).</p>\n\n<p>Окончания <strong>инессива</strong> (Missä? ‘Где?’) <strong>-šša / -ššä, -ssa / -ssä</strong> (только после гласного <em>i</em>) присоединяются к слабой гласной основе имени. Основным значением падежа является нахождение внутри чего-либо.</p>\n\n<p>Окончания <strong>элатива</strong> (Mistä? ‘Откуда?’) <strong>-šta / -štä, -sta / -stä</strong> (только после гласного <em>i</em>) присоединяются к слабой гласной основе имени. Основным значением падежа является выхождение изнутри чего-либо.</p>\n\n<p>Окончание <strong>иллатива</strong> (Mih?, Kunne? ‘Куда?’) <strong>-h</strong> присоединяется к сильной гласной основе имени. Основным значением падежа является вхождение внутрь чего-либо.</p>\n\n<p>Окончание <strong>адессива-аллатива</strong> (Millä? ‘На чём?, На что?’) <strong>-lla / -llä</strong> присоединяется к слабой гласной основе имени. Основным значением падежа является нахождение на поверхности чего-либо и движение на поверхность чего-либо.</p>\n\n<p>Окончание <strong>аблатива</strong> (Mildä? ‘С чего?’) <strong>-lda / -ldä</strong> присоединяется к слабой гласной основе имени. Основным значением падежа является движение с поверхности чего-либо.</p>",
             "lang": "ru",
             "summary": "📌 местные падежи (paikkamuutokšet): инессив, элатив, иллатив, адессив-аллатив, аблатив"
+        }
+    },
+    {
+        "model": "lessons.grammarcomment",
+        "pk": 37,
+        "fields": {
+            "module": 249,
+            "html_content": "<p>Одним из значений адессива-аллатива является обозначение орудия, инструмента.</p>\n",
+            "lang": "ru",
+            "summary": "адессив-аллатив: значение орудия"
         }
     },
     {
@@ -10266,6 +10867,39 @@
             "content_type": 14,
             "object_id": 246,
             "code": "15.8"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 192,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/15/d7e1b6fd-4870-459b-9ec0-65145759a640.mp3",
+            "content_type": 14,
+            "object_id": 247,
+            "code": "15.9"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 193,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/15/53406793-2e66-44be-a684-af1c518b31ae.mp3",
+            "content_type": 14,
+            "object_id": 248,
+            "code": "15.10"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 194,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/15/911deff3-0d33-4710-992a-a46ea5cdfa41.mp3",
+            "content_type": 14,
+            "object_id": 249,
+            "code": "15.11"
         }
     },
     {
@@ -13606,445 +14240,6 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 76,
-        "fields": {
-            "module": 246,
-            "exercise_type": "FillBlankTable",
-            "data": {
-                "class": [
-                    "table-borderless"
-                ],
-                "cycle": {
-                    "people": [
-                        {
-                            "id": "oks",
-                            "name": "Oksʼo",
-                            "image": "/media/uploads/2026/12/14/oks_o_color.png",
-                            "defaultPlace": "kodi",
-                            "places": [
-                                {
-                                    "id": "kodi",
-                                    "label": "kodi",
-                                    "angle": "-54deg",
-                                    "table": 0
-                                },
-                                {
-                                    "id": "ruado",
-                                    "label": "ruado",
-                                    "angle": "18deg",
-                                    "table": 1,
-                                    "dx": 12,
-                                    "dy": 12
-                                },
-                                {
-                                    "id": "laukka",
-                                    "label": "laukka",
-                                    "angle": "90deg",
-                                    "table": 2,
-                                    "dy": 16,
-                                    "dx": -24
-                                },
-                                {
-                                    "id": "kaivo",
-                                    "label": "kaivo",
-                                    "angle": "162deg",
-                                    "table": 3,
-                                    "dx": -22
-                                },
-                                {
-                                    "id": "kyly",
-                                    "label": "kyly",
-                                    "angle": "-126deg",
-                                    "table": 4,
-                                    "dy": -24
-                                }
-                            ]
-                        },
-                        {
-                            "id": "jyrgi",
-                            "name": "Jyrgi",
-                            "image": "/media/uploads/2026/12/14/jyrgi_color.png",
-                            "places": [
-                                {
-                                    "id": "kodi",
-                                    "label": "kodi",
-                                    "angle": "-54deg",
-                                    "table": 5
-                                },
-                                {
-                                    "id": "tanhuo",
-                                    "label": "tanhuo",
-                                    "angle": "18deg",
-                                    "table": 6,
-                                    "dx": 24,
-                                    "dy": 28
-                                },
-                                {
-                                    "id": "jogi",
-                                    "label": "jogi",
-                                    "angle": "90deg",
-                                    "table": 7,
-                                    "dx": -16,
-                                    "dy": 16
-                                },
-                                {
-                                    "id": "peldo",
-                                    "label": "peldo",
-                                    "angle": "162deg",
-                                    "table": 8,
-                                    "dx": -22
-                                },
-                                {
-                                    "id": "sadu",
-                                    "label": "sadu",
-                                    "angle": "-126deg",
-                                    "table": 9,
-                                    "dx": 12,
-                                    "dy": -22
-                                }
-                            ]
-                        }
-                    ]
-                },
-                "tables": [
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo on {koissa}."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo mänöy {koista} {ruavolla}."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo on [9*:ruavolla{ruado}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo mänöy [9*:ruavolda{ruado}] [8*:laukkah{laukka}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo on [9*:laukašša{laukka}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo mänöy [9*:laukašta{laukka}] [9*:kaivolla{kaivo}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo on [9*:kaivolla{kaivo}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo mänöy [9*:kaivolda{kaivo}] [6*:kylyh{kyly}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo on [8*:kylyššä{kyly}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Oksʼo mänöy [8*:kylyštä{kyly}] [6*:kodih{kodi}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi on [7*:koissa{kodi}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi mänöy [7*:koista{kodi}] [8*:tanhuoh{tanhuo}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi on [10*:tanhuošša{tanhuo}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi mänöy [10*:tanhuošta{tanhuo}] [8*:jovella{jogi}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi on [8*:jovella{jogi}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi mänöy [8*:jovelda{jogi}] [9*:pellolla{peldo}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi on [9*:pellolla{peldo}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi mänöy [9*:pellolda{peldo}] [6*:saduh{sadu}]."
-                                }
-                            ]
-                        ]
-                    },
-                    {
-                        "class": [
-                            "table-borderless"
-                        ],
-                        "cols": 2,
-                        "rows": 2,
-                        "table": [
-                            [
-                                {
-                                    "content": "<i>Missä?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi on [8*:savušša{sadu}]."
-                                }
-                            ],
-                            [
-                                {
-                                    "content": "<i>Mistä? Kunne?</i>",
-                                    "class": [
-                                        "text-nowrap",
-                                        "pe-3"
-                                    ]
-                                },
-                                {
-                                    "content": "Jyrgi mänöy [8*:savušta{sadu}] [6*:kodih{kodi}]."
-                                }
-                            ]
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 247,
         "fields": {
@@ -14056,43 +14251,6 @@
                 13,
                 15
             ]
-        }
-    },
-    {
-        "model": "lessons.exercise",
-        "pk": 77,
-        "fields": {
-            "module": 247,
-            "exercise_type": "FillBlankText",
-            "data": {
-                "texts": [
-                    {
-                        "text": [
-                            "Hebone šeizou [8*:goralla{gora}]. Hiän kaččou alah päin.",
-                            "[16*:Berʼogarannalla{Berʼogaranda}] kakši lehmiä on juomašša vettä jovešta.",
-                            "Šuuri važa da pieni važa venytäh [13*:aidarannašša{aidaranda}]. Talon pordahilla istuu koira.",
-                            "A kazi istuu korgien halgopinon piällä. Kazi nägöy, kuin [8*:savušša{sadu}] maguau počči.",
-                            "Kazi nägöy hevon luona [11*:heiniköššä{heinikkö}] venyjän pikkizen.",
-                            "Vain kukko da kanat kävelläh [8*:pihalla{piha}].",
-                            "Hyö kuobiečetah [7*:muašša{mua}] da ečitäh midä-olgah šyödäviä.",
-                            "Linnut da liipukkazet lennelläh. Kazi duumaiččou: ”Olisʼgo nagole kežä, da paistaisʼ päiväne.”"
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 192,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/15/d7e1b6fd-4870-459b-9ec0-65145759a640.mp3",
-            "content_type": 14,
-            "object_id": 247,
-            "code": "15.9"
         }
     },
     {
@@ -14110,81 +14268,17 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 78,
+        "model": "lessons.module",
+        "pk": 249,
         "fields": {
-            "module": 248,
-            "exercise_type": "FindErrorHint",
-            "data": {
-                "text": "Lapšet čurissah šukšiloilla gorašša. Muamo tuou einehet ogordašša. Orava kočči okšalla muah. Mie oššan leibiä laukalda. Dorogalda ajau mašina. Oletgo šie koilda? Važa šeizou tanhuoh. Tuo vettä kylyllä! Meččäh kažvau äijä gribua. Tule gostissa! Vezi on kaivolla. Poiga ottau kniigan stolalla.",
-                "errors": [
-                    {
-                        "surface": "gorašša",
-                        "hint": "goralda"
-                    },
-                    {
-                        "surface": "ogordašša",
-                        "hint": "ogordašta"
-                    },
-                    {
-                        "surface": "okšalla",
-                        "hint": "okšalda"
-                    },
-                    {
-                        "surface": "muah",
-                        "hint": "mualla"
-                    },
-                    {
-                        "surface": "laukalda",
-                        "hint": "laukašta"
-                    },
-                    {
-                        "surface": "Dorogalda",
-                        "hint": "Dorogalla"
-                    },
-                    {
-                        "surface": "koilda",
-                        "hint": "koissa"
-                    },
-                    {
-                        "surface": "tanhuoh",
-                        "hint": "tanhuošša"
-                    },
-                    {
-                        "surface": "kylyllä",
-                        "hint": "kylyh"
-                    },
-                    {
-                        "surface": "Meččäh",
-                        "hint": "Mečäššä"
-                    },
-                    {
-                        "surface": "gostissa",
-                        "hint": "gostih"
-                    },
-                    {
-                        "surface": "kaivolla",
-                        "hint": "kaivošša"
-                    },
-                    {
-                        "surface": "stolalla",
-                        "hint": "stolalda"
-                    }
-                ]
-            },
-            "has_answers_check": false,
-            "order": 1
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 193,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/15/53406793-2e66-44be-a684-af1c518b31ae.mp3",
-            "content_type": 14,
-            "object_id": 248,
-            "code": "15.10"
+            "lesson": 15,
+            "number": 13,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luaji primierua myötʼ.</strong></span></p>\n",
+            "tags": [
+                7,
+                13,
+                15
+            ]
         }
     }
 ]
