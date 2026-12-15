@@ -120,6 +120,7 @@ API в основном **read-only**. Запись — через Django Admin.
 | MatchPair | MatchPairExercise | MatchPairExerciseComponent |
 | MatchPairMultiple | MatchPairMultipleExercise | MatchPairMultiplyExerciseComponent |
 | FillBlankTable | FillBlankTableExercise | FillBlankTableExerciseComponent |
+| FillBlankTableSlots | FillBlankTableSlotsExercise | FillBlankTableSlotsExerciseComponent |
 | MatchPairSentenceSlot | MatchPairSlotsExercise | MatchPairSentenceSlotExerciseComponent |
 | FillGapWithChoice | FillGapWithChoiceExercise | FillGapWithChoiceExerciseComponent |
 | FillTextSlots | FillTextSlotsExercise | FillTextSlotsExerciseComponent |

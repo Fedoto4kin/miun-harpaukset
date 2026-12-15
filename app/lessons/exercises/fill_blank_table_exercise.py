@@ -95,6 +95,10 @@ class FillBlankTableExercise(ExerciseSchema):
                         "required": ["table"],
                     },
                 },
+                "afterWord": {
+                    "type": "string",
+                    "description": "Optional HTML under the table (e.g. infinitive bank)",
+                },
                 "cycle": {
                     "type": "object",
                     "description": "Optional radial radios that switch visible tables",

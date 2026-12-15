@@ -11,6 +11,7 @@ import SentenceAssemblyExercise from './variants/SentenceAssemblyExerciseCompone
 import SentenceAssemblyPrefilledExercise from './variants/SentenceAssemblyPrefilledComponent.vue';
 import MatchPairExercise from './variants/MatchPairExerciseComponent.vue';
 import FillBlankTableExercise from './variants/FillBlankTableExerciseComponent.vue';
+import FillBlankTableSlotsExercise from './variants/FillBlankTableSlotsExerciseComponent.vue';
 import FillGapWithChoiceExercise from './variants/FillGapWithChoiceExerciseComponent.vue';
 import FillTextSlotsExercise from './variants/FillTextSlotsExerciseComponent.vue';
 import MatchPairSentenceSlotExercise from './variants/MatchPairSentenceSlotExerciseComponent.vue';
@@ -49,6 +50,8 @@ export default {
           return MatchPairMultiplyExercise;
         case 'FillBlankTable':
           return FillBlankTableExercise;
+        case 'FillBlankTableSlots':
+          return FillBlankTableSlotsExercise;
         case 'MatchPairSentenceSlot':
           return MatchPairSentenceSlotExercise;
         case 'FillGapWithChoice':

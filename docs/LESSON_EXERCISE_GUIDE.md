@@ -79,6 +79,7 @@ Lesson
 | Задание в книге / методике | Тип | Частота в L1–14 |
 |---|---|---:|
 | Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 23 |
+| Таблица: слоты Ken? + reusable чип-банк + набор форм (ключ только на набор) | **FillBlankTableSlots** | 1 |
 | Предложения / текст с пропусками | **FillBlankText** | 21 |
 | Сопоставить пары (антонимы, перевод, «слово↔слово») | **MatchPair** | 7 |
 | Вставить буквы/дифтонги в слово (ранние уроки) | **FillBlank** | 3 |
@@ -118,7 +119,7 @@ Lesson
 
 | Тип | Поведение |
 |---|---|
-| FillBlankText, FillBlankTable, FillGapWithChoice, FillTextSlots | Кнопка проверки через `v-if="hasCheck"` |
+| FillBlankText, FillBlankTable, FillBlankTableSlots, FillGapWithChoice, FillTextSlots | Кнопка проверки через `v-if="hasCheck"` |
 | FillBlank, SyllableAssembly | Live-проверка на вводе; кнопка не нужна |
 | MatchPair*, SentenceAssembly* | Кнопка проверки всегда (prop почти не гейтит) |
 | InteractiveHint | Ключ по клику (одна строка); проверки нет |
@@ -136,9 +137,9 @@ Lesson
 | Паттерн | Типы | Смысл |
 |---|---|---|
 | `[**:ANSWERS]` | **FillBlank** | Число `*` = ширина поля; ответы через `\|` |
-| `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable** | `n` = ширина; `{PREFILLED}` опционально (часто «исправь форму») |
-| `[*n:ANSWERS]` | **FillGapWithChoice**, **FillTextSlots** | Звезда **перед** числом; правильный ответ в маркере; варианты в `variants` |
-| `{TEXT}` | **FillBlankTable** | Текст в span (не input) |
+| `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable**, **FillBlankTableSlots** | `n` = ширина; `{PREFILLED}` опционально (часто «исправь форму») |
+| `[*n:ANSWERS]` | **FillGapWithChoice**, **FillTextSlots**, **FillBlankTableSlots** (слоты) | Звезда **перед** числом; в TableSlots свободные слоты — `[*n:-]` + reusable `variants` |
+| `{TEXT}` | **FillBlankTable**, **FillBlankTableSlots** | Текст в span (не input) |
 | `A\|B\|C` в `answers` | SentenceAssembly* | Разделитель слотов |
 | `"row:col"` | FillWord `prefilledWords` | 1-based координаты ячеек |
 
@@ -181,6 +182,37 @@ Lesson
 - Ячейка: `{ "content": "…", "class": ["table-info"]? }`.
 - HTML в `content` допустим точечно (`<mark>`, бейджи), но без нужды не усложняйте.
 
+### 6.1a. FillBlankTableSlots (1)
+
+**Когда:** таблица падежных форм (набор) + колонка «кто» парковочными слотами; под таблицей чип-банк слов. Ключ: `[n*:ANSWERS…]` — по форме; слоты `[*n:-]` — только «заполнено» (какое животное — не важно). Чипы **не расходуются** — одно слово можно поставить в несколько слотов.
+
+```json
+{
+  "cols": 4,
+  "rows": 3,
+  "class": ["table-bordered", "text-center"],
+  "table": [
+    [
+      {"content": "<strong>Ken?</strong>"},
+      {"content": "<strong>eläy</strong>"},
+      {"content": "<strong>tulou</strong>"},
+      {"content": "<strong>mänöy</strong>"}
+    ],
+    [
+      {"content": "[*8:-]"},
+      {"content": "[6*:muašša{mua}]"},
+      {"content": "[6*:muašta{mua}]"},
+      {"content": "[4*:muah{mua}]"}
+    ]
+  ],
+  "variants": ["kondie", "čiili", "lindu"]
+}
+```
+
+- Канон: **pk=84** (mod 264, L16 #10 / 16.08).
+- UI: слот `pair-slot` + clear; клик слот → клик чип (чип остаётся в банке); набор форм с prefills; проверка только форм.
+- Не путать с **FillBlankTable** (без банка) и **FillTextSlots** (one-shot consume в тексте).
+
 ### 6.2. FillBlankText (21)
 
 **Когда:** предложения/абзацы с пропусками.
@@ -200,6 +232,7 @@ Lesson
 
 - Канон: **pk=6** (mod 52, L3), **pk=29** (mod 132, L7).
 - Опционально: `title` (HTML через `v-html`, класс `.exercise-title` — **шрифт body**, не `h1`–`h5`), `example` (строка с тем же маркером), `afterWord` (HTML под текстом).
+- Текст вокруг пропусков тоже через `v-html` (как ячейки FillBlankTable): точечные `<em class="text-muted">…</em>`, `<i>`, `<strong>` и т.п.; маркеры `[n*:…]` не внутри тегов.
 - Несколько блоков в `texts[]` — отдельные группы на экране.
 - Элемент `text[]`: строка (целый ряд, как раньше) **или** объект `{ "content": "[n*:…]", "newLine": true }` — `newLine: true` явно начинает новый ряд; `{ex}` в prefills = пример (read-only) в том же ряду.
 - check=false + `[N*:-]`: pk 13, 43, 56. Канон рядов с `newLine` / `{ex}`: **pk=66** (mod 229, L14).
@@ -605,6 +638,7 @@ pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2
 Внутри слова, буквы/дифтонги     → FillBlank          [**:ie|ua]
 Предложение / текст              → FillBlankText      [6*:on] или [6*:on{olen}]
 Ячейка таблицы                   → FillBlankTable     [7*:vanha kana]  /  {span}
+Таблица: слоты + набор + чипы    → FillBlankTableSlots [*8:-] + [6*:muašša{mua}] + variants
 Тест с вариантами                → FillGapWithChoice  [*4:Kozlovalla]
 Сплошной текст + слоты + банк    → FillTextSlots      [*6:tuuli] + variants
 Пары слово↔слово                 → MatchPair

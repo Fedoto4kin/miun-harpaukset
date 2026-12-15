@@ -165,6 +165,9 @@
                 </tbody>
             </table>
         </div>
+        <div v-if="afterWordHtml" class="afterwords-section mt-2">
+            <div v-html="afterWordHtml"></div>
+        </div>
         <div class="d-flex justify-content-between mt-3">
             <div class="btn-group">
                 <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
@@ -218,6 +221,9 @@ export default {
         };
     },
     computed: {
+        afterWordHtml() {
+            return this.data.afterWord || null;
+        },
         /** Один table (legacy) или массив tables — единый список блоков. */
         tableBlocks() {
             if (Array.isArray(this.data.tables) && this.data.tables.length) {
@@ -301,11 +307,14 @@ export default {
 
                 if (match[1]) {
                     const prefilledValue = match[3] ? match[3].slice(1, -1) : '';
+                    const correctAnswers = match[2].split('|');
                     fragments.push({
                         type: 'blank',
                         id: match[1],
                         placeholderLength: Number(match[1]) + 2,
-                        correctAnswers: match[2].split('|'),
+                        correctAnswers,
+                        // [N*:-] — свободный слот: ввод есть, ключ/подсказка не проверяют
+                        unchecked: correctAnswers.length === 1 && correctAnswers[0] === '-',
                         prefilledValue: prefilledValue,
                         value: match[0],
                     });
@@ -364,7 +373,7 @@ export default {
 
             if (show) {
                 this.hintForField = this.mapTables((fragments) =>
-                    fragments.map((fragment) => fragment.type === 'blank')
+                    fragments.map((fragment) => fragment.type === 'blank' && !fragment.unchecked)
                 );
             } else {
                 this.hintForField = this.mapTables((fragments) => fragments.map(() => false));
@@ -385,7 +394,7 @@ export default {
                     row.forEach((cell, colIndex) => {
                         const fragments = this.parseContent(cell.content);
                         fragments.forEach((fragment, fragmentIndex) => {
-                            if (fragment.type === 'blank') {
+                            if (fragment.type === 'blank' && !fragment.unchecked) {
                                 checkedCount += 1;
                                 const isCorrect = answersMatch(
                                     this.userAnswers[tableIndex][rowIndex][colIndex][fragmentIndex],
@@ -420,12 +429,18 @@ export default {
             this.focusedFields[tableIndex][rowIndex][colIndex][fragmentIndex] = true;
 
             if (this.isShowHints) {
-                if (!this.hintForField[tableIndex]) this.hintForField[tableIndex] = [];
-                if (!this.hintForField[tableIndex][rowIndex]) this.hintForField[tableIndex][rowIndex] = [];
-                if (!this.hintForField[tableIndex][rowIndex][colIndex]) {
-                    this.hintForField[tableIndex][rowIndex][colIndex] = [];
+                const fragments = this.parseContent(
+                    this.tableBlocks[tableIndex]?.table?.[rowIndex]?.[colIndex]?.content
+                );
+                const fragment = fragments[fragmentIndex];
+                if (fragment?.type === 'blank' && !fragment.unchecked) {
+                    if (!this.hintForField[tableIndex]) this.hintForField[tableIndex] = [];
+                    if (!this.hintForField[tableIndex][rowIndex]) this.hintForField[tableIndex][rowIndex] = [];
+                    if (!this.hintForField[tableIndex][rowIndex][colIndex]) {
+                        this.hintForField[tableIndex][rowIndex][colIndex] = [];
+                    }
+                    this.hintForField[tableIndex][rowIndex][colIndex][fragmentIndex] = true;
                 }
-                this.hintForField[tableIndex][rowIndex][colIndex][fragmentIndex] = true;
             }
         },
 

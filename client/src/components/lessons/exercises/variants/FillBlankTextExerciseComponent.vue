@@ -7,7 +7,7 @@
           class="sentence-row" :class="sentenceRowClass(sentence)">
           <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
             :class="part.type === 'text' ? 'part-text' : 'part-blank'">
-            <span v-if="part.type === 'text'">{{ part.value }}</span>
+            <span v-if="part.type === 'text'" v-html="part.value"></span>
             <template v-else>
               <span class="form-control input-field" disabled
                 :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
@@ -29,7 +29,7 @@
             class="sentence-row" :class="sentenceRowClass(sentence)">
             <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
               :class="part.type === 'text' ? 'part-text' : 'part-blank'">
-              <span v-if="part.type === 'text'">{{ part.value }}</span>
+              <span v-if="part.type === 'text'" v-html="part.value"></span>
               <template v-else>
                 <span class="form-control input-field" disabled
                   :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
@@ -44,7 +44,7 @@
         <div v-for="(part, partIndex) in sentence" :key="partIndex"
           class="part position-relative input-wrapper"
           :class="part.type === 'text' ? 'part-text' : 'part-blank'">
-          <span v-if="part.type === 'text'">{{ part.value }}</span>
+          <span v-if="part.type === 'text'" v-html="part.value"></span>
           <template v-else-if="part.isExample">
             <span class="form-control input-field input-field--example" disabled
               :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
@@ -80,7 +80,7 @@
             class="sentence-row" :class="sentenceRowClass(sentence)">
             <div v-for="(part, partIndex) in sentence" :key="partIndex" class="part position-relative"
               :class="part.type === 'text' ? 'part-text' : 'part-blank'">
-              <span v-if="part.type === 'text'">{{ part.value }}</span>
+              <span v-if="part.type === 'text'" v-html="part.value"></span>
               <template v-else>
                 <span class="form-control input-field" disabled
                   :style="inlineBlankStyle(sentence, part)">{{ part.correctAnswers.join('|') }}</span>
@@ -458,11 +458,12 @@ export default {
 }
 
 .sentence-row--inline {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   margin-bottom: 0.5rem;
   padding-right: 0.5rem;
+  width: 100%;
 }
 
 .sentence-row--inline .part-blank {
