@@ -15598,5 +15598,236 @@
             "object_id": 268,
             "code": "16.10"
         }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 269,
+        "fields": {
+            "lesson": 16,
+            "number": 15,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Lopeta šanonnat. Pane šanat pidäväh muutokšeh.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 88,
+        "fields": {
+            "module": 269,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Läksin [5*:kodih{kodi}]. Olin [6*:koissa{kodi}]. Orava kočči [8*:okšalda{okša}] [8*:okšalla{okša}]. Lindune lendi [6*:sinčoh{sinčo}]. Šatatin jallan [7*:kivellä{kivi}]. Hebone tuli [7*:tanhuoh{tanhuo}]. Mie toin [7*:čikolla{čikko}] maiduo [7*:aitašta{aitta}]. Kylä šeizou [7*:goralla{gora}]. Mie tulin [8*:ruavolda{ruado}] [5*:kodih{kodi}] [7*:illalla{ilda}]. Lapši šyöy [9*:luzikalla{luzikka}]. Kežällä kävelemmä [6*:meččäh{meččä}]. [7*:Mečäštä{Meččä}] keräimmä [6*:marjua{marja}] i [6*:šiendä{šieni}]. Miän [6*:lehmän{lehmä}] nimi on Ruško. Mie toin [7*:hebozen{hebone}] pellošta. Mie [12*:tovarissanke{tovarissa}] lähen [10*:pojezdalla{pojezda}] [6*:Moskuh{Mosku}]. Kizašša mie olin [6*:kazina{kazi}] i [7*:hiirenä{hiiri}]. Huaba kažvo [8*:šuurekši{šuuri}] [8*:huavakši{huaba}]. Kirvehettä kuin [6*:kiättä{käzi}]."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 212,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/caef02c6-0eb2-44b4-9846-bc3c96d51afb.mp3",
+            "content_type": 14,
+            "object_id": 269,
+            "code": "16.11"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 270,
+        "fields": {
+            "lesson": 16,
+            "number": 16,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Kenä šie ruat / ruavoit?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Kenekši šie tahoit tulla, konža olit lapšena?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Missä šie elät?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Mistä / Mih / Millä / Kenenke / Konža šie tulit?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Mittä šie et voi eliä?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\">Midä šie šuačet?</span></p>",
+            "tags": [
+                7,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 213,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/d12ed4e6-0c8f-4eea-b83a-5779d1a91794.mp3",
+            "content_type": 14,
+            "object_id": 270,
+            "code": "16.12"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 271,
+        "fields": {
+            "lesson": 16,
+            "number": 17,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kuundele teksta. Ongo verno?</strong></span></p>\n\n<style type=\"text/css\">\n.quiz-tf-1613 input[type=\"radio\"] {\n    position: absolute;\n    opacity: 0;\n    pointer-events: none;\n}\n.quiz-tf-1613 table.tf-table {\n    width: 100%;\n    max-width: 720px;\n    margin-left: auto;\n    margin-right: auto;\n    border-collapse: collapse;\n}\n.quiz-tf-1613 table.tf-table > :not(caption) > * > * {\n    border-bottom-width: 1px;\n}\n.quiz-tf-1613 table.tf-table thead th {\n    border-bottom: 2px solid #dee2e6;\n    font-size: 1.12em;\n    text-align: center;\n    padding: 0.5rem 0.75rem;\n}\n.quiz-tf-1613 table.tf-table tbody td {\n    border-bottom: 1px solid #dee2e6;\n    padding: 0.55rem 0.75rem;\n    vertical-align: middle;\n}\n.quiz-tf-1613 table.tf-table tbody tr:last-child td {\n    border-bottom: none;\n}\n.quiz-tf-1613 .table-radio-label {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    cursor: pointer;\n    min-width: 2rem;\n    min-height: 2rem;\n    border-radius: 8px;\n    transition: background-color 0.2s ease;\n}\n.quiz-tf-1613 .table-radio-label:hover {\n    background-color: #f0f5ff;\n}\n.quiz-tf-1613 .table-radio-label::before {\n    content: '';\n    display: inline-block;\n    width: 20px;\n    height: 20px;\n    border: 2px solid #ccc;\n    border-radius: 50%;\n    background-color: white;\n    transition: all 0.2s ease;\n}\n\n    #q1613_1t:checked ~ table label[for=\"q1613_1t\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_1t:checked ~ table label[for=\"q1613_1t\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_1v:checked ~ table label[for=\"q1613_1v\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_1v:checked ~ table label[for=\"q1613_1v\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_2v:checked ~ table label[for=\"q1613_2v\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_2v:checked ~ table label[for=\"q1613_2v\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_2t:checked ~ table label[for=\"q1613_2t\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_2t:checked ~ table label[for=\"q1613_2t\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_3t:checked ~ table label[for=\"q1613_3t\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_3t:checked ~ table label[for=\"q1613_3t\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_3v:checked ~ table label[for=\"q1613_3v\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_3v:checked ~ table label[for=\"q1613_3v\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_4v:checked ~ table label[for=\"q1613_4v\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_4v:checked ~ table label[for=\"q1613_4v\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_4t:checked ~ table label[for=\"q1613_4t\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_4t:checked ~ table label[for=\"q1613_4t\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_5t:checked ~ table label[for=\"q1613_5t\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_5t:checked ~ table label[for=\"q1613_5t\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_5v:checked ~ table label[for=\"q1613_5v\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_5v:checked ~ table label[for=\"q1613_5v\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_6v:checked ~ table label[for=\"q1613_6v\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_6v:checked ~ table label[for=\"q1613_6v\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_6t:checked ~ table label[for=\"q1613_6t\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_6t:checked ~ table label[for=\"q1613_6t\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_7t:checked ~ table label[for=\"q1613_7t\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_7t:checked ~ table label[for=\"q1613_7t\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_7v:checked ~ table label[for=\"q1613_7v\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_7v:checked ~ table label[for=\"q1613_7v\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_8v:checked ~ table label[for=\"q1613_8v\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_8v:checked ~ table label[for=\"q1613_8v\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_8t:checked ~ table label[for=\"q1613_8t\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_8t:checked ~ table label[for=\"q1613_8t\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_9v:checked ~ table label[for=\"q1613_9v\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_9v:checked ~ table label[for=\"q1613_9v\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_9t:checked ~ table label[for=\"q1613_9t\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_9t:checked ~ table label[for=\"q1613_9t\"] { color: #e03131; font-weight: 600; }\n\n    #q1613_10t:checked ~ table label[for=\"q1613_10t\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_10t:checked ~ table label[for=\"q1613_10t\"] { color: #2f9e44; font-weight: 600; }\n    #q1613_10v:checked ~ table label[for=\"q1613_10v\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q1613_10v:checked ~ table label[for=\"q1613_10v\"] { color: #e03131; font-weight: 600; }\n\n</style>\n<div class=\"quiz-tf-1613\">\n<input id=\"q1613_1t\" name=\"q1613_1\" type=\"radio\" /> <input id=\"q1613_1v\" name=\"q1613_1\" type=\"radio\" /> <input id=\"q1613_2t\" name=\"q1613_2\" type=\"radio\" /> <input id=\"q1613_2v\" name=\"q1613_2\" type=\"radio\" /> <input id=\"q1613_3t\" name=\"q1613_3\" type=\"radio\" /> <input id=\"q1613_3v\" name=\"q1613_3\" type=\"radio\" /> <input id=\"q1613_4t\" name=\"q1613_4\" type=\"radio\" /> <input id=\"q1613_4v\" name=\"q1613_4\" type=\"radio\" /> <input id=\"q1613_5t\" name=\"q1613_5\" type=\"radio\" /> <input id=\"q1613_5v\" name=\"q1613_5\" type=\"radio\" /> <input id=\"q1613_6t\" name=\"q1613_6\" type=\"radio\" /> <input id=\"q1613_6v\" name=\"q1613_6\" type=\"radio\" /> <input id=\"q1613_7t\" name=\"q1613_7\" type=\"radio\" /> <input id=\"q1613_7v\" name=\"q1613_7\" type=\"radio\" /> <input id=\"q1613_8t\" name=\"q1613_8\" type=\"radio\" /> <input id=\"q1613_8v\" name=\"q1613_8\" type=\"radio\" /> <input id=\"q1613_9t\" name=\"q1613_9\" type=\"radio\" /> <input id=\"q1613_9v\" name=\"q1613_9\" type=\"radio\" /> <input id=\"q1613_10t\" name=\"q1613_10\" type=\"radio\" /> <input id=\"q1613_10v\" name=\"q1613_10\" type=\"radio\" />\n<table class=\"table table-borderless tf-table\">\n\t<thead>\n\t\t<tr>\n\t\t\t<th scope=\"col\" style=\"text-align: left;\">&nbsp;</th>\n\t\t\t<th scope=\"col\">on</th>\n\t\t\t<th scope=\"col\">ei ole</th>\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Ukko eli yksinäh.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_1t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_1v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Jarmankalda hiän ošti kanua dai koiran.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_2t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_2v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Yöllä rebo kaikki kanat revitti.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_3t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_3v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Ukolla lieni žuali kanoida.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_4t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_4v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Toizeh kerdah toi ukko kondien.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_5t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_5v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Hukka kondien revitti.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_6t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_6v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Jälgimäzeh kerdah ukko toi akan.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_7t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_7v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Akka ando hallolla kondiella šelgiä vaš.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_8t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_8v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Kondie uidi elämäh meččäh.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_9t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_9v\">&nbsp;</label></td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\">Ukko iče rubei akanke elämäh.</span></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_10t\">&nbsp;</label></td>\n\t\t\t<td style=\"text-align: center; vertical-align: middle;\"><label class=\"table-radio-label\" for=\"q1613_10v\">&nbsp;</label></td>\n\t\t</tr>\n\t</tbody>\n</table>\n</div>\n",
+            "tags": [
+                13,
+                14
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 214,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/8c8f7d1a-674c-4357-9c1b-9c1be456af27.mp3",
+            "content_type": 14,
+            "object_id": 271,
+            "code": "16.13"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 272,
+        "fields": {
+            "lesson": 16,
+            "number": 18,
+            "html_content": "<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Ukko da akka</strong></span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">Eli ukko yksinäh. Kerran läksi hiän jarmankalla, ošti kanua, da lizävökši ošti revon, štobi kanoilla ei lienisʼ igävä. Tuli kodih, dai šalbai kaikki yhteh kodah. Yöllä rebo kaikki kanat revitti. Ukolla lieni žuali rebuo, läksi hiän eččimäh revolla puarua. Toi hukan. Hukka revon revitti. Ukko šuurešša tuškašša:</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Ka kummat, häviey hukka yksinäh. Kedä hänellä puarah ottua?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">Toi kondien. Kondie hukan revitti. Midä täššä ruadua? Missä kondiella puarua löydiä? Toi ukko akan.</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">Šiändy akka kondien piällä, ando koukulla oččua vaš – kondie i kuoli.</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">Midä ruadua? Rubei ukko eččimäh, kedä akalla puarakši tuuva. Ečči-ečči da nikedä ei löydän: lieni iččiellä akanke eliä.</span></p>\n\n<p style=\"margin-left: 40px; text-align: right;\"><span style=\"font-size:1.12em;\">Boris Sergunenkov</span></p>",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 273,
+        "fields": {
+            "lesson": 16,
+            "number": 19,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Yhteytä šanapolviloin enžimäne puoli toizenke puolenke.</strong></span></p>",
+            "tags": [
+                6,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 89,
+        "fields": {
+            "module": 273,
+            "exercise_type": "MatchPair",
+            "data": {
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "pair": "hukalla murginakši.",
+                                "word": "Bliägyjä lammaš"
+                            },
+                            {
+                                "pair": "kalanšyöndiä heitä.",
+                                "word": "Ei kazi"
+                            },
+                            {
+                                "pair": "on i kolahušta.",
+                                "word": "Ei nagole kazilla kakkarua,"
+                            },
+                            {
+                                "pair": "edizeh hevosʼtʼa piäže.",
+                                "word": "Ei regi"
+                            },
+                            {
+                                "pair": "omie poigie kiittäy.",
+                                "word": "I broni"
+                            },
+                            {
+                                "pair": "hiän nagole meččäh kaččou.",
+                                "word": "Igäš hukkua šyötä,"
+                            },
+                            {
+                                "pair": "yhteh merluugah ei mahuta.",
+                                "word": "Kakši kondieda"
+                            },
+                            {
+                                "pair": "issunnalla ottau.",
+                                "word": "Kazi"
+                            },
+                            {
+                                "pair": "da ristikanžua varajau.",
+                                "word": "Kondie on vägövä,"
+                            },
+                            {
+                                "pair": "laulannalla iččien šomendau.",
+                                "word": "Lindu"
+                            },
+                            {
+                                "pair": "vavolda ei ševo.",
+                                "word": "Vanha hebone"
+                            },
+                            {
+                                "pair": "da ei tiijä, kunne istuočou.",
+                                "word": "Ylähäkkiä lindu lendäy,"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 216,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/0c36f155-00c4-4cd3-ac04-fc3faf82998f.mp3",
+            "content_type": 14,
+            "object_id": 273,
+            "code": "16.14"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 274,
+        "fields": {
+            "lesson": 16,
+            "number": 20,
+            "html_content": "<table class=\"table table-borderless mx-auto\" style=\"max-width: 420px;\">\n<tbody>\n<tr>\n<td><span style=\"font-size:1.12em;\">***<br />\nTorokkana halguo pilko,<br />\nIččieldäh i piän leikkai.<br />\nKirpu kylyn lämmitti.<br />\nŠaivar poruo keitti.<br />\nŠiäkši vettä vedi,<br />\nJallat reduh upottih.<br />\nPuarma mäni noštamah,<br />\nNʼabarihma katkei.<br />\nTäi mäni kylbömäh,<br />\nPalatilda langei,<br />\nKylgiruoda katkei.</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 275,
+        "fields": {
+            "lesson": 16,
+            "number": 21,
+            "html_content": "<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Lʼubopitnoi</strong></span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Armaš tovarissa, terveh! Missä olit?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Kunstkamerašša, miun armaš. Čuasuo kolme kävelin. Mittynäzie zvierilöidä, mittynäzie linduloida vain en nähnyn! Mittyöt liipukkazet, pöpökkäzet, börözet, kärbäzet, torokkanazet!<br />\nMin pienehyöt jumalanlehmäzet! On, toveštah, pienembiä i bulauhkan piähyttä!</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– A näitgo slonua? Mittynäne hiän on kaččuon? Šie konešno duumaičit, što goran vaštait?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Da razi hiän šielä on?</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Šielä.</span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– Nu, varavelli, olen täh kerdah viärä: slonua ka mie šielä en i kekšin.</span></p>\n\n<p style=\"margin-left: 40px; text-align: right;\"><span style=\"font-size:1.12em;\">Ivan Krilov</span></p>",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 217,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/14bfaa85-fd0b-4002-9332-e172b185ab48.mp3",
+            "content_type": 14,
+            "object_id": 274,
+            "code": "16.15"
+        }
     }
 ]
