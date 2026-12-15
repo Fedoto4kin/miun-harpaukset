@@ -19,6 +19,10 @@ class FillBlankTableExercise(ExerciseSchema):
             - "table": represents the content of the table as an array of rows, where each row is an array of cells.
             - "tables": (optional) array of {rows, cols, class?, table} — several tables in one exercise;
               if set, top-level "table"/"rows"/"cols" are ignored.
+            - "cycle": (optional) radial place selector (radios around person images). When set,
+              "tables" is required; each place.table is a 0-based index into "tables".
+              UI shows one table at a time; check validates the active table only.
+              Shape: { people: [{ id, name, image?, defaultPlace?, places: [{ id, label, angle, table }] }] }.
             - Each cell is an object with the following properties:
                 - "class": (optional) an array of CSS classes for the cell.
                 - "content": the content of the cell, which may include patterns like [n*:ANSWERS{PREFILLED}] or {TEXT}.
@@ -40,7 +44,13 @@ class FillBlankTableExercise(ExerciseSchema):
                     "type": "integer",
                     "description": "Number of columns in the table",
                 },
-                "class": {"type": "string", "description": "CSS classes for the table"},
+                "class": {
+                    "oneOf": [
+                        {"type": "string"},
+                        {"type": "array", "items": {"type": "string"}},
+                    ],
+                    "description": "CSS classes for the table",
+                },
                 "table": {
                     "type": "array",
                     "description": "Array of rows in the table",
@@ -84,6 +94,57 @@ class FillBlankTableExercise(ExerciseSchema):
                         },
                         "required": ["table"],
                     },
+                },
+                "cycle": {
+                    "type": "object",
+                    "description": "Optional radial radios that switch visible tables",
+                    "properties": {
+                        "people": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {"type": "string"},
+                                    "name": {"type": "string"},
+                                    "image": {"type": "string"},
+                                    "defaultPlace": {"type": "string"},
+                                    "places": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {"type": "string"},
+                                                "label": {"type": "string"},
+                                                "angle": {
+                                                    "oneOf": [
+                                                        {"type": "string"},
+                                                        {"type": "number"},
+                                                    ]
+                                                },
+                                                "table": {"type": "integer"},
+                                                "dx": {
+                                                    "type": "number",
+                                                    "description": "Screen-space nudge right (px)",
+                                                },
+                                                "dy": {
+                                                    "type": "number",
+                                                    "description": "Screen-space nudge down (px)",
+                                                },
+                                            },
+                                            "required": [
+                                                "id",
+                                                "label",
+                                                "angle",
+                                                "table",
+                                            ],
+                                        },
+                                    },
+                                },
+                                "required": ["id", "name", "places"],
+                            },
+                        }
+                    },
+                    "required": ["people"],
                 },
             },
             "anyOf": [

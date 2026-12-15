@@ -7,6 +7,7 @@ from .fill_blank_text_exercise import FillBlankTextExercise
 from .fill_gap_with_choice_exercise import FillGapWithChoiceExercise
 from .fill_text_slots_exercise import FillTextSlotsExercise
 from .fill_word_exercise import FillWordExercise
+from .find_error_hint_exercise import FindErrorHintExercise
 from .interactive_hint_exercise import InteractiveHintExercise
 from .match_pair_exercise import MatchPairExercise
 from .match_pair_multiple_exercise import MatchPairMultipleExercise
@@ -24,6 +25,7 @@ __all__ = [
     "FillGapWithChoiceExercise",
     "FillTextSlotsExercise",
     "FillWordExercise",
+    "FindErrorHintExercise",
     "InteractiveHintExercise",
     "MatchPairExercise",
     "MatchPairMultipleExercise",

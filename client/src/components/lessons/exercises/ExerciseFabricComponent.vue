@@ -18,6 +18,7 @@ import FillWordExercise from './variants/FillWordExerciseComponent.vue';
 import MatchPairMultiplyExercise from './variants/MatchPairMultiplyExerciseComponent.vue';
 import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.vue';
 import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
+import FindErrorHintExercise from './variants/FindErrorHintExerciseComponent.vue';
 
 export default {
   name: 'ExerciseFactory',
@@ -58,6 +59,8 @@ export default {
           return FillWordExercise;
         case 'CanvasDrawing':
           return CanvasDrawingExercise;
+        case 'FindErrorHint':
+          return FindErrorHintExercise;
         default:
           return null;
       }

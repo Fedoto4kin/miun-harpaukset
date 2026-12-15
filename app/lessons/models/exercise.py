@@ -29,6 +29,7 @@ class ExerciseType(Enum):
     FILL_TEXT_SLOTS = ("FillTextSlots", "Fill Text Slots (word bank)")
     FILL_WORD = ("FillWord", "Fillword Game")
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
+    FIND_ERROR_HINT = ("FindErrorHint", "Find Errors (key hints)")
 
     def __init__(self, value, label):
         self._value_ = value
@@ -77,6 +78,7 @@ class Exercise(models.Model):
             FillGapWithChoiceExercise,
             FillTextSlotsExercise,
             FillWordExercise,
+            FindErrorHintExercise,
             InteractiveHintExercise,
             MatchPairExercise,
             MatchPairMultipleExercise,
@@ -95,6 +97,7 @@ class Exercise(models.Model):
             ExerciseType.FILL_GAP_WITH_CHOICE.value: FillGapWithChoiceExercise,
             ExerciseType.FILL_TEXT_SLOTS.value: FillTextSlotsExercise,
             ExerciseType.FILL_WORD.value: FillWordExercise,
+            ExerciseType.FIND_ERROR_HINT.value: FindErrorHintExercise,
             ExerciseType.INTERACTIVE_HINT.value: InteractiveHintExercise,
             ExerciseType.MATCH_PAIR.value: MatchPairExercise,
             ExerciseType.MATCH_PAIR_MULTIPLE.value: MatchPairMultipleExercise,
