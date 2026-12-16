@@ -6,15 +6,16 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.db.models import Q
 
+from lexicon.management.commands.generate_comparatives import ensure_comp_grammar_forms
+from lexicon.management.commands.generate_diminutives import ensure_dim_grammar_forms
+from lexicon.management.commands.generate_interrogatives import (
+    rebuild_interrogatives_for_word,
+)
+from lexicon.management.commands.generate_possessives import ensure_poss_grammar_forms
 from lexicon.models import GrammarForm, Stem, Word, WordForm
 from lexicon.ortho import normalize_soft_sign
 from lexicon.stem_import import build_stems, parse_orig
 from lexicon.stem_import.build_stems import resolve_special_mark
-from lexicon.management.commands.generate_comparatives import (
-    ensure_comp_grammar_forms,
-)
-from lexicon.management.commands.generate_diminutives import ensure_dim_grammar_forms
-from lexicon.management.commands.generate_possessives import ensure_poss_grammar_forms
 from lexicon.wordform_gen import (
     generate_comparative_forms,
     generate_diminutive_forms,
@@ -25,7 +26,10 @@ from lexicon.wordform_gen.diminutives import dim_code
 
 
 class Command(BaseCommand):
-    help = "Rebuild stems + noun/dim/poss/comp wordforms for one lemma (after book fix)"
+    help = (
+        "Rebuild stems + noun/dim/poss/comp/q(-go) wordforms for one lemma "
+        "(after book fix)"
+    )
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -49,9 +53,7 @@ class Command(BaseCommand):
         word = (
             Word.objects.filter(pos__abbr__in=("s.", "a."))
             .filter(
-                Q(word_clean__iexact=bare)
-                | Q(word__iexact=only)
-                | Q(word__iexact=bare)
+                Q(word_clean__iexact=bare) | Q(word__iexact=only) | Q(word__iexact=bare)
             )
             .select_related("pos")
             .prefetch_related("stems")
@@ -107,15 +109,17 @@ class Command(BaseCommand):
                     stems.setdefault(s.number, []).append(s.form)
 
             mark_db = next(
-                (s.special_mark for s in Stem.objects.filter(word=word) if s.special_mark),
+                (
+                    s.special_mark
+                    for s in Stem.objects.filter(word=word)
+                    if s.special_mark
+                ),
                 mark,
             )
 
             gf_noun = {
                 gf.code: gf
-                for gf in GrammarForm.objects.filter(
-                    category=GrammarForm.Category.NOUN
-                )
+                for gf in GrammarForm.objects.filter(category=GrammarForm.Category.NOUN)
             }
             WordForm.objects.filter(
                 word=word, grammar_form__category=GrammarForm.Category.NOUN
@@ -196,9 +200,7 @@ class Command(BaseCommand):
                     grammar_form__category=GrammarForm.Category.COMPARATIVE,
                 ).delete()
                 if mark_db != "pl":
-                    for code, orths in generate_comparative_forms(
-                        base, stems
-                    ).items():
+                    for code, orths in generate_comparative_forms(base, stems).items():
                         gf = comp_map.get(code)
                         if not gf:
                             continue
@@ -226,6 +228,8 @@ class Command(BaseCommand):
                             )
                     WordForm.objects.bulk_create(comp_rows)
 
+            q_rows = rebuild_interrogatives_for_word(word)
+
         gen = (
             WordForm.objects.filter(word=word, grammar_form__code="gen_sg")
             .values_list("form", flat=True)
@@ -234,6 +238,7 @@ class Command(BaseCommand):
         self.stdout.write(
             self.style.SUCCESS(
                 f"regen ok: noun={len(noun_rows)} dim={len(dim_rows)} "
-                f"poss={len(poss_rows)} comp={len(comp_rows)} gen_sg={gen}"
+                f"poss={len(poss_rows)} comp={len(comp_rows)} "
+                f"q_go={len(q_rows)} gen_sg={gen}"
             )
         )

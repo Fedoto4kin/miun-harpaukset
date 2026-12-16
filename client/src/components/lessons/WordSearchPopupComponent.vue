@@ -214,18 +214,20 @@
       },
       async selectSuggestion(suggestion) {
         if (!suggestion?.word_id) return;
+        // Форма с -go / любая matched_form → exact search (баннер + карточка go).
+        const form = (suggestion.matched_form || '').trim();
+        if (form) {
+          this.searchText = form;
+          this.suggestions = [];
+          await this.runExactSearch(form);
+          return;
+        }
         try {
           const wordCard = await fetchWordCard(suggestion.word_id);
-          this.selectedWords = [
-            {
-              ...wordCard,
-              matched_form: suggestion.matched_form || null,
-              matched_form_labels_krl: this.suggestionLabels(suggestion),
-            },
-          ];
+          this.selectedWords = [wordCard];
           this.suggestions = [];
           this.notFound = false;
-          this.searchText = suggestion.matched_form || suggestion.word || this.searchText;
+          this.searchText = suggestion.word || this.searchText;
         } catch (error) {
           console.error('Failed to fetch word card:', error);
         }

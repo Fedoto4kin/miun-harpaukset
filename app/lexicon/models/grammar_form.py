@@ -14,6 +14,8 @@ class GrammarForm(models.Model):
         POSSESSIVE = "possessive", "Omistuš"
         # Сравнительная степень a. на -mbi (поиск; не в таблице парадигмы)
         COMPARATIVE = "comparative", "Komparativa"
+        # Вопросительная частица -go (поиск; не в таблице парадигмы)
+        INTERROGATIVE = "interrogative", "Kyžymyš"
 
     code = models.CharField(max_length=32, unique=True)
     name_krl = models.CharField(max_length=128)

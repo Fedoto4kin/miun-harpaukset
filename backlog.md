@@ -11,7 +11,11 @@
 | UX-1 | При скролле страницы урока держать аудиоплеер видимым (sticky/fixed) | `LessonHeaderComponent.vue` | done |
 | UX-2 | Выставлять `document.title` с номером модуля при навигации по урокам | `LessonsComponent.vue` | done |
 | UX-3 | Lookup слова из текста урока на touch: тап → нижняя панель (не selection-tip под системным меню) | `WordSelectionLookup.vue` | done |
-| UX-TG | Telegram-гибрид (бот dig/карточки/deep-link + сайт для полного урока); UI ru/fi с карельским дублем ярлыков; тот же VPS; LLM «слово дня» позже с гейтом как в punzh-dict | `telegram-bot-project.md` | open |
+| UX-AUTH | Регистрация/вход: email+пароль, VK ID, Яндекс ID (без телефона в MVP). **После всех уроков и EX-REFACTOR.** | `docs/accounts-guide-project.md` | open |
+| UX-PROGRESS | Сохранение прогресса (модуль/упражнение completed, last module); анонимный курс остаётся. **После всех уроков и EX-REFACTOR**, вместе с UX-AUTH. | `docs/accounts-guide-project.md` | open |
+| UX-GUIDE | Гид: first-time overlay по `exercise_type` + мягкий nudge «продолжи урок» на сайте. **После всех уроков и EX-REFACTOR.** | `docs/accounts-guide-project.md` | open |
+| UX-I18N | UI locale ru/fi для auth/гид/nudges/профиля (карельский chrome навбара — бренд). **После всех уроков и EX-REFACTOR.** | `docs/accounts-guide-project.md` | open |
+| UX-TG | Telegram-гибрид (бот dig/карточки/deep-link + сайт для полного урока); UI ru/fi с карельским дублем ярлыков; тот же VPS; LLM «слово дня» позже с гейтом как в punzh-dict. Фаза 3 после UX-AUTH/PROGRESS; план бота — `telegram-bot-project.md` (создать при старте), стык — `docs/accounts-guide-project.md` | `telegram-bot-project.md` | open |
 
 ## Контент / упражнения
 
@@ -20,6 +24,7 @@
 | EX-1 | Добавить `title` в схему FillBlankText | `fill_blank_text_exercise.py` | done |
 | EX-2 | Свободный ввод с проверкой нужной грамформы через словарь (`WordForm` + `GrammarForm`): ученик пишет свою лемму/фразу, система проверяет, что форма в нужном слоте (напр. part. sg.). Не сейчас — после стабилизации контента L13+. Данные в целом есть (парадигма s./a./pron./v. + dim/poss/comp search-only); дыры: нет форм у части лемм (MORPH-1/5), словосочетания (`pehmiedä pielušta`), API/схема упражнения (ожидаемый `GrammarForm.code` / POS), UX при нескольких допустимых леммах | идея L13 #5 (свободный партитив); `lexicon` WordForm | open |
 | EX-3 | Печать письменных заданий для заполнения от руки: бланк с пропусками/линиями без ключей и UI-кнопок (print CSS / отдельный view). В первую очередь FillBlankText / FillBlankTable / FillBlank | идея UX; `docs/LESSON_EXERCISE_GUIDE.md` | open |
+| EX-REFACTOR | Заход рефакторинга **после ввода всех уроков**, особенно упражнения: дубли в variants (check/normalize), общая фабрика/миксины, выравнивание JSON-схем и маркеров, устаревшие `fill_default`, docs (`LESSON_EXERCISE_GUIDE`). Перед UX-AUTH / прогрессом / гидом. | `exercises/variants/`, `ExerciseFabricComponent.vue`, `docs/LESSON_EXERCISE_GUIDE.md` | open |
 
 ## Лексикон / backend
 
@@ -42,6 +47,7 @@
 | MORPH-STEM-AUDIT | Аудит основ `s./a./pron./v.`; оверрайды `rebo`/`čuppu`/`elätti`; `regen_lemma` | `lexicon/stem_audit` | done |
 | MORPH-COMPOUND | Fallback поиска: слитное сложение → разрез по словарю (`form_clean`/`word_clean`), exact-first; meta `compound_parts` + UI `A + B` | `compound_split.py`, `SearchViewList`, client | done |
 | MORPH-COMP | Сравнительная `-mbi` для `a.` (search-only → база + `komparativa`); skip sibling/`hyvä`; не в таблице парадигмы | `wordform_gen/comparatives`, `generate_comparatives` | done |
+| MORPH-GO | Вопросительная частица `-go` к формам `noun`/`verb`/`pron` (search-only; ярлык `kyžymyš (-go) · …`); не в таблице парадигмы | `wordform_gen/interrogatives`, `generate_interrogatives` | done |
 
 Закрытый scope: импорт основ + генерация словоформ; exact search + `?letter=`; grouped suggestions; парадигма на карточке; lesson lookup (desktop tip / mobile bar); notranslate; `lexicon.json` loaddata (парадигма + dim + poss); search-only dim/poss; ярлыки глаголов; аудит основ + точечные фиксы слабых основ; **compound-split lookup** (учебник: `muamonkieli`, `eländäpaikka`; целая лемма не режется).
 

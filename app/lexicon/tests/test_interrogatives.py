@@ -1,0 +1,138 @@
+"""Вопросительная частица -go: поиск-цепочка, не в парадигме."""
+
+from django.test import TestCase
+from rest_framework.test import APIClient
+
+from lexicon.management.commands.generate_interrogatives import ensure_q_grammar_forms
+from lexicon.models import GrammarForm, Pos, Word, WordForm
+from lexicon.wordform_gen.interrogatives import attach_go, q_code, q_label_krl
+
+
+class InterrogativeRulesTests(TestCase):
+    def test_attach_go(self):
+        self.assertEqual(attach_go("olet"), "oletgo")
+        self.assertEqual(attach_go("on"), "ongo")
+        self.assertEqual(attach_go("tervehenä"), "tervehenägo")
+        self.assertEqual(attach_go("äijä"), "äijägo")
+        self.assertIsNone(attach_go("ei ole"))
+        self.assertIsNone(attach_go("digo"))
+        self.assertIsNone(attach_go(""))
+
+    def test_labels(self):
+        self.assertEqual(
+            q_label_krl("indikativa prezensa 2.yks. myönteinen"),
+            "kyžymyš (-go) · indikativa prezensa 2.yks. myönteinen",
+        )
+        self.assertEqual(q_code("ind_pres_2sg_pos"), "q_ind_pres_2sg_pos")
+
+
+class InterrogativeSearchApiTests(TestCase):
+    def setUp(self):
+        self.pos_v = Pos.objects.create(abbr="v.", name_ru="глагол")
+        self.pos_s = Pos.objects.create(abbr="s.", name_ru="существительное")
+        self.gf_2sg = GrammarForm.objects.create(
+            code="ind_pres_2sg_pos",
+            name_krl="indikativa prezensa 2.yks. myönteinen",
+            name_ru="инд. през. 2л. ед. утв.",
+            category=GrammarForm.Category.VERB,
+            sort_order=20,
+        )
+        self.gf_3sg = GrammarForm.objects.create(
+            code="ind_pres_3sg_pos",
+            name_krl="indikativa prezensa 3.yks. myönteinen",
+            name_ru="инд. през. 3л. ед. утв.",
+            category=GrammarForm.Category.VERB,
+            sort_order=30,
+        )
+        self.gf_ess = GrammarForm.objects.create(
+            code="ess_sg",
+            name_krl="yksikön essiva",
+            name_ru="эссив ед.ч.",
+            category=GrammarForm.Category.NOUN,
+            sort_order=40,
+        )
+        ensure_q_grammar_forms()
+
+        self.olla = Word(word="ol|la", pos=self.pos_v)
+        self.olla.save()
+        WordForm.objects.create(word=self.olla, grammar_form=self.gf_2sg, form="olet")
+        WordForm.objects.create(word=self.olla, grammar_form=self.gf_3sg, form="on")
+        WordForm.objects.create(
+            word=self.olla,
+            grammar_form=GrammarForm.objects.get(code="q_ind_pres_2sg_pos"),
+            form="oletgo",
+        )
+        WordForm.objects.create(
+            word=self.olla,
+            grammar_form=GrammarForm.objects.get(code="q_ind_pres_3sg_pos"),
+            form="ongo",
+        )
+
+        self.terveh = Word(word="terveh", pos=self.pos_s)
+        self.terveh.save()
+        WordForm.objects.create(
+            word=self.terveh, grammar_form=self.gf_ess, form="tervehenä"
+        )
+        WordForm.objects.create(
+            word=self.terveh,
+            grammar_form=GrammarForm.objects.get(code="q_ess_sg"),
+            form="tervehenägo",
+        )
+
+        # Лемма *go — exact по лемме, без ложного dig+go
+        self.digo = Word(word="dig|o", pos=self.pos_s)
+        self.digo.save()
+
+    def test_search_oletgo(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "oletgo"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "ol|la")
+        self.assertEqual(rows[0]["matched_form"], "oletgo")
+        labels = rows[0]["matched_form_labels_krl"]
+        self.assertTrue(any(lab.startswith("kyžymyš (-go)") for lab in labels))
+        self.assertIsNone(rows[0].get("compound_parts"))
+
+    def test_search_ongo(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "ongo"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "ol|la")
+        self.assertEqual(rows[0]["matched_form"], "ongo")
+        labels = rows[0]["matched_form_labels_krl"]
+        self.assertTrue(any("kyžymyš (-go)" in lab for lab in labels))
+
+    def test_search_tervehenago(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "tervehenägo"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "terveh")
+        labels = rows[0]["matched_form_labels_krl"]
+        self.assertTrue(any("kyžymyš (-go) · yksikön essiva" in lab for lab in labels))
+
+    def test_lemma_digo_not_shadowed(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "digo"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "dig|o")
+        self.assertIsNone(rows[0].get("matched_form"))
+        self.assertIsNone(rows[0].get("compound_parts"))
+
+    def test_paradigm_excludes_interrogatives(self):
+        client = APIClient()
+        resp = client.get(f"/api/v0/lexicon/word-card/{self.olla.id}/paradigm/")
+        self.assertEqual(resp.status_code, 200)
+        codes = {row["code"] for row in resp.json()["forms"]}
+        self.assertIn("ind_pres_2sg_pos", codes)
+        self.assertNotIn("q_ind_pres_2sg_pos", codes)
+        forms = " ".join(row["form"] for row in resp.json()["forms"])
+        self.assertNotIn("oletgo", forms)
+        self.assertNotIn("ongo", forms)

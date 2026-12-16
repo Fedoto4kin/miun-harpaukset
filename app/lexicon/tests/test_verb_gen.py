@@ -54,6 +54,28 @@ class AnduaParadigmTests(SimpleTestCase):
         self.assertEqual(f["imp_3sg_pos"], ["andakkah"])
 
 
+class OllaParadigmTests(SimpleTestCase):
+    """Супплетив 3sg on (учебник); stem2=olon для olonja / olonmah."""
+
+    STEMS = {
+        0: "olla",
+        1: "ole",
+        2: "olon",
+        3: "oli",
+        4: "oli",
+        5: "ol",
+        6: "olla",
+        7: "old",
+    }
+
+    def test_pres_3sg_suppletive_on(self):
+        f = generate_verb_forms(self.STEMS, lemma="olla")
+        self.assertEqual(f["ind_pres_3sg_pos"], ["on"])
+        self.assertEqual(f["ind_pres_2sg_pos"], ["olet"])
+        self.assertEqual(f["ind_pres_3pl_pos"], ["ollah"])
+        self.assertEqual(f["part_act1"], ["olonja"])
+
+
 class TullaParadigmTests(SimpleTestCase):
     STEMS = {
         0: "tulla",

@@ -16,6 +16,8 @@ python manage.py generate_diminutives [--dry-run] [--limit N] [--word peldo]
 python manage.py generate_possessives [--dry-run] [--limit N] [--word muamo]
 # сравнительная степень a. на -mbi (search-only; skip sibling/супплетивы):
 python manage.py generate_comparatives [--dry-run] [--limit N] [--word nuori]
+# вопросительная частица -go к noun/verb/pron формам (search-only):
+python manage.py generate_interrogatives [--dry-run] [--limit N] [--word olla]
 # аудит основ s. (структура / Dictorpus) + точечный regen после книги:
 python manage.py audit_stems --layer=1 --out /tmp/stems_l1.jsonl
 python manage.py regen_lemma --word=rebo

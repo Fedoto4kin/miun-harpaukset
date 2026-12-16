@@ -56,7 +56,7 @@ POS: `s.`, `a.`, `v.`, `pron.`, `v. negat.`; пометы `pl` / `sing` / `v_def
 ### Уменьшительные `s.` на `-ne` (MORPH-DIM done)
 
 - Продуктивно: `nom + ne` → склонение типа hebone/alane; WordForm на **базовой** лемме, `GrammarForm.category=diminutive`, коды `dim_*`.
-- Поиск/подсказки: цепочка `peldozešta → peldo` + метка `pieniskö · …`.
+- Поиск/подсказки: цепочка `peldozešta → peldo` + метка `pieniskö (-ne) · …`.
 - `ParadigmView` **исключает** diminutive / `dim_*` / comparative / `comp` (в таблице не показываем).
 - Skip: леммы на `-ne`, `special_mark=pl`, словарный sibling `*ne` (kirjane).
 - Команда: `manage.py generate_diminutives` (после `generate_wordforms --pos=s.` не затирается).
@@ -65,9 +65,17 @@ POS: `s.`, `a.`, `v.`, `pron.`, `v. negat.`; пометы `pl` / `sing` / `v_def
 
 - В грамматике Новак (2020) парадигма суффиксов не дана (там `miun`/`oma`); в учебнике живые: `Muamoš`, `…zeni`.
 - WordForm на базовой лемме `s.`, `GrammarForm.category=possessive`, коды `poss_1sg` / `poss_2sg` / `poss_dim_*`.
-- Ярлыки: `omistuš …`, dim-слоты `pieniskö · omistuš …`.
+- Ярлыки: `omistuš …`, dim-слоты `pieniskö (-ne) · omistuš …`.
 - `ParadigmView` исключает possessive / `poss_*`.
 - Команда: `manage.py generate_possessives` (локально; в фикстуре ~5.5k, MORPH-10).
+
+### Вопросительная частица `-go` (MORPH-GO)
+
+- Grammatika/учебник: энклитика к готовой словоформе (не к основе); без гармонии (`äijägo`, не `*äijägö`).
+- WordForm на той же лемме, `GrammarForm.category=interrogative`, коды `q_{base}` (от noun/verb/pron), ярлык `kyžymyš (-go) · {слот}`.
+- Skip: аналитика с пробелом; уже `*go`; `surface+go` = `word_clean` леммы (не затенять `digo`/`halgo`).
+- `ParadigmView` исключает interrogative / `q_*`. Без отдельной карточки частицы `go` в выдаче.
+- Команда: `manage.py generate_interrogatives` (локально; в фикстуру — отдельным dump).
 
 ### Сравнительная степень `a.` на `-mbi` (MORPH-COMP)
 

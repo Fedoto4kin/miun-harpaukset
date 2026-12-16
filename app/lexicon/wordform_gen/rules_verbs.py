@@ -174,6 +174,10 @@ def _ind_pres_2sg_pos(stems: StemMap, lemma: str) -> Optional[str]:
 
 
 def _ind_pres_3sg_pos(stems: StemMap, lemma: str) -> Optional[str]:
+    # olla: супплетив «hiän on» (Grammatika / учебник 3.04); stem2=olon
+    # остаётся для причастий/инф. III (olonja, olonmah, …).
+    if (lemma or "").replace("|", "").lower() == "olla":
+        return "on"
     s = _req(stems, 2)
     if not s:
         return None
@@ -408,53 +412,53 @@ def _inf1(stems: StemMap, lemma: str) -> Optional[str]:
 
 def _init_builders() -> Dict[str, Builder]:
     return {
-    # индикатив презенс +
-    "ind_pres_1sg_pos": _ind_pres_1sg_pos,
-    "ind_pres_2sg_pos": _ind_pres_2sg_pos,
-    "ind_pres_3sg_pos": _ind_pres_3sg_pos,
-    "ind_pres_1pl_pos": _ind_pres_1pl_pos,
-    "ind_pres_2pl_pos": _ind_pres_2pl_pos,
-    "ind_pres_3pl_pos": _ind_pres_3pl_pos,
-    # индикатив презенс −
-    "ind_pres_1sg_neg": _ind_pres_1sg_neg,
-    "ind_pres_2sg_neg": _ind_pres_2sg_neg,
-    "ind_pres_3sg_neg": _ind_pres_3sg_neg,
-    "ind_pres_1pl_neg": _ind_pres_1pl_neg,
-    "ind_pres_2pl_neg": _ind_pres_2pl_neg,
-    "ind_pres_3pl_neg": _ind_pres_3pl_neg,
-    # индикатив имперфект +
-    "ind_impf_1sg_pos": _ind_imp_1sg_pos,
-    "ind_impf_2sg_pos": _ind_imp_2sg_pos,
-    "ind_impf_3sg_pos": _ind_imp_3sg_pos,
-    "ind_impf_1pl_pos": _ind_imp_1pl_pos,
-    "ind_impf_2pl_pos": _ind_imp_2pl_pos,
-    "ind_impf_3pl_pos": _ind_imp_3pl_pos,
-    # индикатив имперфект − (только 3pl синтетика)
-    "ind_impf_3pl_neg": _ind_imp_3pl_neg,
-    # императив
-    "imp_2sg_pos": _imp_2sg_pos,
-    "imp_3sg_pos": _imp_3sg_pos,
-    "imp_2pl_pos": _imp_2pl_pos,
-    "imp_3pl_pos": _imp_3pl_pos,
-    "imp_2sg_neg": _imp_2sg_neg,
-    "imp_3sg_neg": _imp_3sg_neg,
-    "imp_2pl_neg": _imp_2pl_neg,
-    "imp_3pl_neg": _imp_3pl_neg,
-    # кондиционал имперфект
-    "cond_impf_1sg_pos": _cond_imp_1sg_pos,
-    "cond_impf_2sg_pos": _cond_imp_2sg_pos,
-    "cond_impf_3sg_pos": _cond_imp_3sg_pos,
-    "cond_impf_1pl_pos": _cond_imp_1pl_pos,
-    "cond_impf_2pl_pos": _cond_imp_2pl_pos,
-    "cond_impf_3pl_pos": _cond_imp_3pl_pos,
-    "cond_impf_1sg_neg": _cond_imp_1sg_neg,
-    "cond_impf_2sg_neg": _cond_imp_2sg_neg,
-    "cond_impf_3sg_neg": _cond_imp_3sg_neg,
-    "cond_impf_1pl_neg": _cond_imp_1pl_neg,
-    "cond_impf_2pl_neg": _cond_imp_2pl_neg,
-    "cond_impf_3pl_neg": _cond_imp_3pl_neg,
-    # I инфинитив
-    "inf1": _inf1,
+        # индикатив презенс +
+        "ind_pres_1sg_pos": _ind_pres_1sg_pos,
+        "ind_pres_2sg_pos": _ind_pres_2sg_pos,
+        "ind_pres_3sg_pos": _ind_pres_3sg_pos,
+        "ind_pres_1pl_pos": _ind_pres_1pl_pos,
+        "ind_pres_2pl_pos": _ind_pres_2pl_pos,
+        "ind_pres_3pl_pos": _ind_pres_3pl_pos,
+        # индикатив презенс −
+        "ind_pres_1sg_neg": _ind_pres_1sg_neg,
+        "ind_pres_2sg_neg": _ind_pres_2sg_neg,
+        "ind_pres_3sg_neg": _ind_pres_3sg_neg,
+        "ind_pres_1pl_neg": _ind_pres_1pl_neg,
+        "ind_pres_2pl_neg": _ind_pres_2pl_neg,
+        "ind_pres_3pl_neg": _ind_pres_3pl_neg,
+        # индикатив имперфект +
+        "ind_impf_1sg_pos": _ind_imp_1sg_pos,
+        "ind_impf_2sg_pos": _ind_imp_2sg_pos,
+        "ind_impf_3sg_pos": _ind_imp_3sg_pos,
+        "ind_impf_1pl_pos": _ind_imp_1pl_pos,
+        "ind_impf_2pl_pos": _ind_imp_2pl_pos,
+        "ind_impf_3pl_pos": _ind_imp_3pl_pos,
+        # индикатив имперфект − (только 3pl синтетика)
+        "ind_impf_3pl_neg": _ind_imp_3pl_neg,
+        # императив
+        "imp_2sg_pos": _imp_2sg_pos,
+        "imp_3sg_pos": _imp_3sg_pos,
+        "imp_2pl_pos": _imp_2pl_pos,
+        "imp_3pl_pos": _imp_3pl_pos,
+        "imp_2sg_neg": _imp_2sg_neg,
+        "imp_3sg_neg": _imp_3sg_neg,
+        "imp_2pl_neg": _imp_2pl_neg,
+        "imp_3pl_neg": _imp_3pl_neg,
+        # кондиционал имперфект
+        "cond_impf_1sg_pos": _cond_imp_1sg_pos,
+        "cond_impf_2sg_pos": _cond_imp_2sg_pos,
+        "cond_impf_3sg_pos": _cond_imp_3sg_pos,
+        "cond_impf_1pl_pos": _cond_imp_1pl_pos,
+        "cond_impf_2pl_pos": _cond_imp_2pl_pos,
+        "cond_impf_3pl_pos": _cond_imp_3pl_pos,
+        "cond_impf_1sg_neg": _cond_imp_1sg_neg,
+        "cond_impf_2sg_neg": _cond_imp_2sg_neg,
+        "cond_impf_3sg_neg": _cond_imp_3sg_neg,
+        "cond_impf_1pl_neg": _cond_imp_1pl_neg,
+        "cond_impf_2pl_neg": _cond_imp_2pl_neg,
+        "cond_impf_3pl_neg": _cond_imp_3pl_neg,
+        # I инфинитив
+        "inf1": _inf1,
     }
 
 
@@ -462,25 +466,120 @@ _BUILDERS: Dict[str, Builder] = _init_builders()
 
 # Метаданные фазы 1
 VERB_FORM_META: List[tuple] = [
-    ("ind_pres_1sg_pos", "indikativa prezensa 1.yks. myönteinen", "индикатив презенс 1л. ед. пол.", 100),
-    ("ind_pres_2sg_pos", "indikativa prezensa 2.yks. myönteinen", "индикатив презенс 2л. ед. пол.", 110),
-    ("ind_pres_3sg_pos", "indikativa prezensa 3.yks. myönteinen", "индикатив презенс 3л. ед. пол.", 120),
-    ("ind_pres_1pl_pos", "indikativa prezensa 1.mon. myönteinen", "индикатив презенс 1л. мн. пол.", 130),
-    ("ind_pres_2pl_pos", "indikativa prezensa 2.mon. myönteinen", "индикатив презенс 2л. мн. пол.", 140),
-    ("ind_pres_3pl_pos", "indikativa prezensa 3.mon. myönteinen", "индикатив презенс 3л. мн. пол.", 150),
-    ("ind_pres_1sg_neg", "indikativa prezensa 1.yks. kieltävä", "индикатив презенс 1л. ед. отр.", 160),
-    ("ind_pres_2sg_neg", "indikativa prezensa 2.yks. kieltävä", "индикатив презенс 2л. ед. отр.", 170),
-    ("ind_pres_3sg_neg", "indikativa prezensa 3.yks. kieltävä", "индикатив презенс 3л. ед. отр.", 180),
-    ("ind_pres_1pl_neg", "indikativa prezensa 1.mon. kieltävä", "индикатив презенс 1л. мн. отр.", 190),
-    ("ind_pres_2pl_neg", "indikativa prezensa 2.mon. kieltävä", "индикатив презенс 2л. мн. отр.", 200),
-    ("ind_pres_3pl_neg", "indikativa prezensa 3.mon. kieltävä", "индикатив презенс 3л. мн. отр.", 210),
-    ("ind_impf_1sg_pos", "indikativa imperfekta 1.yks. myönteinen", "индикатив имперфект 1л. ед. пол.", 220),
-    ("ind_impf_2sg_pos", "indikativa imperfekta 2.yks. myönteinen", "индикатив имперфект 2л. ед. пол.", 230),
-    ("ind_impf_3sg_pos", "indikativa imperfekta 3.yks. myönteinen", "индикатив имперфект 3л. ед. пол.", 240),
-    ("ind_impf_1pl_pos", "indikativa imperfekta 1.mon. myönteinen", "индикатив имперфект 1л. мн. пол.", 250),
-    ("ind_impf_2pl_pos", "indikativa imperfekta 2.mon. myönteinen", "индикатив имперфект 2л. мн. пол.", 260),
-    ("ind_impf_3pl_pos", "indikativa imperfekta 3.mon. myönteinen", "индикатив имперфект 3л. мн. пол.", 270),
-    ("ind_impf_3pl_neg", "indikativa imperfekta 3.mon. kieltävä", "индикатив имперфект 3л. мн. отр.", 280),
+    (
+        "ind_pres_1sg_pos",
+        "indikativa prezensa 1.yks. myönteinen",
+        "индикатив презенс 1л. ед. пол.",
+        100,
+    ),
+    (
+        "ind_pres_2sg_pos",
+        "indikativa prezensa 2.yks. myönteinen",
+        "индикатив презенс 2л. ед. пол.",
+        110,
+    ),
+    (
+        "ind_pres_3sg_pos",
+        "indikativa prezensa 3.yks. myönteinen",
+        "индикатив презенс 3л. ед. пол.",
+        120,
+    ),
+    (
+        "ind_pres_1pl_pos",
+        "indikativa prezensa 1.mon. myönteinen",
+        "индикатив презенс 1л. мн. пол.",
+        130,
+    ),
+    (
+        "ind_pres_2pl_pos",
+        "indikativa prezensa 2.mon. myönteinen",
+        "индикатив презенс 2л. мн. пол.",
+        140,
+    ),
+    (
+        "ind_pres_3pl_pos",
+        "indikativa prezensa 3.mon. myönteinen",
+        "индикатив презенс 3л. мн. пол.",
+        150,
+    ),
+    (
+        "ind_pres_1sg_neg",
+        "indikativa prezensa 1.yks. kieltävä",
+        "индикатив презенс 1л. ед. отр.",
+        160,
+    ),
+    (
+        "ind_pres_2sg_neg",
+        "indikativa prezensa 2.yks. kieltävä",
+        "индикатив презенс 2л. ед. отр.",
+        170,
+    ),
+    (
+        "ind_pres_3sg_neg",
+        "indikativa prezensa 3.yks. kieltävä",
+        "индикатив презенс 3л. ед. отр.",
+        180,
+    ),
+    (
+        "ind_pres_1pl_neg",
+        "indikativa prezensa 1.mon. kieltävä",
+        "индикатив презенс 1л. мн. отр.",
+        190,
+    ),
+    (
+        "ind_pres_2pl_neg",
+        "indikativa prezensa 2.mon. kieltävä",
+        "индикатив презенс 2л. мн. отр.",
+        200,
+    ),
+    (
+        "ind_pres_3pl_neg",
+        "indikativa prezensa 3.mon. kieltävä",
+        "индикатив презенс 3л. мн. отр.",
+        210,
+    ),
+    (
+        "ind_impf_1sg_pos",
+        "indikativa imperfekta 1.yks. myönteinen",
+        "индикатив имперфект 1л. ед. пол.",
+        220,
+    ),
+    (
+        "ind_impf_2sg_pos",
+        "indikativa imperfekta 2.yks. myönteinen",
+        "индикатив имперфект 2л. ед. пол.",
+        230,
+    ),
+    (
+        "ind_impf_3sg_pos",
+        "indikativa imperfekta 3.yks. myönteinen",
+        "индикатив имперфект 3л. ед. пол.",
+        240,
+    ),
+    (
+        "ind_impf_1pl_pos",
+        "indikativa imperfekta 1.mon. myönteinen",
+        "индикатив имперфект 1л. мн. пол.",
+        250,
+    ),
+    (
+        "ind_impf_2pl_pos",
+        "indikativa imperfekta 2.mon. myönteinen",
+        "индикатив имперфект 2л. мн. пол.",
+        260,
+    ),
+    (
+        "ind_impf_3pl_pos",
+        "indikativa imperfekta 3.mon. myönteinen",
+        "индикатив имперфект 3л. мн. пол.",
+        270,
+    ),
+    (
+        "ind_impf_3pl_neg",
+        "indikativa imperfekta 3.mon. kieltävä",
+        "индикатив имперфект 3л. мн. отр.",
+        280,
+    ),
     ("imp_2sg_pos", "imperativa 2.yks. myönteinen", "императив 2л. ед. пол.", 300),
     ("imp_3sg_pos", "imperativa 3.yks. myönteinen", "императив 3л. ед. пол.", 310),
     ("imp_2pl_pos", "imperativa 2.mon. myönteinen", "императив 2л. мн. пол.", 320),
@@ -489,18 +588,78 @@ VERB_FORM_META: List[tuple] = [
     ("imp_3sg_neg", "imperativa 3.yks. kieltävä", "императив 3л. ед. отр.", 350),
     ("imp_2pl_neg", "imperativa 2.mon. kieltävä", "императив 2л. мн. отр.", 360),
     ("imp_3pl_neg", "imperativa 3.mon. kieltävä", "императив 3л. мн. отр.", 370),
-    ("cond_impf_1sg_pos", "kondicionala imperfekta 1.yks. myönteinen", "кондиционал имперфект 1л. ед. пол.", 400),
-    ("cond_impf_2sg_pos", "kondicionala imperfekta 2.yks. myönteinen", "кондиционал имперфект 2л. ед. пол.", 410),
-    ("cond_impf_3sg_pos", "kondicionala imperfekta 3.yks. myönteinen", "кондиционал имперфект 3л. ед. пол.", 420),
-    ("cond_impf_1pl_pos", "kondicionala imperfekta 1.mon. myönteinen", "кондиционал имперфект 1л. мн. пол.", 430),
-    ("cond_impf_2pl_pos", "kondicionala imperfekta 2.mon. myönteinen", "кондиционал имперфект 2л. мн. пол.", 440),
-    ("cond_impf_3pl_pos", "kondicionala imperfekta 3.mon. myönteinen", "кондиционал имперфект 3л. мн. пол.", 450),
-    ("cond_impf_1sg_neg", "kondicionala imperfekta 1.yks. kieltävä", "кондиционал имперфект 1л. ед. отр.", 460),
-    ("cond_impf_2sg_neg", "kondicionala imperfekta 2.yks. kieltävä", "кондиционал имперфект 2л. ед. отр.", 470),
-    ("cond_impf_3sg_neg", "kondicionala imperfekta 3.yks. kieltävä", "кондиционал имперфект 3л. ед. отр.", 480),
-    ("cond_impf_1pl_neg", "kondicionala imperfekta 1.mon. kieltävä", "кондиционал имперфект 1л. мн. отр.", 490),
-    ("cond_impf_2pl_neg", "kondicionala imperfekta 2.mon. kieltävä", "кондиционал имперфект 2л. мн. отр.", 500),
-    ("cond_impf_3pl_neg", "kondicionala imperfekta 3.mon. kieltävä", "кондиционал имперфект 3л. мн. отр.", 510),
+    (
+        "cond_impf_1sg_pos",
+        "kondicionala imperfekta 1.yks. myönteinen",
+        "кондиционал имперфект 1л. ед. пол.",
+        400,
+    ),
+    (
+        "cond_impf_2sg_pos",
+        "kondicionala imperfekta 2.yks. myönteinen",
+        "кондиционал имперфект 2л. ед. пол.",
+        410,
+    ),
+    (
+        "cond_impf_3sg_pos",
+        "kondicionala imperfekta 3.yks. myönteinen",
+        "кондиционал имперфект 3л. ед. пол.",
+        420,
+    ),
+    (
+        "cond_impf_1pl_pos",
+        "kondicionala imperfekta 1.mon. myönteinen",
+        "кондиционал имперфект 1л. мн. пол.",
+        430,
+    ),
+    (
+        "cond_impf_2pl_pos",
+        "kondicionala imperfekta 2.mon. myönteinen",
+        "кондиционал имперфект 2л. мн. пол.",
+        440,
+    ),
+    (
+        "cond_impf_3pl_pos",
+        "kondicionala imperfekta 3.mon. myönteinen",
+        "кондиционал имперфект 3л. мн. пол.",
+        450,
+    ),
+    (
+        "cond_impf_1sg_neg",
+        "kondicionala imperfekta 1.yks. kieltävä",
+        "кондиционал имперфект 1л. ед. отр.",
+        460,
+    ),
+    (
+        "cond_impf_2sg_neg",
+        "kondicionala imperfekta 2.yks. kieltävä",
+        "кондиционал имперфект 2л. ед. отр.",
+        470,
+    ),
+    (
+        "cond_impf_3sg_neg",
+        "kondicionala imperfekta 3.yks. kieltävä",
+        "кондиционал имперфект 3л. ед. отр.",
+        480,
+    ),
+    (
+        "cond_impf_1pl_neg",
+        "kondicionala imperfekta 1.mon. kieltävä",
+        "кондиционал имперфект 1л. мн. отр.",
+        490,
+    ),
+    (
+        "cond_impf_2pl_neg",
+        "kondicionala imperfekta 2.mon. kieltävä",
+        "кондиционал имперфект 2л. мн. отр.",
+        500,
+    ),
+    (
+        "cond_impf_3pl_neg",
+        "kondicionala imperfekta 3.mon. kieltävä",
+        "кондиционал имперфект 3л. мн. отр.",
+        510,
+    ),
     ("inf1", "I infinitiva", "I инфинитив", 600),
 ]
 
@@ -514,10 +673,7 @@ _NONFINITE_PREFIXES = ("inf", "part_")
 _VDEF_CODES = frozenset(
     c
     for c in _BUILDERS
-    if "_3sg_" in c
-    or "_3pl_" in c
-    or c.startswith(_NONFINITE_PREFIXES)
-    or c == "inf1"
+    if "_3sg_" in c or "_3pl_" in c or c.startswith(_NONFINITE_PREFIXES) or c == "inf1"
 )
 
 ALL_VERB_CODES: Sequence[str] = tuple(_BUILDERS.keys())

@@ -84,9 +84,7 @@ class SearchViewList(generics.ListAPIView):
             lemma_hit = q.word_clean.lower() == prepared
             matched = getattr(q, "matched_wordforms", None) or []
             if not lemma_hit and matched:
-                q._matched_form = matched[0].surface_matching(
-                    prepared, prefix=False
-                )
+                q._matched_form = matched[0].surface_matching(prepared, prefix=False)
                 q._matched_form_labels_krl = collect_grammar_labels(matched)
             else:
                 q._matched_form = None

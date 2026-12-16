@@ -20,9 +20,11 @@ class ParadigmView(APIView):
             .exclude(grammar_form__category=GrammarForm.Category.DIMINUTIVE)
             .exclude(grammar_form__category=GrammarForm.Category.POSSESSIVE)
             .exclude(grammar_form__category=GrammarForm.Category.COMPARATIVE)
+            .exclude(grammar_form__category=GrammarForm.Category.INTERROGATIVE)
             .exclude(grammar_form__code__startswith="dim_")
             .exclude(grammar_form__code__startswith="poss_")
             .exclude(grammar_form__code__startswith="comp")
+            .exclude(grammar_form__code__startswith="q_")
             .select_related("grammar_form")
             .order_by("grammar_form__sort_order", "id")
         )
@@ -38,9 +40,7 @@ class ParadigmView(APIView):
                     "name_ru": wf.grammar_form.name_ru,
                     "forms": [],
                     "number": (
-                        "pl"
-                        if ("_pl_" in code or code.endswith("_pl"))
-                        else "sg"
+                        "pl" if ("_pl_" in code or code.endswith("_pl")) else "sg"
                     ),
                 }
             if wf.form not in grouped[code]["forms"]:
