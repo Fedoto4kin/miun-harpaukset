@@ -17007,7 +17007,7 @@
     "fields": {
       "lesson": 18,
       "number": 15,
-      "html_content": "<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Lapšin paginašta</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\"><strong>Laukašša:</strong><br />\n\t\t\t– Muamo, ošša miula vielä tämänmuone mašinane!<br />\n\t\t\t– Mie jo oššin yhen. Toizeh miula denʼgua ei fati.<br />\n\t\t\t– No, oššamma myö šilloin denʼgua!</span></td>\n\t\t\t<td><span style=\"font-size:1.12em;\">Tuatto šanou muamolla:<br />\n\t\t\t– Pidäy oštua uuži zapčuasti mašinalla.<br />\n\t\t\t<strong>Tʼoma:</strong><br />\n\t\t\t– Ei pie denʼgoida tuhota! Kirjuta Pakkašukolla, ana tuou šiula!</span></td>\n\t\t</tr>\n\t</tbody>\n</table>",
+      "html_content": "<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Lapšin paginašta</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td><span style=\"font-size:1.12em;\"><strong>Laukašša:</strong><br />\n\t\t\t– Muamo, ošša miula vielä tämänmuone mašinane!<br />\n\t\t\t– Mie jo oššin yhen. Toizeh miula denʼgua ei fati.<br />\n\t\t\t– No, oššamma myö šilloin denʼgua!<br />\n\t\t\t<br />\n\t\t\t***<br />\n\t\t\t<br />\n\t\t\tTuatto šanou muamolla:<br />\n\t\t\t– Pidäy oštua uuži zapčuasti mašinalla.<br />\n\t\t\t<strong>Tʼoma:</strong><br />\n\t\t\t– Ei pie denʼgoida tuhota! Kirjuta Pakkašukolla, ana tuou šiula!</span></td>\n\t\t</tr>\n\t</tbody>\n</table>",
       "tags": [
         12
       ]
