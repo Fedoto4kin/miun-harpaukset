@@ -8616,6 +8616,839 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 82,
+        "fields": {
+            "module": 259,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "cols": 2,
+                "rows": 14,
+                "class": [
+                    "table-borderless"
+                ],
+                "table": [
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "čirkune"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:čirettäy]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "hebone"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[11*:hirnakoiččou]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "koira"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[7*:haukkuu]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "digo"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:digottau]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "lehmä"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[6*:möngyy]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "harakka"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:hačattau]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "kazi"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[7*:nʼauguu]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "kana"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:kakattau]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "hukka"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[5*:ulvou]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "kukko"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[6*:laulau]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "šorža"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:kriäčkyy]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "počči"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[6*:röngyy]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "broni"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[8*:braukkau|bruakkau]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "lammaš"
+                        },
+                        {
+                            "class": [
+                                "align-middle"
+                            ],
+                            "content": "[7*:bliägyy]"
+                        }
+                    ]
+                ],
+                "afterWord": "<p style=\"margin-left: 40px; margin-bottom: 0;\"><span style=\"font-size:1.12em;\">haukkuo, laulua, hačattua, röngyö, nʼauguo, ulvuo, čirettiä, bruakkua, möngyö, bliägyö, hirnakoija, kakattua, digottua, kriäčkyö</span></p>"
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 83,
+        "fields": {
+            "module": 261,
+            "exercise_type": "InteractiveHint",
+            "data": {
+                "layout": "full",
+                "questions": [
+                    {
+                        "text": "Miän savušša kažvau koivu.",
+                        "answer": "Mi on savušša?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Valgiene on koivun kettu.",
+                        "answer": "Min kettu on valgiene?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Myö äbäžöičemmä tädä koivuo.",
+                        "answer": "Midä työ äbäžöičettä?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Tämän koivun issutettih vanhemmat.",
+                        "answer": "Min issutettih vanhemmat?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Koivušša on äijä lehtie.",
+                        "answer": "Missä on lehtie?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Šygyžyllä kaikki lehet kirvotah koivušta.",
+                        "answer": "Mistä lehet kirvotah šygyžyllä?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Kežällä koivuh kažvetah käbyzet.",
+                        "answer": "Mih kažvetah käbyzet kežällä?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Kežällä koivulla on linduzen pežo.",
+                        "answer": "Millä on linduzen pežo?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Myö leikkuamma koivulda liijat okšazet.",
+                        "answer": "Mistä työ leikkuatta liijat okšazet?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Mie muissan händä pienenä koivuna.",
+                        "answer": "Minä šie muissat koivuo?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Hiän kažvau ložiekši koivukši.",
+                        "answer": "Miksi koivu kažvau?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Koivutta olisʼ igävembi.",
+                        "answer": "Mittä olisʼ igävembi?",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Koivunke piha on šomembi.",
+                        "answer": "Minke piha on šomembi?",
+                        "hint_button": true
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 84,
+        "fields": {
+            "module": 264,
+            "exercise_type": "FillBlankTableSlots",
+            "data": {
+                "cols": 4,
+                "rows": 12,
+                "class": [
+                    "table-bordered",
+                    "text-center",
+                    "align-middle"
+                ],
+                "table": [
+                    [
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "align-middle"
+                            ],
+                            "content": "<strong>Ken?</strong>"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "align-middle"
+                            ],
+                            "content": "<strong>eläy</strong>"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "align-middle"
+                            ],
+                            "content": "<strong>tulou</strong>"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "align-middle"
+                            ],
+                            "content": "<strong>mänöy</strong>"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:muašša{mua}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:muašta{mua}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[4*:muah{mua}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:puušša|puulla{puu}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:puušta|puulda{puu}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[4*:puuh{puu}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:mečäššä{meččä}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:mečäštä{meččä}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:meččäh{meččä}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[8*:liäväššä{liävä}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[8*:liäväštä{liävä}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[6*:liäväh{liävä}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:veješšä{vezi}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:veještä{vezi}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[5*:vedeh{vezi}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[9*:tanhuošša{tanhuo}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[9*:tanhuošta{tanhuo}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:tanhuoh{tanhuo}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[11*:merluugašša{merluuga}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[11*:merluugašta{merluuga}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[9*:merluugah{merluuga}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[11*:peldaitašša{peldaitta}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[11*:peldaitašta{peldaitta}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[10*:peldaittah{peldaitta}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:norašša{nora}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:norašta{nora}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[5*:norah{nora}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[10*:klietkašša{klietka}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[10*:klietkašta{klietka}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[8*:klietkah{klietka}]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[*8:-]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:pežošša{pežo}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[7*:pežošta{pežo}]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "[5*:pežoh{pežo}]"
+                        }
+                    ]
+                ],
+                "variants": [
+                    "kondie",
+                    "lehmä",
+                    "čiili",
+                    "lindu",
+                    "jänisʼ",
+                    "hiiri",
+                    "orava",
+                    "kala",
+                    "lammaš",
+                    "rebo",
+                    "löttö"
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 85,
+        "fields": {
+            "module": 265,
+            "exercise_type": "MatchPairMultiple",
+            "data": {
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "pair": "hambahilla",
+                                "word": "hukka"
+                            },
+                            {
+                                "pair": "kopčilla",
+                                "word": "kazi"
+                            },
+                            {
+                                "pair": [
+                                    "šarviloilla",
+                                    "kabiella"
+                                ],
+                                "word": "lehmä"
+                            },
+                            {
+                                "pair": [
+                                    "šarviloilla",
+                                    "kabiella"
+                                ],
+                                "word": "čiba"
+                            },
+                            {
+                                "pair": "kabiella",
+                                "word": "hebone"
+                            },
+                            {
+                                "pair": [
+                                    "nʼokalla",
+                                    "šiibilöillä"
+                                ],
+                                "word": "haukka"
+                            },
+                            {
+                                "pair": "jalloilla",
+                                "word": "jänisʼ"
+                            },
+                            {
+                                "pair": "nieglazilla",
+                                "word": "čiili"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 86,
+        "fields": {
+            "module": 267,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Meilä on yksi hyvä hebone. [7*:Hebozen{Heboze}] nimi on Riža. Parahana [8*:hebozena{heboze}] hiän on kaikista [9*:hebozista{hebozi}]. Myö hyvin kačomma tädä [9*:hevosʼtʼa{hevosʼ}]. Täštä [9*:hebozešta{heboze}] on varža. Varža niinže kažvau hyväkši [9*:hebozekši{heboze}]. Konža ajat [9*:hebozella{heboze}], kaikin kačotah tädä miän [9*:hevosʼtʼa{hevosʼ}]. Hyvänke [9*:hebozenke{heboze}] on i matka lyhyt. Konža [6*:hebone{hebo}] hilʼlʼah mänöy, niin viga eule [9*:hebozešša{heboze}], a on izännäššä. Kežällä ajele [9*:hebozelda{heboze}] puarmoida."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 87,
+        "fields": {
+            "module": 268,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Petʼalla on <em class=\"text-muted\">(Ken?)</em> [4*:kazi].",
+                            "Hiän šuaččou omua <em class=\"text-muted\">(Kedä?)</em> [5*:kazie].",
+                            "Hiän luadiu omalla <em class=\"text-muted\">(Kellä?)</em> [7*:kazilla] varoin kaikenmuozie bobozie.",
+                            "Hiän kizuau <em class=\"text-muted\">(Kenenke?)</em> [7*:kazinke].",
+                            "Hiän huoluttuačou <em class=\"text-muted\">(Keneh?)</em> [5*:kazih] näh."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 88,
+        "fields": {
+            "module": 269,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Läksin [5*:kodih{kodi}]. Olin [6*:koissa{kodi}]. Orava kočči [8*:okšalda{okša}] [8*:okšalla{okša}]. Lindune lendi [6*:sinčoh{sinčo}]. Šatatin jallan [7*:kivellä{kivi}]. Hebone tuli [7*:tanhuoh{tanhuo}]. Mie toin [7*:čikolla{čikko}] maiduo [7*:aitašta{aitta}]. Kylä šeizou [7*:goralla{gora}]. Mie tulin [8*:ruavolda{ruado}] [5*:kodih{kodi}] [7*:illalla{ilda}]. Lapši šyöy [9*:luzikalla{luzikka}]. Kežällä kävelemmä [6*:meččäh{meččä}]. [7*:Mečäštä{Meččä}] keräimmä [6*:marjua{marja}] i [6*:šiendä{šieni}]. Miän [6*:lehmän{lehmä}] nimi on Ruško. Mie toin [7*:hebozen{hebone}] pellošta. Mie [12*:tovarissanke{tovarissa}] lähen [10*:pojezdalla{pojezda}] [6*:Moskuh{Mosku}]. Kizašša mie olin [6*:kazina{kazi}] i [7*:hiirenä{hiiri}]. Huaba kažvo [8*:šuurekši{šuuri}] [8*:huavakši{huaba}]. Kirvehettä kuin [6*:kiättä{käzi}]."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 89,
+        "fields": {
+            "module": 279,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Talon [10*:taguana] venytäh hallot. Ota hallot talon [10*:taguada]. Päiväne peittiäči tuučan [10*:taguah]. Päiväne viidi tuučan [10*:taguada]. Mie nouzin katokšen [10*:piällä]. Mie šolahin katokšen [10*:piäldä]. Lindune lendi katokšen [8*:alla]. Lindune uidi katokšen [8*:alda]. Myö mänimä joven [8*:luoh]. Myö uidima joven [8*:luoda]. Samolʼotta lendäy kylän [10*:piällä]. [10*:Ymbäri|ymbäri] kyläštä ollah pellot. Kniigat ollah stolan [12*:šiämeššä]. Ota kniigat stolan [12*:šiämeštä]! Pane kniigat stolan [10*:šiämeh]! Miän kylän [8*:luona] on jogi. Pilvet nouššah lämbimärannašta [8*:päin]. Pilvet eissytäh vilurandah [8*:päin]. Aida mänöy [10*:ymbäri] pellošta."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -9003,6 +9836,26 @@
             "html_content": "<p>Одним из значений адессива-аллатива является выражение средства передвижения.</p>\n",
             "lang": "ru",
             "summary": "адессив-аллатив: средство передвижения"
+        }
+    },
+    {
+        "model": "lessons.grammarcomment",
+        "pk": 40,
+        "fields": {
+            "module": 262,
+            "html_content": "<p>Показатель абессива (abessiva) <strong>-tta / -ttä</strong> присоединяется к слабой гласной основе имени. Падеж выражает отсутствие чего-либо, напр., <em>tulin kodih leivättä</em> ‘я пришёл домой без хлеба’.</p>\n<p>Показатель комитатива (komitativa) <strong>-nke</strong> присоединяется к слабой гласной основе имени. Основным значением падежа является выражение лица или предмета, совместно с которым совершается какое-либо действие, напр., <em>tulin kodih leivänke</em> ‘я пришёл домой с хлебом’.</p>",
+            "lang": "ru",
+            "summary": "Abessiva -tta/-ttä; komitativa -nke"
+        }
+    },
+    {
+        "model": "lessons.grammarcomment",
+        "pk": 41,
+        "fields": {
+            "module": 277,
+            "html_content": "<p>В карельском языке употребляется большое число послелогов (<em>jälgišana</em>) и незначительное число предлогов (<em>ezišana</em>). Каждый предлог или послелог требует от имени определённого падежа. Основная часть послелогов употребляется с генитивом: <em>stolan alla</em> «под столом», <em>stolan luona</em> «рядом со столом», <em>stolan piällä</em> «над столом». В словаре для всех предлогов и послелогов в скобках указана падежная форма имени, с которым они употребляются.</p>",
+            "lang": "ru",
+            "summary": "Ezi- da jälgišanat: послелоги и предлоги"
         }
     },
     {
@@ -11041,6 +11894,259 @@
         }
     },
     {
+        "model": "lessons.lessonspeech",
+        "pk": 200,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/d3bce5d3-1a2c-4804-83e7-ea1423243131.mp3",
+            "content_type": 12,
+            "object_id": 16,
+            "code": "16.0"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 201,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/4ee12fbe-f1d6-4cae-9b00-bff6188a1cb1.mp3",
+            "content_type": 14,
+            "object_id": 256,
+            "code": "16.1"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 202,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/e914c0a9-0d58-49c2-9dd8-a76ca0f0c7be.mp3",
+            "content_type": 14,
+            "object_id": 257,
+            "code": "16.2"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 203,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/7aa7ebbb-3776-4b2e-b222-3c6b6c164f2f.mp3",
+            "content_type": 14,
+            "object_id": 258,
+            "code": "16.3"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 204,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/5f7938fb-dd05-48b9-b801-2caa78468f4d.mp3",
+            "content_type": 14,
+            "object_id": 259,
+            "code": "16.4"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 205,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/08a21d9c-7584-4f76-a5cf-ef31a84aa2f5.mp3",
+            "content_type": 14,
+            "object_id": 260,
+            "code": "16.5"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 206,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/2e8027ef-d4b4-4134-8984-853a995a227e.mp3",
+            "content_type": 14,
+            "object_id": 262,
+            "code": "16.6"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 207,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/486c9fd3-88df-4109-9aaa-26721f8125e0.mp3",
+            "content_type": 14,
+            "object_id": 263,
+            "code": "16.7"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 209,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/1f39b5fa-4c27-43ce-99aa-af866ee758b2.mp3",
+            "content_type": 14,
+            "object_id": 266,
+            "code": "16.8"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 210,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/f8e729b6-922b-4fa2-9b62-e84eba5ff640.mp3",
+            "content_type": 14,
+            "object_id": 267,
+            "code": "16.9"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 211,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/0c86462b-1bd5-49c6-a128-f3aef1f5cf85.mp3",
+            "content_type": 14,
+            "object_id": 268,
+            "code": "16.10"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 212,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/caef02c6-0eb2-44b4-9846-bc3c96d51afb.mp3",
+            "content_type": 14,
+            "object_id": 269,
+            "code": "16.11"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 213,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/d12ed4e6-0c8f-4eea-b83a-5779d1a91794.mp3",
+            "content_type": 14,
+            "object_id": 270,
+            "code": "16.12"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 214,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/8c8f7d1a-674c-4357-9c1b-9c1be456af27.mp3",
+            "content_type": 14,
+            "object_id": 271,
+            "code": "16.13"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 216,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/0c36f155-00c4-4cd3-ac04-fc3faf82998f.mp3",
+            "content_type": 14,
+            "object_id": 273,
+            "code": "16.14"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 217,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/16/14bfaa85-fd0b-4002-9332-e172b185ab48.mp3",
+            "content_type": 14,
+            "object_id": 274,
+            "code": "16.15"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 218,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/3cf0c3ae-3b5b-4375-b2b2-4da0414cb8c3.mp3",
+            "content_type": 12,
+            "object_id": 17,
+            "code": "17.0"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 219,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/f1aff992-1269-49b0-9fc9-fdea8f0618a1.mp3",
+            "content_type": 14,
+            "object_id": 276,
+            "code": "17.1"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 220,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/d456f840-1b58-4906-bfd3-b0a29da9de7e.mp3",
+            "content_type": 14,
+            "object_id": 277,
+            "code": "17.2"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 221,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/2b464c99-9286-4196-aafa-36c3971bf098.mp3",
+            "content_type": 14,
+            "object_id": 279,
+            "code": "17.3"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 222,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/f9e9f7fb-7dd3-4342-9ce7-020605d5b4c4.mp3",
+            "content_type": 14,
+            "object_id": 280,
+            "code": "17.4"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 223,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/7aa7661c-6f90-46b3-85cf-51c3052c1100.mp3",
+            "content_type": 14,
+            "object_id": 281,
+            "code": "17.5"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 224,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/6925aedf-d540-44b4-99e9-6cbbb5dfa7fd.mp3",
+            "content_type": 14,
+            "object_id": 283,
+            "code": "17.6"
+        }
+    },
+    {
         "model": "lessons.lesson",
         "pk": 1,
         "fields": {
@@ -11224,7 +12330,7 @@
             "title": "(šeiččimeštoista) urokka",
             "slogan": "Koissa i šeinät paissah",
             "description": "Talo. Fatera. Miebeli\r\nEzi- da jälgišanat",
-            "is_enabled": false
+            "is_enabled": true
         }
     },
     {
@@ -13869,7 +14975,7 @@
         "fields": {
             "lesson": 12,
             "number": 11,
-            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Midä voiččou ruadua joudupäivinä? Luve da kiännä.</strong></span></p>\n<figure class=\"table\"><table class=\"table table-borderless\" style=\"max-width: 480px; margin-left: 40px;\"><tbody>\n<tr><td><span style=\"font-size:1.12em;\">čurata velospetalla</span></td><td><span style=\"font-size:1.12em;\">käyvä teatrah</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata konʼkilla</span></td><td><span style=\"font-size:1.12em;\">kylbie kylyššä</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata čiballa</span></td><td><span style=\"font-size:1.12em;\">niegluo</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">šoudua šukšiloilla</span></td><td><span style=\"font-size:1.12em;\">ommella</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">kizata futbolah</span></td><td><span style=\"font-size:1.12em;\">lugie</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gostih</span></td><td><span style=\"font-size:1.12em;\">kalaniekuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä marjah</span></td><td><span style=\"font-size:1.12em;\">ohotnikuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gribah</span></td><td><span style=\"font-size:1.12em;\">tancuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä kinoh</span></td><td><span style=\"font-size:1.12em;\">sportuija</span></td></tr>\n</tbody></table></figure>",
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Midä voiččou ruadua joudupäivinä? Luve da kiännä.</strong></span></p>\n<figure class=\"table\"><table class=\"table table-borderless mx-auto\" style=\"max-width: 600px;\"><tbody>\n<tr><td><span style=\"font-size:1.12em;\">čurata velospetalla</span></td><td><span style=\"font-size:1.12em;\">käyvä teatrah</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata konʼkilla</span></td><td><span style=\"font-size:1.12em;\">kylbie kylyššä</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">čurata čiballa</span></td><td><span style=\"font-size:1.12em;\">niegluo</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">šoudua šukšiloilla</span></td><td><span style=\"font-size:1.12em;\">ommella</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">kizata futbolah</span></td><td><span style=\"font-size:1.12em;\">lugie</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gostih</span></td><td><span style=\"font-size:1.12em;\">kalaniekuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä marjah</span></td><td><span style=\"font-size:1.12em;\">ohotnikuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä gribah</span></td><td><span style=\"font-size:1.12em;\">tancuija</span></td></tr>\n<tr><td><span style=\"font-size:1.12em;\">käyvä kinoh</span></td><td><span style=\"font-size:1.12em;\">sportuija</span></td></tr>\n</tbody></table></figure>",
             "tags": [
                 9,
                 13
@@ -14499,28 +15605,6 @@
         }
     },
     {
-        "model": "lessons.lessonspeech",
-        "pk": 200,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/d3bce5d3-1a2c-4804-83e7-ea1423243131.mp3",
-            "content_type": 12,
-            "object_id": 16,
-            "code": "16.0"
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 201,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/4ee12fbe-f1d6-4cae-9b00-bff6188a1cb1.mp3",
-            "content_type": 14,
-            "object_id": 256,
-            "code": "16.1"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 256,
         "fields": {
@@ -14532,17 +15616,6 @@
                 9,
                 13
             ]
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 202,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/e914c0a9-0d58-49c2-9dd8-a76ca0f0c7be.mp3",
-            "content_type": 14,
-            "object_id": 257,
-            "code": "16.2"
         }
     },
     {
@@ -14559,17 +15632,6 @@
         }
     },
     {
-        "model": "lessons.lessonspeech",
-        "pk": 203,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/7aa7ebbb-3776-4b2e-b222-3c6b6c164f2f.mp3",
-            "content_type": 14,
-            "object_id": 258,
-            "code": "16.3"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 258,
         "fields": {
@@ -14580,17 +15642,6 @@
                 7,
                 13
             ]
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 204,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/5f7938fb-dd05-48b9-b801-2caa78468f4d.mp3",
-            "content_type": 14,
-            "object_id": 259,
-            "code": "16.4"
         }
     },
     {
@@ -14606,233 +15657,6 @@
                 13,
                 15
             ]
-        }
-    },
-    {
-        "model": "lessons.exercise",
-        "pk": 82,
-        "fields": {
-            "module": 259,
-            "exercise_type": "FillBlankTable",
-            "data": {
-                "cols": 2,
-                "rows": 14,
-                "class": [
-                    "table-borderless"
-                ],
-                "table": [
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "čirkune"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:čirettäy]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "hebone"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[11*:hirnakoiččou]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "koira"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[7*:haukkuu]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "digo"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:digottau]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "lehmä"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[6*:möngyy]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "harakka"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:hačattau]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "kazi"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[7*:nʼauguu]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "kana"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:kakattau]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "hukka"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[5*:ulvou]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "kukko"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[6*:laulau]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "šorža"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:kriäčkyy]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "počči"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[6*:röngyy]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "broni"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[8*:braukkau|bruakkau]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "lammaš"
-                        },
-                        {
-                            "class": [
-                                "align-middle"
-                            ],
-                            "content": "[7*:bliägyy]"
-                        }
-                    ]
-                ],
-                "afterWord": "<p style=\"margin-left: 40px; margin-bottom: 0;\"><span style=\"font-size:1.12em;\">haukkuo, laulua, hačattua, röngyö, nʼauguo, ulvuo, čirettiä, bruakkua, möngyö, bliägyö, hirnakoija, kakattua, digottua, kriäčkyö</span></p>"
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 205,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/08a21d9c-7584-4f76-a5cf-ef31a84aa2f5.mp3",
-            "content_type": 14,
-            "object_id": 260,
-            "code": "16.5"
         }
     },
     {
@@ -14872,118 +15696,6 @@
                 5,
                 13
             ]
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 206,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/2e8027ef-d4b4-4134-8984-853a995a227e.mp3",
-            "content_type": 14,
-            "object_id": 262,
-            "code": "16.6"
-        }
-    },
-    {
-        "model": "lessons.grammarcomment",
-        "pk": 40,
-        "fields": {
-            "module": 262,
-            "html_content": "<p>Показатель абессива (abessiva) <strong>-tta / -ttä</strong> присоединяется к слабой гласной основе имени. Падеж выражает отсутствие чего-либо, напр., <em>tulin kodih leivättä</em> ‘я пришёл домой без хлеба’.</p>\n<p>Показатель комитатива (komitativa) <strong>-nke</strong> присоединяется к слабой гласной основе имени. Основным значением падежа является выражение лица или предмета, совместно с которым совершается какое-либо действие, напр., <em>tulin kodih leivänke</em> ‘я пришёл домой с хлебом’.</p>",
-            "lang": "ru",
-            "summary": "Abessiva -tta/-ttä; komitativa -nke"
-        }
-    },
-    {
-        "model": "lessons.exercise",
-        "pk": 83,
-        "fields": {
-            "module": 261,
-            "exercise_type": "InteractiveHint",
-            "data": {
-                "layout": "full",
-                "questions": [
-                    {
-                        "text": "Miän savušša kažvau koivu.",
-                        "answer": "Mi on savušša?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Valgiene on koivun kettu.",
-                        "answer": "Min kettu on valgiene?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Myö äbäžöičemmä tädä koivuo.",
-                        "answer": "Midä työ äbäžöičettä?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Tämän koivun issutettih vanhemmat.",
-                        "answer": "Min issutettih vanhemmat?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Koivušša on äijä lehtie.",
-                        "answer": "Missä on lehtie?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Šygyžyllä kaikki lehet kirvotah koivušta.",
-                        "answer": "Mistä lehet kirvotah šygyžyllä?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Kežällä koivuh kažvetah käbyzet.",
-                        "answer": "Mih kažvetah käbyzet kežällä?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Kežällä koivulla on linduzen pežo.",
-                        "answer": "Millä on linduzen pežo?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Myö leikkuamma koivulda liijat okšazet.",
-                        "answer": "Mistä työ leikkuatta liijat okšazet?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Mie muissan händä pienenä koivuna.",
-                        "answer": "Minä šie muissat koivuo?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Hiän kažvau ložiekši koivukši.",
-                        "answer": "Miksi koivu kažvau?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Koivutta olisʼ igävembi.",
-                        "answer": "Mittä olisʼ igävembi?",
-                        "hint_button": true
-                    },
-                    {
-                        "text": "Koivunke piha on šomembi.",
-                        "answer": "Minke piha on šomembi?",
-                        "hint_button": true
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 207,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/486c9fd3-88df-4109-9aaa-26721f8125e0.mp3",
-            "content_type": 14,
-            "object_id": 263,
-            "code": "16.7"
         }
     },
     {
@@ -15027,463 +15739,6 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 84,
-        "fields": {
-            "module": 264,
-            "exercise_type": "FillBlankTableSlots",
-            "data": {
-                "cols": 4,
-                "rows": 12,
-                "class": [
-                    "table-bordered",
-                    "text-center",
-                    "align-middle"
-                ],
-                "table": [
-                    [
-                        {
-                            "class": [
-                                "table-info",
-                                "text-center",
-                                "align-middle"
-                            ],
-                            "content": "<strong>Ken?</strong>"
-                        },
-                        {
-                            "class": [
-                                "table-info",
-                                "text-center",
-                                "align-middle"
-                            ],
-                            "content": "<strong>eläy</strong>"
-                        },
-                        {
-                            "class": [
-                                "table-info",
-                                "text-center",
-                                "align-middle"
-                            ],
-                            "content": "<strong>tulou</strong>"
-                        },
-                        {
-                            "class": [
-                                "table-info",
-                                "text-center",
-                                "align-middle"
-                            ],
-                            "content": "<strong>mänöy</strong>"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:muašša{mua}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:muašta{mua}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[4*:muah{mua}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:puušša|puulla{puu}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:puušta|puulda{puu}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[4*:puuh{puu}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:mečäššä{meččä}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:mečäštä{meččä}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:meččäh{meččä}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[8*:liäväššä{liävä}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[8*:liäväštä{liävä}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[6*:liäväh{liävä}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:veješšä{vezi}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:veještä{vezi}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[5*:vedeh{vezi}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[9*:tanhuošša{tanhuo}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[9*:tanhuošta{tanhuo}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:tanhuoh{tanhuo}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[11*:merluugašša{merluuga}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[11*:merluugašta{merluuga}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[9*:merluugah{merluuga}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[11*:peldaitašša{peldaitta}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[11*:peldaitašta{peldaitta}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[10*:peldaittah{peldaitta}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:norašša{nora}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:norašta{nora}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[5*:norah{nora}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[10*:klietkašša{klietka}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[10*:klietkašta{klietka}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[8*:klietkah{klietka}]"
-                        }
-                    ],
-                    [
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[*8:-]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:pežošša{pežo}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[7*:pežošta{pežo}]"
-                        },
-                        {
-                            "class": [
-                                "align-middle",
-                                "text-center"
-                            ],
-                            "content": "[5*:pežoh{pežo}]"
-                        }
-                    ]
-                ],
-                "variants": [
-                    "kondie",
-                    "lehmä",
-                    "čiili",
-                    "lindu",
-                    "jänisʼ",
-                    "hiiri",
-                    "orava",
-                    "kala",
-                    "lammaš",
-                    "rebo",
-                    "löttö"
-                ]
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
-        "model": "lessons.exercise",
-        "pk": 85,
-        "fields": {
-            "module": 265,
-            "exercise_type": "MatchPairMultiple",
-            "data": {
-                "questions": [
-                    {
-                        "pairs": [
-                            {
-                                "word": "hukka",
-                                "pair": "hambahilla"
-                            },
-                            {
-                                "word": "kazi",
-                                "pair": "kopčilla"
-                            },
-                            {
-                                "word": "lehmä",
-                                "pair": [
-                                    "šarviloilla",
-                                    "kabiella"
-                                ]
-                            },
-                            {
-                                "word": "čiba",
-                                "pair": [
-                                    "šarviloilla",
-                                    "kabiella"
-                                ]
-                            },
-                            {
-                                "word": "hebone",
-                                "pair": "kabiella"
-                            },
-                            {
-                                "word": "haukka",
-                                "pair": [
-                                    "nʼokalla",
-                                    "šiibilöillä"
-                                ]
-                            },
-                            {
-                                "word": "jänisʼ",
-                                "pair": "jalloilla"
-                            },
-                            {
-                                "word": "čiili",
-                                "pair": "nieglazilla"
-                            }
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": 1
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 266,
         "fields": {
@@ -15494,17 +15749,6 @@
                 7,
                 13
             ]
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 209,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/1f39b5fa-4c27-43ce-99aa-af866ee758b2.mp3",
-            "content_type": 14,
-            "object_id": 266,
-            "code": "16.8"
         }
     },
     {
@@ -15522,36 +15766,6 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 86,
-        "fields": {
-            "module": 267,
-            "exercise_type": "FillBlankText",
-            "data": {
-                "texts": [
-                    {
-                        "text": [
-                            "Meilä on yksi hyvä hebone. [7*:Hebozen{Heboze}] nimi on Riža. Parahana [8*:hebozena{heboze}] hiän on kaikista [9*:hebozista{hebozi}]. Myö hyvin kačomma tädä [9*:hevosʼtʼa{hevosʼ}]. Täštä [9*:hebozešta{heboze}] on varža. Varža niinže kažvau hyväkši [9*:hebozekši{heboze}]. Konža ajat [9*:hebozella{heboze}], kaikin kačotah tädä miän [9*:hevosʼtʼa{hevosʼ}]. Hyvänke [9*:hebozenke{heboze}] on i matka lyhyt. Konža [6*:hebone{hebo}] hilʼlʼah mänöy, niin viga eule [9*:hebozešša{heboze}], a on izännäššä. Kežällä ajele [9*:hebozelda{heboze}] puarmoida."
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": null
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 210,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/f8e729b6-922b-4fa2-9b62-e84eba5ff640.mp3",
-            "content_type": 14,
-            "object_id": 267,
-            "code": "16.9"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 268,
         "fields": {
@@ -15563,40 +15777,6 @@
                 13,
                 15
             ]
-        }
-    },
-    {
-        "model": "lessons.exercise",
-        "pk": 87,
-        "fields": {
-            "module": 268,
-            "exercise_type": "FillBlankText",
-            "data": {
-                "texts": [
-                    {
-                        "text": [
-                            "Petʼalla on <em class=\"text-muted\">(Ken?)</em> [4*:kazi].",
-                            "Hiän šuaččou omua <em class=\"text-muted\">(Kedä?)</em> [5*:kazie].",
-                            "Hiän luadiu omalla <em class=\"text-muted\">(Kellä?)</em> [7*:kazilla] varoin kaikenmuozie bobozie.",
-                            "Hiän kizuau <em class=\"text-muted\">(Kenenke?)</em> [7*:kazinke].",
-                            "Hiän huoluttuačou <em class=\"text-muted\">(Keneh?)</em> [5*:kazih] näh."
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": null
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 211,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/0c86462b-1bd5-49c6-a128-f3aef1f5cf85.mp3",
-            "content_type": 14,
-            "object_id": 268,
-            "code": "16.10"
         }
     },
     {
@@ -15614,36 +15794,6 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 88,
-        "fields": {
-            "module": 269,
-            "exercise_type": "FillBlankText",
-            "data": {
-                "texts": [
-                    {
-                        "text": [
-                            "Läksin [5*:kodih{kodi}]. Olin [6*:koissa{kodi}]. Orava kočči [8*:okšalda{okša}] [8*:okšalla{okša}]. Lindune lendi [6*:sinčoh{sinčo}]. Šatatin jallan [7*:kivellä{kivi}]. Hebone tuli [7*:tanhuoh{tanhuo}]. Mie toin [7*:čikolla{čikko}] maiduo [7*:aitašta{aitta}]. Kylä šeizou [7*:goralla{gora}]. Mie tulin [8*:ruavolda{ruado}] [5*:kodih{kodi}] [7*:illalla{ilda}]. Lapši šyöy [9*:luzikalla{luzikka}]. Kežällä kävelemmä [6*:meččäh{meččä}]. [7*:Mečäštä{Meččä}] keräimmä [6*:marjua{marja}] i [6*:šiendä{šieni}]. Miän [6*:lehmän{lehmä}] nimi on Ruško. Mie toin [7*:hebozen{hebone}] pellošta. Mie [12*:tovarissanke{tovarissa}] lähen [10*:pojezdalla{pojezda}] [6*:Moskuh{Mosku}]. Kizašša mie olin [6*:kazina{kazi}] i [7*:hiirenä{hiiri}]. Huaba kažvo [8*:šuurekši{šuuri}] [8*:huavakši{huaba}]. Kirvehettä kuin [6*:kiättä{käzi}]."
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": null
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 212,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/caef02c6-0eb2-44b4-9846-bc3c96d51afb.mp3",
-            "content_type": 14,
-            "object_id": 269,
-            "code": "16.11"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 270,
         "fields": {
@@ -15657,17 +15807,6 @@
         }
     },
     {
-        "model": "lessons.lessonspeech",
-        "pk": 213,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/d12ed4e6-0c8f-4eea-b83a-5779d1a91794.mp3",
-            "content_type": 14,
-            "object_id": 270,
-            "code": "16.12"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 271,
         "fields": {
@@ -15678,17 +15817,6 @@
                 13,
                 14
             ]
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 214,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/8c8f7d1a-674c-4357-9c1b-9c1be456af27.mp3",
-            "content_type": 14,
-            "object_id": 271,
-            "code": "16.13"
         }
     },
     {
@@ -15718,83 +15846,6 @@
         }
     },
     {
-        "model": "lessons.exercise",
-        "pk": 89,
-        "fields": {
-            "module": 273,
-            "exercise_type": "MatchPair",
-            "data": {
-                "questions": [
-                    {
-                        "pairs": [
-                            {
-                                "pair": "hukalla murginakši.",
-                                "word": "Bliägyjä lammaš"
-                            },
-                            {
-                                "pair": "kalanšyöndiä heitä.",
-                                "word": "Ei kazi"
-                            },
-                            {
-                                "pair": "on i kolahušta.",
-                                "word": "Ei nagole kazilla kakkarua,"
-                            },
-                            {
-                                "pair": "edizeh hevosʼtʼa piäže.",
-                                "word": "Ei regi"
-                            },
-                            {
-                                "pair": "omie poigie kiittäy.",
-                                "word": "I broni"
-                            },
-                            {
-                                "pair": "hiän nagole meččäh kaččou.",
-                                "word": "Igäš hukkua šyötä,"
-                            },
-                            {
-                                "pair": "yhteh merluugah ei mahuta.",
-                                "word": "Kakši kondieda"
-                            },
-                            {
-                                "pair": "issunnalla ottau.",
-                                "word": "Kazi"
-                            },
-                            {
-                                "pair": "da ristikanžua varajau.",
-                                "word": "Kondie on vägövä,"
-                            },
-                            {
-                                "pair": "laulannalla iččien šomendau.",
-                                "word": "Lindu"
-                            },
-                            {
-                                "pair": "vavolda ei ševo.",
-                                "word": "Vanha hebone"
-                            },
-                            {
-                                "pair": "da ei tiijä, kunne istuočou.",
-                                "word": "Ylähäkkiä lindu lendäy,"
-                            }
-                        ]
-                    }
-                ]
-            },
-            "has_answers_check": true,
-            "order": null
-        }
-    },
-    {
-        "model": "lessons.lessonspeech",
-        "pk": 216,
-        "fields": {
-            "text": "",
-            "mp3": "lessons/16/0c36f155-00c4-4cd3-ac04-fc3faf82998f.mp3",
-            "content_type": 14,
-            "object_id": 273,
-            "code": "16.14"
-        }
-    },
-    {
         "model": "lessons.module",
         "pk": 274,
         "fields": {
@@ -15820,14 +15871,549 @@
         }
     },
     {
+        "model": "lessons.module",
+        "pk": 276,
+        "fields": {
+            "lesson": 17,
+            "number": 2,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve virži. Tummemmalla ollah pandu jälgišanat.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 500px;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em;\">Kolo, kolo, kodua,<br />\nAnna pappi padua,<br />\nEn tunnu dorogua,<br />\nVälčöväštä <strong>väličči</strong>,</span></td>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em;\">Silkovašta <strong>šiiričči</strong>,<br />\nŠotkuh šolahin,<br />\nKannon <strong>piäh</strong> kolahin.</span></td>\n</tr>\n</tbody>\n</table>\n",
+            "tags": [
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 277,
+        "fields": {
+            "lesson": 17,
+            "number": 3,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Ezi- da jälgišanat</strong></h4>\n\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Missä?</strong></span></p>\n\n<table class=\"table table-bordered mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>stola<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">alla</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ikkuna<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kohašša</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>divana<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">luona</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>talo<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šiämeššä</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ove<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">taguana</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kravati<mark>lla</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">reunašša</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>škuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">piällä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kiugua<mark>da</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">vaš</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>jiäškuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ieššä</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">keššellä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>perti<mark>e</mark></em></span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ikkunoi<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">keššičči</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ymbäri</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>stola<mark>šta</mark></em></span></td>\n</tr>\n</tbody>\n</table>\n\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Mistä?</strong></span></p>\n\n<table class=\"table table-bordered mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>stola<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">alda</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ikkuna<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kohašta</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>divana<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">luoda</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>talo<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šiämeštä</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ove<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">taguada</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kresla<mark>šta</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">päin</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>škuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">piäldä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kravati<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">reunašta</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>jiäškuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ieštä</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">keššeldä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>perti<mark>e</mark></em></span></td>\n</tr>\n</tbody>\n</table>\n\n<p style=\"text-align: center;\"><span style=\"font-size:1.25em;\"><strong>Kunne?</strong></span></p>\n\n<table class=\"table table-bordered mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>stola<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">alla</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>talo<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šiämeh</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>divana<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">luoh</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kresla<mark>h</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">päin</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ove<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">taguah</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kravati<mark>lla</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">reunah</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>škuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">piällä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kiugua<mark>da</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">vaššen</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>jiäškuapa<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">edeh</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">keššellä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>perti<mark>e</mark></em></span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ikkuna<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kohtah</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"></span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"></span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                1,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 278,
+        "fields": {
+            "lesson": 17,
+            "number": 4,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luaji šanoista šanonnat, liziä ezi- ali jälgišanan.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 600px;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em;\">Lampa, olla, stola.<br />\nKoivu, olla, kodi.<br />\nHallot, olla, aida.</span></td>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em;\">Ruis, olla, meččä.<br />\nJogi, virrata, kylä.<br />\nTalo, olla, tanhuo.</span></td>\n</tr>\n</tbody>\n</table>\n",
+            "tags": [
+                7
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 279,
+        "fields": {
+            "lesson": 17,
+            "number": 5,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane šobijat ezi- da jälgišanat: alda, alla, luona, luoda, luoh, piäldä, piällä, päin, šiämeššä, šiämeštä, šiämeh, taguada, taguah, taguana, ymbäri.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 280,
+        "fields": {
+            "lesson": 17,
+            "number": 6,
+            "html_content": "<table class=\"table table-borderless mx-auto\" style=\"max-width: 500px;\">\n<tbody>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kodi / talo</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">peziečendäperti</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">fatera</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">sinčo</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">jatuaža</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">aitta</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">lifta</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">pordahat</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">perti</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kiugua</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">lapšinperti</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ikkuna</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">magavoperti</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ovi</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šoppi</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">lagi</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šuuriperti</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">late</span></td>\n</tr>\n<tr>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ubornoi</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šeinä</span></td>\n</tr>\n</tbody>\n</table>\n",
+            "tags": [
+                3,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 281,
+        "fields": {
+            "lesson": 17,
+            "number": 7,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve dialoga da luaji oma.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td><span style=\"font-size:1.12em;\">– Missä šie elät?<br />\n– Mie elän faterašša, kirpiččätalošša.<br />\n– Millä jatuažalla on šiun fatera?<br />\n– Miun fatera on kolmannella jatuažalla. Miän talošša on kahekšan jatuažua, on lifta.<br />\n– Äijägo pertie on šiun faterašša?<br />\n– Kakši pertie: šuuriperti, magavoperti da šoppi. Ka vielä miun faterašša on šuuri balkona. Ongo šiula oma kodi?<br />\n– On.<br />\n– Ongo šiula puuhine ali kirpiččätalo?<br />\n– Mie elän puuhizešša talošša.<br />\n– Ongo šiun talo šuuri?<br />\n– Ei ole šuuri, ka on kakši jatuažua. Enžimmäzellä jatuažalla on šuuriperti, šoppi, peziečendäperti da ubornoi, toizešša – pieni magavoperti da lapšinperti.</span></td>\n</tr>\n</tbody>\n</table>\n",
+            "tags": [
+                4,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 282,
+        "fields": {
+            "lesson": 17,
+            "number": 8,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Karielane kodi</strong></h4>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Šanele karielazeh taloh näh T. Schvindtin shemua myötʼ. Shemalla on talo Sandovan rajonan Kosʼačiha-kyläštä (1889 v.).</strong></span></p>\n\n<p style=\"text-align: center; margin-top: 1rem;\">\n<img alt=\"Karielane kodi — T. Schvindt\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_karielane_kodi.png\" style=\"max-width: 765px; width: 85%;\" />\n</p>\n",
+            "tags": [
+                2
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 283,
+        "fields": {
+            "lesson": 17,
+            "number": 9,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Smirnovin talo</strong></h4>\n\n<table class=\"table table-borderless\" style=\"width: 100%;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top; width: 28%;\">\n<p style=\"margin-bottom: 0.5rem;\"><span style=\"font-size:1.25em;\"><strong>Ožuta missä on...</strong></span></p>\n<div style=\"background-color: #cff4fc; padding: 0.75rem;\">\n<span style=\"font-size:1.12em;\">balkona<br />\ndivana<br />\nikkuna<br />\nkravatti<br />\nlampa<br />\nlapšinperti<br />\nmagavoperti<br />\novi<br />\npalʼča<br />\npeziečendäperti<br />\nprihoužoi<br />\nstola<br />\nstuula<br />\nškuappa<br />\nšoppi<br />\nšuuriperti<br />\nzirkalo da rakovina<br />\nteleviizora<br />\nubornoi<br />\nunitaza<br />\nvanna</span>\n</div>\n</td>\n<td style=\"vertical-align: top; text-align: center; width: 72%;\">\n<p style=\"margin-bottom: 1rem;\">\n<img alt=\"Smirnovin talo (yläkerta)\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_smirnovin_talo_1.png\" style=\"max-width: 100%; width: 100%;\" />\n</p>\n<p style=\"margin-bottom: 0;\">\n<img alt=\"Smirnovin talo (alakerta)\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_smirnovin_talo_2.png\" style=\"max-width: 100%; width: 100%;\" />\n</p>\n</td>\n</tr>\n</tbody>\n</table>\n",
+            "tags": [
+                3,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 284,
+        "fields": {
+            "lesson": 17,
+            "number": 10,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kuundele teksta da löyvä kaikki miebelilöin da aštieloin nimet.</strong></span></p>",
+            "tags": [
+                11,
+                15,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 90,
+        "fields": {
+            "module": 284,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "cols": 4,
+                "rows": 10,
+                "class": [
+                    "table-bordered",
+                    "text-center"
+                ],
+                "table": [
+                    [
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "fw-bold"
+                            ],
+                            "colspan": 2,
+                            "content": "<span style=\"font-size:1.12em;\">Miebelit da mašinat</span>"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "text-center",
+                                "fw-bold"
+                            ],
+                            "colspan": 2,
+                            "content": "<span style=\"font-size:1.12em;\">Aštiet</span>"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_01.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:divana]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_10.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:pliitta]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "rowspan": 2,
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_19.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" /><br />[5*:čaška]<br />[7*:blʼučča]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_27.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:pada]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_02.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[10*:jiäškuappa]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_11.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[8*:rakovina]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_28.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:pavarča]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_03.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:huršti]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_12.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:skammi]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_20.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[9*:čainiekka]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_29.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[8*:riehtilä]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_04.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:kamoda]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_13.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:stola]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_21.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:härkin]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_30.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:malʼlʼa]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_05.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[8*:kravatti]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_14.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:stuula]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_22.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[10*:kastrʼulʼa]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_31.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:stokana]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_06.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:kresla]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_15.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:škuappa]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_23.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:kattila]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_32.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:šiegla]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_07.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:lampa]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_16.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:zirkalo]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_24.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:luzikka]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_33.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:torelka]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_08.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:palʼča]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_17.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[11*:televiizora]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_25.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[7*:purdilo]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_34.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[6*:veičči]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_09.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[10*:pežumašina]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_18.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:vanna]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_26.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:labie]"
+                        },
+                        {
+                            "class": [
+                                "align-middle",
+                                "text-center"
+                            ],
+                            "content": "<img alt=\"\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_07_35.png\" style=\"max-height:60px; width:auto; display:inline-block; margin-bottom:0.35rem;\" />[5*:vilka]"
+                        }
+                    ]
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
         "model": "lessons.lessonspeech",
-        "pk": 217,
+        "pk": 225,
         "fields": {
             "text": "",
-            "mp3": "lessons/16/14bfaa85-fd0b-4002-9332-e172b185ab48.mp3",
+            "mp3": "lessons/17/67db1def-f241-4175-aa9b-7f1f65b840cb.mp3",
             "content_type": 14,
-            "object_id": 274,
-            "code": "16.15"
+            "object_id": 284,
+            "code": "17.7"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 285,
+        "fields": {
+            "lesson": 17,
+            "number": 11,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Smirnovin talo</strong></h4>\n\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Smirnovilla on oma uuži hiržitalo. Jyrgi iče sroji žen. Tuatto da velli autettih hänellä. Talo on kakšijatuažane, šielä on viizi pertie. Enžimäzeššä jatuažašša on šuuriperti, vanhembin magavoperti, šoppi, pieni ruadoperti. Toizešša jatuažašša on Jyrrin da Oksʼon magavoperti balkonanke, Kirʼun magavoperti da vällä lapšinperti.</span></p>\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Konža tulet Smirnovin luoh, niin enžistäh piäžet sinčoh, missä on viizi ovie: pihalla, aittah, lämmityšpertih, kežäpertih da talvipertih. Talvipertissä on šuuri prihoužoi, mistä voiččou piäššä šuuripertih, šoppeh da ruadopertih. Vielä prihoužoissa ollah pordahat toizeh jatuažah, šeinällä rippuu šuuri zirkalo. Molemmašša jatuažašša on oma peziečendäperti da ubornoi. Yheššä peziečendäpertissä on vanna, toizešša on duuša da pežumašina.</span></p>\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Šuuripertissä ollah šuuret ikkunat zanaveskoinke. Miebelistä on divana da kolme kreslua, šuuri stola da žen ymbäri šeiččimen stuulua. Šeinäššä on televiizora da palʼčat kniigoinke da kukinke. Luašša rippuu šuuri šoma lampa. Lattiella venytäh koissakuvotut huršit.</span></p>\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Šopešša ollah kaikenmuozet škuappazet aštieloinke. Näistä löydyy kaikki, midä pidäy varuštuasʼsʼa šyömistä: kastrʼulʼat, kattilat, puat, riehtilät, malʼlʼat, šieglat, härkimet, pavarčat, labiezet... Palčazilla šeizotah šomat čaškat blʼučoinke, torelkat, purdilot da stokanat. Luzikat, vilkat da veičet ollah stolan juaššikašša. Vielä šopešša on šuuri jiäškuappa, rakovina da pliitta. Pliitalla šeizou čainiekka.</span></p>\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Lapšinperti on vällä da valgie. Šielä on kakši kravattie, kamoda, vuateškuappa, stola da žen ymbäri skammizet. Šeinissä riputah palčazet bobozinke. Lapšet ylen šuatah kizata omašša pertissä.</span></p>\n<p><span style=\"font-size:1.12em;\">&nbsp; &nbsp; Smirnovilla on šuuri talo, dai pereh ei ole pieni. Jogohizella varoin löydyy oma paikkane. Talo on lämmin. Lämmityšpertissä šeizou kiugua, kumbane vejellä lämmittäy kaiket pertit.</span></p>",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 286,
+        "fields": {
+            "lesson": 17,
+            "number": 12,
+            "html_content": "<table class=\"table table-borderless\" style=\"width: 100%;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: middle; width: 38%;\">\n<span style=\"font-size:1.12em;\">– Midä on kravatin piällä?<br />\n– Midä on kravatin luona?<br />\n– Midä on keššellä pertie?<br />\n– Midä on ikkunua vaš?<br />\n– Midä on kravatin ieššä?<br />\n– Midä on škuapan reunašša?<br />\n– Midä on stolan ieššä?<br />\n– Missä on kompʼjutera?<br />\n– Missä on lampa?<br />\n– Missä ollah kniigat?<br />\n– Missä on pieluš?<br />\n– Missä on sumča?<br />\n– Missä on huršti?</span>\n</td>\n<td style=\"vertical-align: middle; text-align: center; width: 62%;\">\n<p style=\"margin-bottom: 0.5rem;\"><span style=\"font-size:1.25em;\"><strong>Kirʼun magavoperti</strong></span></p>\n<img alt=\"Kirʼun magavoperti\" class=\"img-fluid\" src=\"/media/uploads/2026/12/16/l17_kirun_magavoperti.png\" style=\"max-width: 100%; width: 100%;\" />\n</td>\n</tr>\n</tbody>\n</table>\n<p style=\"margin-left: 40px; margin-top: 1rem;\"><span style=\"font-size:1.25em;\"><strong>Liziä omat kyžymykšet resunkua myötʼ.</strong></span></p>\n",
+            "tags": [
+                7,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 227,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/b7d8c907-cba0-425e-8c2d-16325ddfa493.mp3",
+            "content_type": 14,
+            "object_id": 286,
+            "code": "17.8"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 287,
+        "fields": {
+            "lesson": 17,
+            "number": 13,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Šanele iččieh näh. Avukši ollah kyžymykšet.</strong></span></p>\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">Ongo šiula oma talo ali fatera?<br />\nOngo šiun talo puuhine / betonnoi / kirpiččätalo?<br />\nOngo že šuuri?<br />\nMidä pertie on šiun talošša / faterašša?<br />\nMidä pertie omašša talošša šie enämmäldi šuačet? Mintäh?<br />\nMidä miebelie on täššä pertissä?<br />\nMidä šie ruat täššä pertissä?</span></p>\n",
+            "tags": [
+                2,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 228,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/8ac9ae8d-d57b-4358-bc91-03dc38c10ef2.mp3",
+            "content_type": 14,
+            "object_id": 287,
+            "code": "17.9"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 288,
+        "fields": {
+            "lesson": 17,
+            "number": 14,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Arvautukšet</strong></span></p>\n",
+            "tags": [
+                8,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 91,
+        "fields": {
+            "module": 288,
+            "exercise_type": "InteractiveHint",
+            "data": {
+                "questions": [
+                    {
+                        "text": "Pappine šeizou, ken tulou, kättä andau.",
+                        "answer": "Ovi",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Kaiken pertin hyppelöy, šiidä i uglazeh kykistyy.",
+                        "answer": "Vašta",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Lehti lekahti, kaikki karja kačahti.",
+                        "answer": "Ovi",
+                        "hint_button": true
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 229,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/17/5290c307-6069-4922-847f-51525473f10e.mp3",
+            "content_type": 14,
+            "object_id": 288,
+            "code": "17.10"
         }
     }
 ]
