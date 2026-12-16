@@ -8,7 +8,8 @@
             :class="{ 'btn-selected': selectedWordIndex === index && selectedQuestionIndex === questionIndex }">
             {{ word }}
           </button>
-          <div class="input-group pair-slot-container position-relative input-wrapper">
+          <div class="input-group pair-slot-container position-relative input-wrapper"
+            @click="selectWord(questionIndex, index)">
             <span :style="{
               minWidth: `${longestPairLength}em`,
               color: results[questionIndex][index] === undefined ? 'black' : results[questionIndex][index] ? 'green' : 'red'
@@ -28,7 +29,7 @@
             <div class="input-group-append" style="z-index: 3;">
               <button class="btn btn-link btn-clear btn-sm"
                 :class="{ 'text-black': !!userAnswers[questionIndex][index], 'text-secondary': !userAnswers[questionIndex][index] }"
-                :disabled="!userAnswers[questionIndex][index]" @click="clearSlot(questionIndex, index)">
+                :disabled="!userAnswers[questionIndex][index]" @click.stop="clearSlot(questionIndex, index)">
                 <font-awesome-icon :icon="['fas', 'delete-left']" />
               </button>
             </div>
@@ -44,7 +45,7 @@
       <hr />
     </div>
 
-    <div class="fixed-height pairs-container mt-3">
+    <div v-show="!isMobile" class="fixed-height pairs-container mt-3 desktop-bank">
       <div class="pairs-container">
         <button v-for="(pair, index) in shuffledPairs" :key="index" class="btn btn-outline-secondary btn-sm pair-button"
           @click="selectPair(index)" :disabled="!pairsEnabled">
@@ -61,18 +62,30 @@
         </button>
       </div>
     </div>
+
+    <SlotChoiceSheet
+      :show="sheetOpen"
+      :options="availablePairs"
+      title="Valliče"
+      @select="onSheetSelect"
+      @close="closeSheet"
+    />
   </div>
 </template>
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import SlotChoiceSheet from '@/components/ui/SlotChoiceSheet.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+
+const MOBILE_MQ = '(max-width: 767.98px)';
 
 export default {
   name: 'MatchPairExercise',
   mixins: [confettiMixin],
   components: {
-    HintButton
+    HintButton,
+    SlotChoiceSheet,
   },
   props: {
     data: {
@@ -97,7 +110,10 @@ export default {
       isShowHints: false,
       pairsEnabled: true,
       results: [],
-      hintForField: []
+      hintForField: [],
+      isMobile: false,
+      sheetOpen: false,
+      mediaQuery: null,
     };
   },
   computed: {
@@ -108,9 +124,40 @@ export default {
         )
       );
       return Math.max(...allPairs.map(pair => pair.length)) * 0.8;
+    },
+    availablePairs() {
+      const used = this.userAnswers.flat().filter(Boolean);
+      const current =
+        this.selectedWordIndex !== null
+          ? this.userAnswers[this.selectedQuestionIndex]?.[this.selectedWordIndex]
+          : '';
+      // Bank keeps unique labels; hide ones already placed in other slots
+      return this.shuffledPairs.filter((pair) => !used.includes(pair) || pair === current);
+    },
+  },
+  mounted() {
+    this.mediaQuery = window.matchMedia(MOBILE_MQ);
+    this.isMobile = this.mediaQuery.matches;
+    if (this.mediaQuery.addEventListener) {
+      this.mediaQuery.addEventListener('change', this.onViewportChange);
+    } else {
+      this.mediaQuery.addListener(this.onViewportChange);
+    }
+  },
+  beforeUnmount() {
+    if (this.mediaQuery) {
+      if (this.mediaQuery.removeEventListener) {
+        this.mediaQuery.removeEventListener('change', this.onViewportChange);
+      } else {
+        this.mediaQuery.removeListener(this.onViewportChange);
+      }
     }
   },
   methods: {
+    onViewportChange(event) {
+      this.isMobile = event.matches;
+      if (!this.isMobile) this.closeSheet();
+    },
     initializeAnswers() {
       this.userAnswers = this.data.questions.map(question => Array(question.pairs.length).fill(''));
       this.shuffledWords = this.data.questions.map(question => question.pairs.map(pair => pair.word));
@@ -138,6 +185,7 @@ export default {
       this.selectedWordIndex = index;
       this.pairsEnabled = true;
       this.resetResults();
+      if (this.isMobile) this.sheetOpen = true;
     },
     selectPair(index) {
       if (this.selectedWordIndex !== null) {
@@ -198,6 +246,14 @@ export default {
         this.pairsEnabled = true;
       }
       this.resetResults();
+    },
+    onSheetSelect(pair) {
+      const index = this.shuffledPairs.indexOf(pair);
+      if (index !== -1) this.selectPair(index);
+      this.closeSheet();
+    },
+    closeSheet() {
+      this.sheetOpen = false;
     },
     
     checkAnswers() {
@@ -296,6 +352,16 @@ export default {
 .pairs-container.fixed-height {
   min-height: 5em;
   align-items: flex-start;
+}
+
+@media (max-width: 767.98px) {
+  .desktop-bank {
+    display: none !important;
+  }
+
+  .pair-slot-container {
+    cursor: pointer;
+  }
 }
 
 .word-button,

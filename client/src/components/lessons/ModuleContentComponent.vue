@@ -45,8 +45,10 @@ export default {
 
 <style scoped>
 
+/* No overflow here: it breaks position:sticky in exercises (FillTextSlots bank).
+   Wide tables already scroll via Bootstrap .table-responsive on html_content. */
 .lesson-content {
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .content-container {

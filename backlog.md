@@ -11,6 +11,7 @@
 | UX-1 | При скролле страницы урока держать аудиоплеер видимым (sticky/fixed) | `LessonHeaderComponent.vue` | done |
 | UX-2 | Выставлять `document.title` с номером модуля при навигации по урокам | `LessonsComponent.vue` | done |
 | UX-3 | Lookup слова из текста урока на touch: тап → нижняя панель (не selection-tip под системным меню) | `WordSelectionLookup.vue` | done |
+| UX-4 | Кнопки проверки и подсказки упражнений — sticky снизу (всегда в зоне пальца/взгляда при длинных заданиях; учесть SlotChoiceSheet / mobile bottom bar) | идея L18 FillTextSlots/MatchPair; variants | open |
 | UX-AUTH | Регистрация/вход: email+пароль, VK ID, Яндекс ID (без телефона в MVP). **После всех уроков и EX-REFACTOR.** | `docs/accounts-guide-project.md` | open |
 | UX-PROGRESS | Сохранение прогресса (модуль/упражнение completed, last module); анонимный курс остаётся. **После всех уроков и EX-REFACTOR**, вместе с UX-AUTH. | `docs/accounts-guide-project.md` | open |
 | UX-GUIDE | Гид: first-time overlay по `exercise_type` + мягкий nudge «продолжи урок» на сайте. **После всех уроков и EX-REFACTOR.** | `docs/accounts-guide-project.md` | open |
@@ -24,6 +25,7 @@
 | EX-1 | Добавить `title` в схему FillBlankText | `fill_blank_text_exercise.py` | done |
 | EX-2 | Свободный ввод с проверкой нужной грамформы через словарь (`WordForm` + `GrammarForm`): ученик пишет свою лемму/фразу, система проверяет, что форма в нужном слоте (напр. part. sg.). Не сейчас — после стабилизации контента L13+. Данные в целом есть (парадигма s./a./pron./v. + dim/poss/comp search-only); дыры: нет форм у части лемм (MORPH-1/5), словосочетания (`pehmiedä pielušta`), API/схема упражнения (ожидаемый `GrammarForm.code` / POS), UX при нескольких допустимых леммах | идея L13 #5 (свободный партитив); `lexicon` WordForm | open |
 | EX-3 | Печать письменных заданий для заполнения от руки: бланк с пропусками/линиями без ключей и UI-кнопок (print CSS / отдельный view). В первую очередь FillBlankText / FillBlankTable / FillBlank | идея UX; `docs/LESSON_EXERCISE_GUIDE.md` | open |
+| EX-4 | Новый игровой тип: **выбор картинки(ок) + свободный ввод** (не MatchPair и не HTML-only). Кандидат — L18 #13 (18.12: сезон → midä panet piällä); картинки из банка 18.3 (`l18_02_*`). Сейчас модуль — FillBlankText `[N*:-]` без ключа; переделать после появления типа | идея L18 #13; `Pictures(color)` / uploads L18.3 | open |
 | EX-REFACTOR | Заход рефакторинга **после ввода всех уроков**, особенно упражнения: дубли в variants (check/normalize), общая фабрика/миксины, выравнивание JSON-схем и маркеров, устаревшие `fill_default`, docs (`LESSON_EXERCISE_GUIDE`). Перед UX-AUTH / прогрессом / гидом. | `exercises/variants/`, `ExerciseFabricComponent.vue`, `docs/LESSON_EXERCISE_GUIDE.md` | open |
 
 ## Лексикон / backend

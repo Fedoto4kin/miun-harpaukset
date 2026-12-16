@@ -136,6 +136,7 @@ export default {
     font-size: 1.1em;
     line-height: 1.6;
     max-width: 100%;
+    white-space: pre-wrap;
 }
 
 .answer-indicator {

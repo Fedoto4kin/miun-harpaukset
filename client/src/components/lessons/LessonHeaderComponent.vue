@@ -108,6 +108,7 @@ export default {
       currentTime: 0,
       duration: 0,
       mediaQuery: null,
+      stickyResizeObserver: null,
     };
   },
   computed: {
@@ -135,6 +136,7 @@ export default {
   },
   mounted() {
     window.addEventListener('scroll', this.handleScroll, { passive: true });
+    window.addEventListener('resize', this.publishStickyOffset, { passive: true });
     this.mediaQuery = window.matchMedia(WIDE_MQ);
     this.isWide = this.mediaQuery.matches;
     if (this.mediaQuery.addEventListener) {
@@ -142,9 +144,18 @@ export default {
     } else {
       this.mediaQuery.addListener(this.onViewportChange);
     }
+    this.$nextTick(() => {
+      this.publishStickyOffset();
+      this.observeStickyHeight();
+    });
   },
   beforeUnmount() {
     window.removeEventListener('scroll', this.handleScroll);
+    window.removeEventListener('resize', this.publishStickyOffset);
+    if (this.stickyResizeObserver) {
+      this.stickyResizeObserver.disconnect();
+      this.stickyResizeObserver = null;
+    }
     if (this.mediaQuery) {
       if (this.mediaQuery.removeEventListener) {
         this.mediaQuery.removeEventListener('change', this.onViewportChange);
@@ -152,11 +163,28 @@ export default {
         this.mediaQuery.removeListener(this.onViewportChange);
       }
     }
+    document.documentElement.style.removeProperty('--lesson-sticky-offset');
     this.stopAudio();
   },
   methods: {
+    publishStickyOffset() {
+      const el = this.$refs.stickyRoot;
+      const h = el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty(
+        '--lesson-sticky-offset',
+        h ? `${h}px` : '0px'
+      );
+    },
+    observeStickyHeight() {
+      const el = this.$refs.stickyRoot;
+      if (!el || typeof ResizeObserver === 'undefined') return;
+      if (this.stickyResizeObserver) this.stickyResizeObserver.disconnect();
+      this.stickyResizeObserver = new ResizeObserver(() => this.publishStickyOffset());
+      this.stickyResizeObserver.observe(el);
+    },
     onViewportChange(event) {
       this.isWide = event.matches;
+      this.$nextTick(() => this.publishStickyOffset());
     },
     handleScroll() {
       const offset = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -172,6 +200,7 @@ export default {
       const before = slot?.offsetHeight || 0;
       this.isCompact = next;
       this.$nextTick(() => {
+        this.publishStickyOffset();
         if (!this.isWide) return;
         const after = slot?.offsetHeight || 0;
         const delta = before - after;

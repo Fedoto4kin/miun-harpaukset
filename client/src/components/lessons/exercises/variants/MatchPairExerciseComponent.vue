@@ -7,16 +7,19 @@
       <div class="words-container">
         <div v-for="(word, index) in words[questionIndex]" :key="index"
           class="d-flex align-items-center mb-2 position-relative">
-          <button class="btn btn-outline-secondary btn-sm word-button me-2"
-            @click="!isExample(questionIndex, index) && selectWord(questionIndex, index)"
-            :disabled="isExample(questionIndex, index)"
+          <button class="btn btn-sm word-button me-2"
             :class="{
+              'btn-outline-secondary': !isBadgeWord(word),
+              'word-button-badge': isBadgeWord(word),
               'btn-selected': selectedWordIndex === index && selectedQuestionIndex === questionIndex,
               'is-example': isExample(questionIndex, index),
-            }">
-            {{ word }}
+            }"
+            @click="!isExample(questionIndex, index) && selectWord(questionIndex, index)"
+            :disabled="isExample(questionIndex, index)"
+            v-html="word">
           </button>
-          <div class="input-group pair-slot-container position-relative input-wrapper">
+          <div class="input-group pair-slot-container position-relative input-wrapper"
+            @click="!isExample(questionIndex, index) && selectWord(questionIndex, index)">
             <span :style="{
               minWidth: `${longestPairLength}em`,
               color: results[questionIndex][index] === undefined ? 'black' : results[questionIndex][index] ? 'green' : 'red'
@@ -36,7 +39,7 @@
               <button class="btn btn-link btn-clear btn-sm"
                 :class="{ 'text-black': !!userAnswers[questionIndex][index] && !isExample(questionIndex, index), 'text-secondary': !userAnswers[questionIndex][index] || isExample(questionIndex, index) }"
                 :disabled="!userAnswers[questionIndex][index] || isExample(questionIndex, index)"
-                @click="clearSlot(questionIndex, index)">
+                @click.stop="clearSlot(questionIndex, index)">
                 <font-awesome-icon :icon="['fas', 'delete-left']" />
               </button>
             </div>
@@ -53,7 +56,7 @@
       <hr />
     </div>
 
-    <div class="fixed-height pairs-container mt-3">
+    <div v-show="!isMobile" class="fixed-height pairs-container mt-3 desktop-bank">
       <div class="pairs-container">
         <button v-for="(pair, index) in shuffledPairs" :key="index" class="btn btn-outline-secondary btn-sm pair-button"
           @click="selectPair(index)" :disabled="!pairsEnabled || isPairSelected(index)">
@@ -70,18 +73,30 @@
         </button>
       </div>
     </div>
+
+    <SlotChoiceSheet
+      :show="sheetOpen"
+      :options="availablePairs"
+      title="Valliče"
+      @select="onSheetSelect"
+      @close="closeSheet"
+    />
   </div>
 </template>
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import SlotChoiceSheet from '@/components/ui/SlotChoiceSheet.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+
+const MOBILE_MQ = '(max-width: 767.98px)';
 
 export default {
   name: 'MatchPairExercise',
   mixins: [confettiMixin],
   components: {
-    HintButton
+    HintButton,
+    SlotChoiceSheet,
   },
   props: {
     data: {
@@ -107,7 +122,10 @@ export default {
       pairsEnabled: true,
       results: [],
       hintForField: [],
-      focusedSlots: []
+      focusedSlots: [],
+      isMobile: false,
+      sheetOpen: false,
+      mediaQuery: null,
     };
   },
   computed: {
@@ -115,8 +133,36 @@ export default {
       const allPairs = this.data.questions.flatMap(question => question.pairs.map(pair => pair.pair));
       return Math.max(...allPairs.map(pair => pair.length)) * 0.8;
     },
+    availablePairs() {
+      return this.shuffledPairs.filter((pair, index) => !this.isPairSelected(index));
+    },
+  },
+  mounted() {
+    this.mediaQuery = window.matchMedia(MOBILE_MQ);
+    this.isMobile = this.mediaQuery.matches;
+    if (this.mediaQuery.addEventListener) {
+      this.mediaQuery.addEventListener('change', this.onViewportChange);
+    } else {
+      this.mediaQuery.addListener(this.onViewportChange);
+    }
+  },
+  beforeUnmount() {
+    if (this.mediaQuery) {
+      if (this.mediaQuery.removeEventListener) {
+        this.mediaQuery.removeEventListener('change', this.onViewportChange);
+      } else {
+        this.mediaQuery.removeListener(this.onViewportChange);
+      }
+    }
   },
   methods: {
+    onViewportChange(event) {
+      this.isMobile = event.matches;
+      if (!this.isMobile) this.closeSheet();
+    },
+    isBadgeWord(word) {
+      return typeof word === 'string' && word.includes('badge');
+    },
     isExample(questionIndex, index) {
       return !!this.data.questions[questionIndex]?.pairs[index]?.example;
     },
@@ -191,6 +237,7 @@ export default {
       }
 
       this.resetResults();
+      if (this.isMobile) this.sheetOpen = true;
     },
     selectPair(index) {
       if (this.selectedWordIndex !== null && !this.isExample(this.selectedQuestionIndex, this.selectedWordIndex)) {
@@ -215,6 +262,14 @@ export default {
         }
       }
       this.resetResults();
+    },
+    onSheetSelect(pair) {
+      const index = this.shuffledPairs.indexOf(pair);
+      if (index !== -1) this.selectPair(index);
+      this.closeSheet();
+    },
+    closeSheet() {
+      this.sheetOpen = false;
     },
     clearSlot(questionIndex, index) {
       if (this.isExample(questionIndex, index)) {
@@ -339,15 +394,45 @@ export default {
   align-items: flex-start;
 }
 
+@media (max-width: 767.98px) {
+  .desktop-bank {
+    display: none !important;
+  }
+
+  .pair-slot-container {
+    cursor: pointer;
+  }
+}
+
 .word-button,
 .pair-button {
   text-align: left;
   white-space: nowrap;
 }
 
+.word-button-badge {
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0.25rem;
+  box-shadow: none;
+}
+
+.word-button-badge:hover,
+.word-button-badge:focus,
+.word-button-badge:active {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
 .word-button.btn-selected {
   background-color: #e9f5ff;
   border-color: #007bff;
+}
+
+.word-button-badge.btn-selected {
+  background-color: #e9f5ff;
+  border: none;
 }
 
 .word-button.btn-selected:hover {

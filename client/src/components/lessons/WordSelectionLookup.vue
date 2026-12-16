@@ -43,7 +43,7 @@ const TAP_MAX_MS = 450;
 const WORD_CHAR = /[\p{L}\p{N}ʼ'’-]/u;
 
 const SKIP_CLOSEST =
-  'a, button, input, textarea, select, .modal, .exercise-container, .word-lookup-tip, .word-lookup-bar, .sticky-lesson';
+  'a, button, input, textarea, select, .modal, .slot-choice-sheet, .exercise-container, .word-lookup-tip, .word-lookup-bar, .sticky-lesson';
 
 export default {
   name: 'WordSelectionLookup',

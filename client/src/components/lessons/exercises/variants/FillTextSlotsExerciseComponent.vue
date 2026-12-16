@@ -1,100 +1,121 @@
 <template>
   <div class="fill-text-slots-exercise">
-    <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
-
-    <div class="passage question-text mb-2">
-      <template v-for="(part, partIndex) in textParts" :key="partIndex">
-        <span v-if="!part.isGap">{{ part.text }}</span>
-        <span
-          v-else
-          class="inline-slot-wrap position-relative input-wrapper"
-          @click="selectGap(part.gapIndex)"
-        >
-          <span
-            class="slot-box position-relative"
-            :style="{ minWidth: `${Math.max(part.width, 3) * 0.55}em` }"
-          >
+    <div class="slots-workarea">
+      <div class="passage-col">
+        <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
+        <div class="passage question-text">
+          <template v-for="(part, partIndex) in textParts" :key="partIndex">
+            <span v-if="!part.isGap" v-html="part.text"></span>
             <span
-              class="pair-slot bg-light form-control"
-              :class="{ 'slot-active': selectedGapIndex === part.gapIndex }"
-              :style="{ color: slotColor(part.gapIndex) }"
+              v-else
+              class="inline-slot-wrap position-relative input-wrapper"
+              @click="selectGap(part.gapIndex)"
             >
-              {{ gapAnswers[part.gapIndex] || '\u00a0' }}
+              <span
+                class="slot-box position-relative"
+                :style="{ minWidth: `${Math.max(part.width, 3) * 0.55}em` }"
+              >
+                <span
+                  class="pair-slot bg-light form-control"
+                  :class="{ 'slot-active': selectedGapIndex === part.gapIndex }"
+                  :style="{ color: slotColor(part.gapIndex) }"
+                >
+                  {{ gapAnswers[part.gapIndex] || '\u00a0' }}
+                </span>
+                <div
+                  v-if="isShowHints && hintForField[part.gapIndex]"
+                  class="hint-overlay"
+                >
+                  {{ correctAnswers[part.gapIndex].join(' / ') }}
+                </div>
+              </span>
+              <button
+                class="btn btn-link btn-clear btn-sm"
+                :class="{
+                  'text-black': !!gapAnswers[part.gapIndex],
+                  'text-secondary': !gapAnswers[part.gapIndex]
+                }"
+                :disabled="!gapAnswers[part.gapIndex]"
+                @click.stop="clearSlot(part.gapIndex)"
+              >
+                <font-awesome-icon :icon="['fas', 'delete-left']" />
+              </button>
+              <span
+                v-if="results[part.gapIndex] !== undefined"
+                class="position-absolute result-icon"
+                aria-hidden="true"
+              >
+                <font-awesome-icon
+                  :icon="results[part.gapIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
+                  :class="results[part.gapIndex] ? 'text-success' : 'text-danger'"
+                />
+              </span>
             </span>
-            <div
-              v-if="isShowHints && hintForField[part.gapIndex]"
-              class="hint-overlay"
-            >
-              {{ correctAnswers[part.gapIndex].join(' / ') }}
-            </div>
-          </span>
-          <button
-            class="btn btn-link btn-clear btn-sm"
-            :class="{
-              'text-black': !!gapAnswers[part.gapIndex],
-              'text-secondary': !gapAnswers[part.gapIndex]
-            }"
-            :disabled="!gapAnswers[part.gapIndex]"
-            @click.stop="clearSlot(part.gapIndex)"
-          >
-            <font-awesome-icon :icon="['fas', 'delete-left']" />
-          </button>
-          <span
-            v-if="results[part.gapIndex] !== undefined"
-            class="position-absolute result-icon"
-            aria-hidden="true"
-          >
-            <font-awesome-icon
-              :icon="results[part.gapIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
-              :class="results[part.gapIndex] ? 'text-success' : 'text-danger'"
-            />
-          </span>
-        </span>
-      </template>
-    </div>
+          </template>
+        </div>
 
-    <div v-if="afterWordHtml" class="afterwords-section">
-      <div v-html="afterWordHtml"></div>
-    </div>
+        <div v-if="afterWordHtml" class="afterwords-section">
+          <div v-html="afterWordHtml"></div>
+        </div>
 
-    <div class="divider mt-1">
-      <hr />
-    </div>
-
-    <div class="pairs-container fixed-height mt-3">
-      <button
-        v-for="(variant, index) in shuffledVariants"
-        :key="index"
-        class="btn btn-outline-secondary btn-sm pair-button"
-        :disabled="isVariantUsed(variant)"
-        @click="selectVariant(variant)"
-      >
-        {{ variant }}
-      </button>
-    </div>
-
-    <div class="d-flex justify-content-end mt-2">
-      <div v-if="hasCheck" class="btn-group">
-        <HintButton @show-hint="toggleShowHints" />
-        <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
-          <font-awesome-icon :icon="['fas', 'spell-check']" />
-        </button>
+        <!-- Mobile: hint/check under text (bank is in sheet) -->
+        <div v-if="isMobile && hasCheck" class="d-flex justify-content-end mt-2 mobile-actions">
+          <div class="btn-group">
+            <HintButton @show-hint="toggleShowHints" />
+            <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
+              <font-awesome-icon :icon="['fas', 'spell-check']" />
+            </button>
+          </div>
+        </div>
       </div>
+
+      <aside v-show="!isMobile" class="bank-sticky">
+        <div class="pairs-container">
+          <button
+            v-for="(variant, index) in shuffledVariants"
+            :key="index"
+            class="btn btn-outline-secondary btn-sm pair-button"
+            :disabled="isVariantUsed(variant)"
+            @click="selectVariant(variant)"
+          >
+            {{ variant }}
+          </button>
+        </div>
+
+        <div class="d-flex justify-content-end mt-2 bank-actions">
+          <div v-if="hasCheck" class="btn-group">
+            <HintButton @show-hint="toggleShowHints" />
+            <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
+              <font-awesome-icon :icon="['fas', 'spell-check']" />
+            </button>
+          </div>
+        </div>
+      </aside>
     </div>
+
+    <SlotChoiceSheet
+      :show="sheetOpen"
+      :options="availableVariants"
+      title="Valliče"
+      @select="onSheetSelect"
+      @close="closeSheet"
+    />
   </div>
 </template>
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import SlotChoiceSheet from '@/components/ui/SlotChoiceSheet.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 
 const GAP_SPLIT_RE = /(\[\*\d+:[^\]]+\])/;
 const GAP_PARSE_RE = /\[\*(\d+):([^\]]+)\]/;
+const MOBILE_MQ = '(max-width: 767.98px)';
 
 export default {
   name: 'FillTextSlotsExercise',
   mixins: [confettiMixin],
-  components: { HintButton },
+  components: { HintButton, SlotChoiceSheet },
   props: {
     data: {
       type: Object,
@@ -114,6 +135,9 @@ export default {
       results: [],
       isShowHints: false,
       hintForField: [],
+      isMobile: false,
+      sheetOpen: false,
+      mediaQuery: null,
     };
   },
   computed: {
@@ -147,12 +171,37 @@ export default {
       }
       return answers;
     },
+    availableVariants() {
+      return this.shuffledVariants.filter((v) => !this.isVariantUsed(v));
+    },
   },
   created() {
     this.shuffledVariants = this.shuffleArray([...(this.data.variants || [])]);
     this.hintForField = Array(this.correctAnswers.length).fill(false);
   },
+  mounted() {
+    this.mediaQuery = window.matchMedia(MOBILE_MQ);
+    this.isMobile = this.mediaQuery.matches;
+    if (this.mediaQuery.addEventListener) {
+      this.mediaQuery.addEventListener('change', this.onViewportChange);
+    } else {
+      this.mediaQuery.addListener(this.onViewportChange);
+    }
+  },
+  beforeUnmount() {
+    if (this.mediaQuery) {
+      if (this.mediaQuery.removeEventListener) {
+        this.mediaQuery.removeEventListener('change', this.onViewportChange);
+      } else {
+        this.mediaQuery.removeListener(this.onViewportChange);
+      }
+    }
+  },
   methods: {
+    onViewportChange(event) {
+      this.isMobile = event.matches;
+      if (!this.isMobile) this.closeSheet();
+    },
     shuffleArray(array) {
       const shuffled = array.slice();
       for (let i = shuffled.length - 1; i > 0; i -= 1) {
@@ -168,6 +217,7 @@ export default {
     selectGap(gapIndex) {
       this.selectedGapIndex = gapIndex;
       this.resetResults();
+      if (this.isMobile) this.sheetOpen = true;
     },
     clearSlot(gapIndex) {
       const next = this.gapAnswers.slice();
@@ -192,6 +242,13 @@ export default {
       if (nextEmpty === -1) nextEmpty = next.findIndex((a) => a === '');
       if (nextEmpty !== -1) this.selectedGapIndex = nextEmpty;
     },
+    onSheetSelect(variant) {
+      this.selectVariant(variant);
+      this.closeSheet();
+    },
+    closeSheet() {
+      this.sheetOpen = false;
+    },
     resetResults() {
       this.results = [];
     },
@@ -212,9 +269,34 @@ export default {
 </script>
 
 <style scoped>
+.slots-workarea {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.passage-col {
+  min-width: 0;
+}
+
 .question-text {
   font-size: 1.125em;
   line-height: 2;
+  white-space: pre-wrap;
+}
+
+.bank-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--lesson-sticky-offset, 6.5rem);
+  z-index: 4;
+  align-self: start;
+  min-width: 0;
+  background: var(--bs-body-bg, #fff);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #e9ecef;
+  border-radius: 0.375rem;
 }
 
 .inline-slot-wrap {
@@ -257,22 +339,15 @@ export default {
 
 .pairs-container {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  flex-wrap: nowrap;
   gap: 0.4rem;
-  justify-content: center;
-}
-
-.pairs-container.fixed-height {
-  min-height: 2.5em;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .pair-button {
   text-align: left;
-  white-space: nowrap;
-}
-
-.divider {
+  white-space: normal;
   width: 100%;
 }
 
@@ -286,7 +361,6 @@ export default {
   pointer-events: none;
 }
 
-/* Hint covers the slot box itself (MatchPair-style) */
 .slot-box .hint-overlay {
   top: 0;
   left: 0;
@@ -295,5 +369,15 @@ export default {
   height: calc(100% - 2px);
   line-height: 1.6;
   z-index: 10;
+}
+
+@media (max-width: 767.98px) {
+  .slots-workarea {
+    display: block;
+  }
+
+  .mobile-actions {
+    margin-top: 0.75rem;
+  }
 }
 </style>

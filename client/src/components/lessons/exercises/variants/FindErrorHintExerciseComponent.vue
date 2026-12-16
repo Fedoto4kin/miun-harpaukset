@@ -1,18 +1,30 @@
 <template>
     <div class="find-error-hint-exercise mt-2">
         <p v-if="data.title" class="exercise-title mb-3" v-html="data.title" />
-        <div class="error-text" :class="{ 'hints-on': showHints }">
-            <template v-for="(frag, i) in fragments" :key="i">
-                <span v-if="frag.type === 'text'">{{ frag.value }}</span>
-                <span
-                    v-else
-                    class="error-spot"
-                    :class="{ 'is-revealed': showHints }"
-                >
-                    <template v-if="!showHints">{{ frag.surface }}</template>
-                    <span v-else class="error-hint-overlay">{{ frag.hint }}</span>
-                </span>
-            </template>
+        <div
+            class="error-text"
+            :class="{
+                'hints-on': showHints,
+                'error-text-cols': columns.length > 1,
+            }"
+        >
+            <div
+                v-for="(col, colIndex) in columns"
+                :key="colIndex"
+                class="error-col"
+            >
+                <template v-for="(frag, i) in col.fragments" :key="`${colIndex}-${i}`">
+                    <span v-if="frag.type === 'text'">{{ frag.value }}</span>
+                    <span
+                        v-else
+                        class="error-spot"
+                        :class="{ 'is-revealed': showHints }"
+                    >
+                        <template v-if="!showHints">{{ frag.surface }}</template>
+                        <span v-else class="error-hint-overlay">{{ frag.hint }}</span>
+                    </span>
+                </template>
+            </div>
         </div>
         <div class="d-flex justify-content-end mt-3">
             <div class="btn-group">
@@ -44,9 +56,37 @@ export default {
         };
     },
     computed: {
-        fragments() {
-            const text = this.data.text || '';
+        columns() {
+            const raw = this.data.text || '';
             const errors = Array.isArray(this.data.errors) ? this.data.errors : [];
+            const texts = /\*\*\*/.test(raw)
+                ? raw.split(/\s*\*\*\*\s*/).map((t) => t.replace(/^\n+|\n+$/g, ''))
+                : [raw];
+
+            let errorIdx = 0;
+            return texts.map((colText) => {
+                const colErrors = [];
+                let cursor = 0;
+                while (errorIdx < errors.length) {
+                    const surface = errors[errorIdx].surface || '';
+                    if (!surface) {
+                        errorIdx += 1;
+                        continue;
+                    }
+                    const idx = colText.indexOf(surface, cursor);
+                    if (idx === -1) {
+                        break;
+                    }
+                    colErrors.push(errors[errorIdx]);
+                    cursor = idx + surface.length;
+                    errorIdx += 1;
+                }
+                return { fragments: this.buildFragments(colText, colErrors) };
+            });
+        },
+    },
+    methods: {
+        buildFragments(text, errors) {
             if (!text || !errors.length) {
                 return [{ type: 'text', value: text }];
             }
@@ -77,8 +117,6 @@ export default {
             }
             return parts;
         },
-    },
-    methods: {
         onShowHint(active) {
             this.showHints = !!active;
         },
@@ -97,6 +135,18 @@ export default {
 }
 
 .error-text {
+    white-space: pre-wrap;
+}
+
+.error-text-cols {
+    display: flex;
+    gap: 2rem;
+    white-space: normal;
+}
+
+.error-text-cols .error-col {
+    flex: 1 1 0;
+    min-width: 0;
     white-space: pre-wrap;
 }
 
