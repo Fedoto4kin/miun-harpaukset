@@ -47,6 +47,17 @@
   --bs-table-bg: rgba(0, 0, 0, 0.075);
   background-color: rgba(0, 0, 0, 0.075);
 }
+
+/* Same as client content-tables.css: no stem overlap / vertical drop. */
+.ck-content mark {
+  padding: 0 0.14em 0 0;
+  margin-left: 0.08em;
+  vertical-align: baseline;
+  line-height: inherit;
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .krl-ck5-badge-bar .button {
   cursor: pointer;
 }

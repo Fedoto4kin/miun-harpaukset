@@ -47,3 +47,20 @@ figure.table > table > tbody {
 figure.table > table > thead {
   vertical-align: bottom;
 }
+
+/*
+ * Bootstrap mark uses padding: .1875em on all sides; left pad paints over the
+ * preceding glyph (esp. inside <em>), and vertical pad drops the glyph a bit.
+ * Keep the highlight flush with the baseline.
+ */
+.lesson-content mark,
+.comment-content mark,
+.grammar-content mark {
+  padding: 0 0.14em 0 0;
+  margin-left: 0.08em;
+  vertical-align: baseline;
+  line-height: inherit;
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
