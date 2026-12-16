@@ -112,8 +112,8 @@
                             v-for="(cell, colIndex) in row"
                             :key="colIndex"
                             :class="cell.class"
-                            :colspan="cell.colspan || 1"
-                            :rowspan="cell.rowspan || 1"
+                            :colspan="cell.colspan > 1 ? cell.colspan : undefined"
+                            :rowspan="cell.rowspan > 1 ? cell.rowspan : undefined"
                         >
                             <template v-for="(fragment, fragmentIndex) in parseContent(cell.content)" :key="fragmentIndex">
                                 <span v-if="fragment.type === 'text'" v-html="fragment.value" />
@@ -575,7 +575,9 @@ td.text-center {
 }
 
 td.text-center .input-wrapper {
-    display: inline-block;
+    /* block so stacked blanks (čaška / blʼučča) keep underline and don't break rowspan */
+    display: block;
+    width: fit-content;
     margin: 0.15rem auto 0;
     vertical-align: top;
 }
@@ -585,8 +587,10 @@ td.text-center .input-field.mx-1 {
     margin-right: 0 !important;
 }
 
+/* ✓/✗ поверх правого края поля — без padding/выноса наружу (не раздвигает и не даёт скролл) */
 td.text-center .result-icon {
-    right: -1.1em;
+    right: 0.15em;
+    pointer-events: none;
 }
 
 .result-icon {
