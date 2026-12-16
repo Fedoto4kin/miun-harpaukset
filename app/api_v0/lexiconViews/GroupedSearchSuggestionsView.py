@@ -4,7 +4,7 @@ from django.db.models import Prefetch
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from lexicon.models import Word, WordForm
+from lexicon.models import GrammarForm, Word, WordForm
 from lexicon.wordform_labels import collect_grammar_labels
 
 # Приоритет «полезных» форм внутри одной ветки следующей буквы.
@@ -64,9 +64,7 @@ class GroupedSearchSuggestionsView(APIView):
             .order_by("word_clean", "id")
         )
 
-        form_word_ids = (
-            matching_forms_qs.values_list("word_id", flat=True).distinct()
-        )
+        form_word_ids = matching_forms_qs.values_list("word_id", flat=True).distinct()
         lemma_ids = {w.id for w in lemma_hits}
         form_only_words = list(
             Word.objects.filter(id__in=form_word_ids)
@@ -97,9 +95,7 @@ class GroupedSearchSuggestionsView(APIView):
                     for wf in word.wordform_set.all()
                     if any(c == needle for _s, c in wf.search_surfaces())
                 ]
-                labels = collect_grammar_labels(same_orth) or [
-                    chain_src["label_krl"]
-                ]
+                labels = collect_grammar_labels(same_orth) or [chain_src["label_krl"]]
                 suggestions_list.append(
                     {
                         "word": lemma,
@@ -154,14 +150,19 @@ class GroupedSearchSuggestionsView(APIView):
             )
 
         # Уникальные орфографии (канон + альты), лучший слот на орфографию.
+        # Search-only -go не засоряет префикс (kangiloilla vs kangiloillago),
+        # иначе total>1 и пропадает цепочка form→лемма. Точный запрос *go — ок.
         by_orth = {}
         for wf in word.wordform_set.all():
+            is_q = wf.grammar_form.category == GrammarForm.Category.INTERROGATIVE
             for surface, clean in wf.search_surfaces():
                 if not clean.startswith(prepared):
                     continue
                 if clean == lemma_clean:
                     continue
                 if " " in clean and " " not in prepared:
+                    continue
+                if is_q and clean != prepared:
                     continue
                 item = {
                     "form": surface,

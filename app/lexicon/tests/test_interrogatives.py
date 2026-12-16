@@ -136,3 +136,29 @@ class InterrogativeSearchApiTests(TestCase):
         forms = " ".join(row["form"] for row in resp.json()["forms"])
         self.assertNotIn("oletgo", forms)
         self.assertNotIn("ongo", forms)
+
+    def test_suggestions_base_form_chains_despite_go_sibling(self):
+        """olet / kangiloilla: -go sibling не должен ломать form→лемма."""
+        client = APIClient()
+        resp = client.get(
+            "/api/v0/lexicon/grouped-search-suggestions/",
+            {"query": "olet"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        rows = [r for r in resp.json() if r.get("word_id") == self.olla.id]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["matched_form"], "olet")
+        self.assertNotIn("sample_forms", rows[0])
+
+    def test_suggestions_exact_go_still_chains(self):
+        client = APIClient()
+        resp = client.get(
+            "/api/v0/lexicon/grouped-search-suggestions/",
+            {"query": "oletgo"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        rows = [r for r in resp.json() if r.get("word_id") == self.olla.id]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["matched_form"], "oletgo")
+        labels = rows[0]["matched_form_labels_krl"]
+        self.assertTrue(any("kyžymyš (-go)" in lab for lab in labels))
