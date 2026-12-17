@@ -1929,8 +1929,8 @@
   "pk": 176,
   "fields": {
     "code": "poss_dim_1sg",
-    "name_krl": "pieniskö (-ne) · omistuš 1.yks. (-zeni)",
-    "name_ru": "уменьш. (-ne) · притяж. 1л. ед. (-zeni)",
+    "name_krl": "pieniskö (-ne) · omistuš 1.yks. (-ni)",
+    "name_ru": "уменьш. (-ne) · притяж. 1л. ед. (-ni)",
     "category": "possessive",
     "sort_order": 2020
   }
@@ -1940,8 +1940,8 @@
   "pk": 177,
   "fields": {
     "code": "poss_dim_2sg",
-    "name_krl": "pieniskö (-ne) · omistuš 2.yks. (-zeš)",
-    "name_ru": "уменьш. (-ne) · притяж. 2л. ед. (-zeš)",
+    "name_krl": "pieniskö (-ne) · omistuš 2.yks. (-š)",
+    "name_ru": "уменьш. (-ne) · притяж. 2л. ед. (-š)",
     "category": "possessive",
     "sort_order": 2030
   }

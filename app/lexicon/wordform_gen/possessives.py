@@ -21,14 +21,14 @@ POSS_FORM_META: Tuple[Tuple[str, str, str, int], ...] = (
     ("poss_2sg", "omistuš 2.yks. (-š)", "притяж. 2л. ед. (-š)", 2010),
     (
         "poss_dim_1sg",
-        "pieniskö (-ne) · omistuš 1.yks. (-zeni)",
-        "уменьш. (-ne) · притяж. 1л. ед. (-zeni)",
+        "pieniskö (-ne) · omistuš 1.yks. (-ni)",
+        "уменьш. (-ne) · притяж. 1л. ед. (-ni)",
         2020,
     ),
     (
         "poss_dim_2sg",
-        "pieniskö (-ne) · omistuš 2.yks. (-zeš)",
-        "уменьш. (-ne) · притяж. 2л. ед. (-zeš)",
+        "pieniskö (-ne) · omistuš 2.yks. (-š)",
+        "уменьш. (-ne) · притяж. 2л. ед. (-š)",
         2030,
     ),
 )

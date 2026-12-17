@@ -3,14 +3,12 @@
 from django.test import TestCase
 from rest_framework.test import APIClient
 
+from lexicon.management.commands.generate_possessives import ensure_poss_grammar_forms
 from lexicon.models import GrammarForm, Pos, Stem, Word, WordForm
 from lexicon.wordform_gen.possessives import (
     build_dim_ze_stem,
     generate_possessive_forms,
     pick_vowel_stem,
-)
-from lexicon.management.commands.generate_possessives import (
-    ensure_poss_grammar_forms,
 )
 
 
@@ -62,17 +60,11 @@ class PossessiveSearchApiTests(TestCase):
             Stem.objects.create(
                 word=self.muamo, number=n, form=form, stem_type=f"noun_{n}"
             )
-        WordForm.objects.create(
-            word=self.muamo, grammar_form=self.gf_nom, form="muamo"
-        )
+        WordForm.objects.create(word=self.muamo, grammar_form=self.gf_nom, form="muamo")
         gf1 = GrammarForm.objects.get(code="poss_2sg")
         gf_dim = GrammarForm.objects.get(code="poss_dim_1sg")
-        WordForm.objects.create(
-            word=self.muamo, grammar_form=gf1, form="muamoš"
-        )
-        WordForm.objects.create(
-            word=self.muamo, grammar_form=gf_dim, form="muamozeni"
-        )
+        WordForm.objects.create(word=self.muamo, grammar_form=gf1, form="muamoš")
+        WordForm.objects.create(word=self.muamo, grammar_form=gf_dim, form="muamozeni")
 
     def test_search_muamoš(self):
         client = APIClient()
@@ -91,15 +83,14 @@ class PossessiveSearchApiTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         rows = resp.json()
         self.assertEqual(rows[0]["word"], "muamo")
-        self.assertTrue(
-            any("pieniskö" in lab for lab in rows[0]["matched_form_labels_krl"])
+        self.assertIn(
+            "pieniskö (-ne) · omistuš 1.yks. (-ni)",
+            rows[0]["matched_form_labels_krl"],
         )
 
     def test_paradigm_excludes_possessives(self):
         client = APIClient()
-        resp = client.get(
-            f"/api/v0/lexicon/word-card/{self.muamo.id}/paradigm/"
-        )
+        resp = client.get(f"/api/v0/lexicon/word-card/{self.muamo.id}/paradigm/")
         self.assertEqual(resp.status_code, 200)
         codes = {row["code"] for row in resp.json()["forms"]}
         self.assertIn("nom_sg", codes)
