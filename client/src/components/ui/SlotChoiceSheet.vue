@@ -21,6 +21,14 @@
         </div>
         <div class="slot-choice-sheet__body">
           <button
+            v-if="clearLabel"
+            type="button"
+            class="btn btn-outline-danger btn-sm slot-choice-sheet__option slot-choice-sheet__clear"
+            @click="clear"
+          >
+            {{ clearLabel }}
+          </button>
+          <button
             v-for="(option, index) in options"
             :key="`${index}-${option}`"
             type="button"
@@ -29,7 +37,7 @@
           >
             {{ option }}
           </button>
-          <p v-if="!options.length" class="text-muted mb-0 small">—</p>
+          <p v-if="!options.length && !clearLabel" class="text-muted mb-0 small">—</p>
         </div>
       </div>
     </div>
@@ -52,8 +60,13 @@ export default {
       type: String,
       default: '',
     },
+    /** When set, show a clear/remove action above the options (mobile filled-slot UX). */
+    clearLabel: {
+      type: String,
+      default: '',
+    },
   },
-  emits: ['select', 'close'],
+  emits: ['select', 'clear', 'close'],
   watch: {
     show(next) {
       if (next) {
@@ -70,6 +83,9 @@ export default {
   methods: {
     select(option) {
       this.$emit('select', option);
+    },
+    clear() {
+      this.$emit('clear');
     },
     close() {
       this.$emit('close');
@@ -132,6 +148,10 @@ export default {
   text-align: left;
   white-space: normal;
   width: 100%;
+}
+
+.slot-choice-sheet__clear {
+  margin-bottom: 0.15rem;
 }
 </style>
 

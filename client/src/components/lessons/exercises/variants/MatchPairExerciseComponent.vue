@@ -20,23 +20,24 @@
           </button>
           <div class="input-group pair-slot-container position-relative input-wrapper"
             @click="!isExample(questionIndex, index) && selectWord(questionIndex, index)">
-            <span :style="{
-              width: `${longestPairLength}em`,
-              minWidth: `${longestPairLength}em`,
-              color: results[questionIndex][index] === undefined ? 'black' : results[questionIndex][index] ? 'green' : 'red'
-            }" class="pair-slot form-control"
-              :class="isExample(questionIndex, index) ? 'pair-slot-example' : 'bg-light'">
+            <span
+              :style="slotBoxStyle(questionIndex, index)"
+              class="pair-slot form-control"
+              :class="isExample(questionIndex, index) ? 'pair-slot-example' : 'bg-light'"
+            >
               {{ userAnswers[questionIndex][index] ? userAnswers[questionIndex][index] : '&nbsp;' }}
             </span>
 
             <!-- Подсказка поверх слота -->
-            <div v-if="isShowHints && !isExample(questionIndex, index) && hintForField[questionIndex]?.[index]"
+            <div
+              v-if="isShowHints && !isExample(questionIndex, index) && hintForField[questionIndex]?.[index]"
               class="hint-overlay"
-              :style="{ width: `${longestPairLength}em`, minWidth: `${longestPairLength}em` }">
+              :style="slotSizeStyle"
+            >
               {{ getCorrectPair(questionIndex, index) }}
             </div>
 
-            <div class="input-group-append">
+            <div v-if="!isMobile" class="input-group-append">
               <button class="btn btn-link btn-clear btn-sm"
                 :class="{ 'text-black': !!userAnswers[questionIndex][index] && !isExample(questionIndex, index), 'text-secondary': !userAnswers[questionIndex][index] || isExample(questionIndex, index) }"
                 :disabled="!userAnswers[questionIndex][index] || isExample(questionIndex, index)"
@@ -79,7 +80,9 @@
       :show="sheetOpen"
       :options="availablePairs"
       title="Valliče"
+      :clear-label="sheetClearLabel"
       @select="onSheetSelect"
+      @clear="onSheetClear"
       @close="closeSheet"
     />
 
@@ -136,8 +139,23 @@ export default {
       const allPairs = this.data.questions.flatMap(question => question.pairs.map(pair => pair.pair));
       return Math.max(...allPairs.map(pair => pair.length)) * 0.8;
     },
+    /** Desktop: fixed em width. Mobile: fill remaining row (stable empty/filled). */
+    slotSizeStyle() {
+      if (this.isMobile) {
+        return { width: '100%', minWidth: '0', maxWidth: '100%' };
+      }
+      const em = `${this.longestPairLength}em`;
+      return { width: em, minWidth: em };
+    },
     availablePairs() {
       return this.shuffledPairs.filter((pair, index) => !this.isPairSelected(index));
+    },
+    sheetClearLabel() {
+      if (!this.isMobile || this.selectedWordIndex === null) return '';
+      const q = this.selectedQuestionIndex;
+      const i = this.selectedWordIndex;
+      if (this.isExample(q, i)) return '';
+      return this.userAnswers[q]?.[i] ? 'Poista' : '';
     },
   },
   mounted() {
@@ -162,6 +180,12 @@ export default {
     onViewportChange(event) {
       this.isMobile = event.matches;
       if (!this.isMobile) this.closeSheet();
+    },
+    slotBoxStyle(questionIndex, index) {
+      const color = this.results[questionIndex][index] === undefined
+        ? 'black'
+        : (this.results[questionIndex][index] ? 'green' : 'red');
+      return { ...this.slotSizeStyle, color };
     },
     isBadgeWord(word) {
       return typeof word === 'string' && word.includes('badge');
@@ -270,6 +294,11 @@ export default {
       const index = this.shuffledPairs.indexOf(pair);
       if (index !== -1) this.selectPair(index);
       this.closeSheet();
+    },
+    onSheetClear() {
+      if (this.selectedWordIndex === null) return;
+      this.clearSlot(this.selectedQuestionIndex, this.selectedWordIndex);
+      // Keep sheet open so learner can pick a new pair for the emptied slot
     },
     closeSheet() {
       this.sheetOpen = false;
@@ -402,27 +431,57 @@ export default {
     display: none !important;
   }
 
-  /* Keep slot width (longestPairLength) so fill does not reflow the page */
+  .match-pair-exercise {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .words-pairs-container,
   .words-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .words-container {
     justify-content: flex-start;
     align-items: stretch;
   }
 
   .words-container > .d-flex {
     flex-wrap: nowrap;
-    width: max-content;
-    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .word-button {
     flex-shrink: 0;
+    max-width: 45%;
   }
 
   .pair-slot-container {
     cursor: pointer;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pair-slot {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hint-overlay {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  .result-icon {
+    right: 0.35em;
   }
 }
 
