@@ -1,39 +1,46 @@
 <template>
-  <div class="crossword-exercise" ref="root">
+  <div
+    class="crossword-exercise"
+    :class="{ 'xw-is-mobile': isMobile }"
+    ref="root"
+  >
     <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
 
     <div class="xw-layout">
       <div class="xw-board-wrap" ref="boardWrap">
-        <div
-          class="xw-grid"
-          :style="gridStyle"
-          @click="onGridClick"
-        >
+        <div class="table-responsive xw-grid-scroll" ref="gridScroll">
           <div
-            v-for="cell in flatCells"
-            :key="cell.key"
-            class="xw-cell"
-            :class="cellClass(cell)"
-            :data-row="cell.row"
-            :data-col="cell.col"
-            :ref="cell.isStart ? setStartRef(cell) : undefined"
+            class="xw-grid"
+            :style="gridStyle"
+            @click="onGridClick"
           >
-            <span v-if="cell.numbers.length" class="xw-num">
-              {{ cell.numbers.join('/') }}
-            </span>
-            <span
-              v-if="!cell.block"
-              class="xw-letter"
-              :class="letterClass(cell)"
-            >{{ displayLetter(cell) }}</span>
+            <div
+              v-for="cell in flatCells"
+              :key="cell.key"
+              class="xw-cell"
+              :class="cellClass(cell)"
+              :data-row="cell.row"
+              :data-col="cell.col"
+              :ref="cell.isStart ? setStartRef(cell) : undefined"
+            >
+              <span v-if="cell.numbers.length" class="xw-num">
+                {{ cell.numbers.join('/') }}
+              </span>
+              <span
+                v-if="!cell.block"
+                class="xw-letter"
+                :class="letterClass(cell)"
+              >{{ displayLetter(cell) }}</span>
+            </div>
           </div>
         </div>
 
-        <!-- Direction chooser when two entries share a start -->
+        <!-- Direction chooser: absolute on desktop, docked under grid on mobile -->
         <div
           v-if="directionChooser"
           class="xw-chooser"
-          :style="chooserStyle"
+          :class="{ 'xw-chooser--docked': isMobile }"
+          :style="isMobile ? undefined : chooserStyle"
         >
           <button
             type="button"
@@ -47,11 +54,12 @@
           >↓</button>
         </div>
 
-        <!-- Single panel: number + clue + input near start cell -->
+        <!-- Input panel: floating beside word on desktop, full-width under grid on mobile -->
         <div
           v-if="activeEntry && !directionChooser"
           class="xw-popover"
-          :style="popoverStyle"
+          :class="{ 'xw-popover--docked': isMobile }"
+          :style="isMobile ? undefined : popoverStyle"
         >
           <div class="xw-popover-num">{{ activeEntry.id }}</div>
           <div class="xw-popover-clue">
@@ -91,7 +99,7 @@
         </div>
       </div>
 
-      <aside class="xw-rail">
+      <aside class="xw-rail" ref="rail">
         <div
           v-for="entry in sortedEntries"
           :key="entryKey(entry)"
@@ -147,6 +155,9 @@ import { confettiMixin } from '@/mixins/confettiMixin.js';
 import { answersMatch, normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize.js';
 
 const SOFT_SIGN_RE = /[\u02BC\u2019\u02B9']/;
+const MOBILE_MQ = '(max-width: 700px)';
+const CELL_PX_MIN = 14;
+const CELL_PX_MAX = 30;
 
 /** Split answer into grid cells: letter optionally followed by soft sign. */
 function answerCells(answer) {
@@ -202,6 +213,10 @@ export default {
       showCheck: false,
       // previous fill while editing (restored on cancel, dropped on commit/clear)
       editBackup: null,
+      isMobile: false,
+      cellPx: 28,
+      mediaQuery: null,
+      resizeObserver: null,
     };
   },
   computed: {
@@ -338,11 +353,16 @@ export default {
       return cells;
     },
     gridStyle() {
+      const px = this.cellPx;
       return {
-        gridTemplateColumns: `repeat(${this.cols}, minmax(1.4rem, 1.85rem))`,
+        gridTemplateColumns: `repeat(${this.cols}, ${px}px)`,
+        '--xw-cell': `${px}px`,
+        '--xw-letter-size': `${Math.max(10, Math.round(px * 0.55))}px`,
+        '--xw-num-size': `${Math.max(7, Math.round(px * 0.32))}px`,
       };
     },
     popoverStyle() {
+      if (this.isMobile) return {};
       const n = this.activeEntry ? this.answerCellCount(this.activeEntry) : 8;
       // ~0.75em per letter + padding + check button; min for short words / image
       const widthEm = Math.max(9.5, n * 0.85 + 3.2);
@@ -370,7 +390,11 @@ export default {
       deep: true,
       handler() {
         this.resetState();
+        this.$nextTick(() => this.updateCellSize());
       },
+    },
+    cols() {
+      this.$nextTick(() => this.updateCellSize());
     },
     allSolved(done) {
       if (!done) {
@@ -385,11 +409,73 @@ export default {
   },
   mounted() {
     document.addEventListener('click', this.onDocClick);
+    this.mediaQuery = window.matchMedia(MOBILE_MQ);
+    this.isMobile = this.mediaQuery.matches;
+    if (this.mediaQuery.addEventListener) {
+      this.mediaQuery.addEventListener('change', this.onMobileChange);
+    } else if (this.mediaQuery.addListener) {
+      this.mediaQuery.addListener(this.onMobileChange);
+    }
+    this.$nextTick(() => {
+      this.setupResizeObserver();
+      this.updateCellSize();
+    });
   },
   beforeUnmount() {
     document.removeEventListener('click', this.onDocClick);
+    if (this.mediaQuery) {
+      if (this.mediaQuery.removeEventListener) {
+        this.mediaQuery.removeEventListener('change', this.onMobileChange);
+      } else if (this.mediaQuery.removeListener) {
+        this.mediaQuery.removeListener(this.onMobileChange);
+      }
+    }
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+      this.resizeObserver = null;
+    }
   },
   methods: {
+    onMobileChange(event) {
+      this.isMobile = event.matches;
+      this.$nextTick(() => {
+        this.updateCellSize();
+        if (this.activeEntry && !this.isMobile) {
+          const el = this.startEls[`${this.activeEntry.row}:${this.activeEntry.col}`];
+          this.placeFloatingUi(el);
+        }
+      });
+    },
+    setupResizeObserver() {
+      if (typeof ResizeObserver === 'undefined') return;
+      // Observe the scrollport (constrained width), not the max-content grid
+      const el = this.$refs.gridScroll || this.$refs.boardWrap;
+      if (!el) return;
+      if (this.resizeObserver) this.resizeObserver.disconnect();
+      this.resizeObserver = new ResizeObserver(() => {
+        this.updateCellSize();
+      });
+      this.resizeObserver.observe(el);
+    },
+    updateCellSize() {
+      if (!this.cols) return;
+      const el = this.$refs.gridScroll || this.$refs.boardWrap;
+      if (!el) return;
+      // clientWidth of the scrollport stays within the lesson card
+      const w = el.clientWidth;
+      if (!w) return;
+      const px = Math.floor(w / this.cols);
+      this.cellPx = Math.min(CELL_PX_MAX, Math.max(CELL_PX_MIN, px));
+    },
+    scrollRailActiveIntoView() {
+      if (!this.isMobile) return;
+      const rail = this.$refs.rail;
+      if (!rail) return;
+      const active = rail.querySelector('.xw-rail-active');
+      if (active && typeof active.scrollIntoView === 'function') {
+        active.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      }
+    },
     entryKey(e) {
       return `${e.id}:${e.direction}`;
     },
@@ -547,17 +633,19 @@ export default {
         this.activateEntry(starts[0], cellEl);
         return;
       }
-      const wrap = this.$refs.boardWrap;
-      const wrapRect = wrap.getBoundingClientRect();
-      const cellRect = cellEl.getBoundingClientRect();
       this.restoreEditBackup();
       this.directionChooser = { row, col, entries: starts };
-      this.chooserPos = {
-        top: cellRect.bottom - wrapRect.top + 4,
-        left: cellRect.left - wrapRect.left,
-      };
       this.activeEntry = null;
       this.draftAnswer = '';
+      if (!this.isMobile) {
+        const wrap = this.$refs.boardWrap;
+        const wrapRect = wrap.getBoundingClientRect();
+        const cellRect = cellEl.getBoundingClientRect();
+        this.chooserPos = {
+          top: cellRect.bottom - wrapRect.top + 4,
+          left: cellRect.left - wrapRect.left,
+        };
+      }
     },
     pickDirection(dir) {
       if (!this.directionChooser) return;
@@ -581,6 +669,7 @@ export default {
         this.$nextTick(() => {
           const el = startEl || this.startEls[`${entry.row}:${entry.col}`];
           this.placeFloatingUi(el);
+          this.scrollRailActiveIntoView();
           if (this.$refs.answerInput) {
             this.$refs.answerInput.focus();
           }
@@ -598,6 +687,7 @@ export default {
       this.$nextTick(() => {
         const el = startEl || this.startEls[`${entry.row}:${entry.col}`];
         this.placeFloatingUi(el);
+        this.scrollRailActiveIntoView();
         if (this.$refs.answerInput) {
           this.$refs.answerInput.focus();
           if (prevSurface) this.$refs.answerInput.select();
@@ -605,6 +695,8 @@ export default {
       });
     },
     placeFloatingUi(cellEl) {
+      // Mobile uses docked panel in document flow — no absolute coords
+      if (this.isMobile) return;
       const wrap = this.$refs.boardWrap;
       if (!wrap || !cellEl || !this.activeEntry) {
         this.popoverPos = { top: 8, left: 8 };
@@ -775,6 +867,13 @@ export default {
 </script>
 
 <style scoped>
+.crossword-exercise {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .exercise-title {
   font-size: 1.12em;
 }
@@ -784,13 +883,29 @@ export default {
   grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
   gap: 1rem;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .xw-board-wrap {
   position: relative;
   overflow: visible;
+  width: 100%;
   max-width: 100%;
-  padding-bottom: 4.5rem; /* room for popover */
+  min-width: 0;
+  padding-bottom: 4.5rem; /* room for floating popover (desktop) */
+}
+
+/* Like Bootstrap .table-responsive: keep parent width, scroll the wide grid */
+.xw-grid-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .xw-grid {
@@ -799,14 +914,13 @@ export default {
   background: transparent;
   border: none;
   width: max-content;
-  max-width: 100%;
+  max-width: none; /* allow wider than scrollport; parent scrolls */
 }
 
 .xw-cell {
   position: relative;
-  aspect-ratio: 1;
-  min-width: 1.4rem;
-  min-height: 1.4rem;
+  width: var(--xw-cell, 1.75rem);
+  height: var(--xw-cell, 1.75rem);
   box-sizing: border-box;
   user-select: none;
 }
@@ -859,7 +973,7 @@ export default {
   position: absolute;
   top: 1px;
   left: 2px;
-  font-size: 0.55rem;
+  font-size: var(--xw-num-size, 0.55rem);
   line-height: 1;
   font-weight: 700;
   color: #0d6efd;
@@ -871,7 +985,7 @@ export default {
   align-items: center;
   justify-content: center;
   height: 100%;
-  font-size: 0.95rem;
+  font-size: var(--xw-letter-size, 0.95rem);
   font-weight: 600;
   text-transform: lowercase;
   pointer-events: none;
@@ -923,6 +1037,21 @@ export default {
   z-index: 6;
   display: flex;
   gap: 0.25rem;
+}
+
+.xw-chooser--docked {
+  position: static;
+  margin-top: 0.5rem;
+  justify-content: center;
+}
+
+.xw-popover--docked {
+  position: static;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-top: 0.75rem;
+  box-shadow: none;
 }
 
 .xw-rail {
@@ -1008,17 +1137,44 @@ export default {
 
 @media (max-width: 700px) {
   .xw-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xw-board-wrap {
+    padding-bottom: 0;
   }
 
   .xw-rail {
-    max-height: 14rem;
+    min-width: 0;
+    max-width: 100%;
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.35rem;
   }
 
   .xw-rail-item {
-    width: calc(50% - 0.2rem);
+    flex: 0 0 auto;
+    width: 5.5rem;
+    grid-template-columns: 1.25rem 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .xw-rail-item .xw-rail-ok {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+
+  .xw-thumb {
+    max-height: 2.6rem;
+  }
+
+  .xw-popover--docked .xw-focus-img {
+    max-height: 5rem;
   }
 }
 </style>
