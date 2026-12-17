@@ -53,7 +53,7 @@
 | MORPH-STEM-AUDIT | Аудит основ `s./a./pron./v.`; оверрайды `rebo`/`čuppu`/`elätti`; `regen_lemma` | `lexicon/stem_audit` | done |
 | MORPH-COMPOUND | Fallback поиска: слитное сложение → разрез по словарю (`form_clean`/`word_clean`), exact-first; meta `compound_parts` + UI `A + B` | `compound_split.py`, `SearchViewList`, client | done |
 | MORPH-COMP | Сравнительная `-mbi` для `a.` (search-only → база + `komparativa`); skip sibling/`hyvä`; не в таблице парадигмы | `wordform_gen/comparatives`, `generate_comparatives` | done |
-| MORPH-GO | Вопросительная частица `-go` к формам `noun`/`verb`/`pron` (search-only; ярлык `kyžymyš (-go) · …`); не в таблице парадигмы | `wordform_gen/interrogatives`, `generate_interrogatives` | done |
+| MORPH-GO | Вопросительная частица `-go` к любой форме знаменательного слова, включая уменьшительные и леммы без парадигмы (`adv.`/`num.`); не к служебным; search-only; ярлык `kyžymyš (-go) · …` | `wordform_gen/interrogatives`, `generate_interrogatives` | done |
 
 Закрытый scope: импорт основ + генерация словоформ; exact search + `?letter=`; grouped suggestions; парадигма на карточке; lesson lookup (desktop tip / mobile bar); notranslate; `lexicon.json` loaddata (парадигма + dim + poss); search-only dim/poss; ярлыки глаголов; аудит основ + точечные фиксы слабых основ; **compound-split lookup** (учебник: `muamonkieli`, `eländäpaikka`; целая лемма не режется).
 

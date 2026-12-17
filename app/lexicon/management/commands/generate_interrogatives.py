@@ -1,7 +1,10 @@
 """
 Вопросительная частица -go → WordForm (category=interrogative), search-only.
 
-Клеим -go к каноническим формам noun/verb/pron (не dim/poss/comp).
+Клеим -go к любой форме знаменательного слова: падеж/лицо, уменьшительное,
+притяжательное, сравнительная степень, а также к самой лемме, если у неё
+нет словоформы (наречие, числительное).
+Служебные (conj./partic./postp./prep./interj.) не трогаем.
 Skip: аналитика с пробелом; уже *go; surface+go совпадает с word_clean леммы.
 """
 
@@ -22,11 +25,18 @@ _BASE_CATEGORIES = (
     GrammarForm.Category.NOUN,
     GrammarForm.Category.VERB,
     GrammarForm.Category.PRON,
+    GrammarForm.Category.DIMINUTIVE,
+    GrammarForm.Category.POSSESSIVE,
+    GrammarForm.Category.COMPARATIVE,
 )
+
+# Знаменательные части речи. Служебные и междометия — без -go.
+_CONTENT_POS = ("s.", "a.", "v.", "v. negat.", "pron.", "adv.", "num.")
+_LEMMA_CODE = "q_lemma"
 
 
 def ensure_q_grammar_forms() -> dict:
-    """Слоты q_{base_code} по всем noun/verb/pron GrammarForm."""
+    """Слоты q_{base_code} плюс q_lemma для леммы без словоформы."""
     base_gfs = list(
         GrammarForm.objects.filter(category__in=_BASE_CATEGORIES).order_by(
             "sort_order", "code"
@@ -42,8 +52,34 @@ def ensure_q_grammar_forms() -> dict:
                 "sort_order": 3000 + gf.sort_order,
             },
         )
+    GrammarForm.objects.update_or_create(
+        code=_LEMMA_CODE,
+        defaults={
+            "name_krl": "kyžymyš (-go)",
+            "name_ru": "вопросит. (-go)",
+            "category": GrammarForm.Category.INTERROGATIVE,
+            "sort_order": 3900,
+        },
+    )
     codes = [q_code(gf.code) for gf in base_gfs]
+    codes.append(_LEMMA_CODE)
     return {gf.code: gf for gf in GrammarForm.objects.filter(code__in=codes)}
+
+
+def _go_surface(form: str, lemma_cleans: set[str]) -> tuple[str, str] | None:
+    """Поверхность+go и form_clean, либо None если форму пропускаем."""
+    surface = attach_go(form)
+    if not surface:
+        return None
+    orth_n = normalize_soft_sign(surface)
+    clean = Word.search_prepare(orth_n)
+    if not clean or clean.lower() in lemma_cleans:
+        return None
+    return orth_n, clean
+
+
+def _citation(word: Word) -> str:
+    return (word.word or "").replace("|", "").strip()
 
 
 def rebuild_interrogatives_for_word(
@@ -52,7 +88,7 @@ def rebuild_interrogatives_for_word(
     *,
     lemma_cleans: set[str] | None = None,
 ) -> list[WordForm]:
-    """Пересобрать q_-* WordForm для одной леммы из её noun/verb/pron форм."""
+    """Пересобрать q_-* WordForm одной леммы: формы + сама лемма, если её нет среди форм."""
     gf_map = gf_map or ensure_q_grammar_forms()
     if lemma_cleans is None:
         lemma_cleans = {
@@ -69,18 +105,18 @@ def rebuild_interrogatives_for_word(
     ).delete()
 
     rows: list[WordForm] = []
+    covered: set[str] = set()
     base_wfs = WordForm.objects.filter(
         word=word,
         grammar_form__category__in=_BASE_CATEGORIES,
     ).select_related("grammar_form")
     for wf in base_wfs:
-        surface = attach_go(wf.form)
-        if not surface:
+        if wf.form_clean:
+            covered.add(wf.form_clean)
+        got = _go_surface(wf.form, lemma_cleans)
+        if not got:
             continue
-        orth_n = normalize_soft_sign(surface)
-        clean = Word.search_prepare(orth_n)
-        if not clean or clean.lower() in lemma_cleans:
-            continue
+        orth_n, clean = got
         qgf = gf_map.get(q_code(wf.grammar_form.code))
         if not qgf:
             continue
@@ -92,14 +128,47 @@ def rebuild_interrogatives_for_word(
                 form_clean=clean,
             )
         )
+    rows.extend(_lemma_rows(word, gf_map, lemma_cleans, covered))
     if rows:
         WordForm.objects.bulk_create(rows)
     return rows
 
 
+def _lemma_rows(
+    word: Word,
+    gf_map: dict,
+    lemma_cleans: set[str],
+    covered: set[str],
+) -> list[WordForm]:
+    """-go к цитатной форме, если это знаменательное слово и формы с той же поверхностью нет."""
+    pos = word.pos.abbr if word.pos_id else ""
+    if pos not in _CONTENT_POS:
+        return []
+    qgf = gf_map.get(_LEMMA_CODE)
+    if not qgf:
+        return []
+    citation = _citation(word)
+    cit_clean = Word.search_prepare(citation)
+    if not cit_clean or cit_clean in covered:
+        return []
+    got = _go_surface(citation, lemma_cleans)
+    if not got:
+        return []
+    orth_n, clean = got
+    return [
+        WordForm(
+            word=word,
+            grammar_form=qgf,
+            form=orth_n,
+            form_clean=clean,
+        )
+    ]
+
+
 class Command(BaseCommand):
     help = (
-        "Generate interrogative -go WordForms from noun/verb/pron forms, " "search-only"
+        "Generate interrogative -go WordForms for content-word forms "
+        "and bare lemmas, search-only"
     )
 
     def add_arguments(self, parser):
@@ -147,17 +216,16 @@ class Command(BaseCommand):
         to_create = []
         rows_ok = 0
         rows_skip = 0
+        covered: dict[int, set[str]] = {}
 
         for wf in qs.iterator(chunk_size=2000):
-            surface = attach_go(wf.form)
-            if not surface:
+            if wf.form_clean:
+                covered.setdefault(wf.word_id, set()).add(wf.form_clean)
+            got = _go_surface(wf.form, lemma_cleans)
+            if not got:
                 rows_skip += 1
                 continue
-            orth_n = normalize_soft_sign(surface)
-            clean = Word.search_prepare(orth_n)
-            if not clean or clean.lower() in lemma_cleans:
-                rows_skip += 1
-                continue
+            orth_n, clean = got
             qgf = gf_map.get(q_code(wf.grammar_form.code))
             if not qgf:
                 rows_skip += 1
@@ -171,6 +239,24 @@ class Command(BaseCommand):
                     form_clean=clean,
                 )
             )
+
+        if not limit:
+            word_qs = Word.objects.filter(pos__abbr__in=_CONTENT_POS).select_related(
+                "pos"
+            )
+            if only:
+                bare = only.replace("|", "")
+                word_qs = word_qs.filter(
+                    Q(word_clean__iexact=bare)
+                    | Q(word__iexact=only)
+                    | Q(word__iexact=bare)
+                )
+            for word in word_qs.iterator(chunk_size=500):
+                for row in _lemma_rows(
+                    word, gf_map, lemma_cleans, covered.get(word.id, set())
+                ):
+                    rows_ok += 1
+                    to_create.append(row)
 
         self.stdout.write(
             f"rows_ok={rows_ok} skipped={rows_skip} form_rows={len(to_create)}"

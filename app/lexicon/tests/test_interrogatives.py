@@ -3,7 +3,10 @@
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from lexicon.management.commands.generate_interrogatives import ensure_q_grammar_forms
+from lexicon.management.commands.generate_interrogatives import (
+    ensure_q_grammar_forms,
+    rebuild_interrogatives_for_word,
+)
 from lexicon.models import GrammarForm, Pos, Word, WordForm
 from lexicon.wordform_gen.interrogatives import attach_go, q_code, q_label_krl
 
@@ -162,3 +165,78 @@ class InterrogativeSearchApiTests(TestCase):
         self.assertEqual(rows[0]["matched_form"], "oletgo")
         labels = rows[0]["matched_form_labels_krl"]
         self.assertTrue(any("kyžymyš (-go)" in lab for lab in labels))
+
+
+class InterrogativeContentWordTests(TestCase):
+    """-go к уменьшительному и к лемме без парадигмы; не к служебному слову."""
+
+    def setUp(self):
+        self.pos_s = Pos.objects.create(abbr="s.", name_ru="существительное")
+        self.pos_adv = Pos.objects.create(abbr="adv.", name_ru="наречие")
+        self.pos_conj = Pos.objects.create(abbr="conj.", name_ru="союз")
+        self.gf_nom = GrammarForm.objects.create(
+            code="nom_sg",
+            name_krl="yksikön nominativa",
+            name_ru="номинатив ед.ч.",
+            category=GrammarForm.Category.NOUN,
+            sort_order=10,
+        )
+        self.gf_dim = GrammarForm.objects.create(
+            code="dim_nom_sg",
+            name_krl="pieniskö (-ne) · yksikön nominativa",
+            name_ru="уменьш. (-ne) · номинатив ед.ч.",
+            category=GrammarForm.Category.DIMINUTIVE,
+            sort_order=1010,
+        )
+        self.kazi = Word(word="kazi", pos=self.pos_s)
+        self.kazi.save()
+        WordForm.objects.create(word=self.kazi, grammar_form=self.gf_nom, form="kazi")
+        WordForm.objects.create(word=self.kazi, grammar_form=self.gf_dim, form="kazine")
+        self.adv = Word(word="aigazeh", pos=self.pos_adv)
+        self.adv.save()
+        self.conj = Word(word="da", pos=self.pos_conj)
+        self.conj.save()
+        rebuild_interrogatives_for_word(self.kazi)
+        rebuild_interrogatives_for_word(self.adv)
+        rebuild_interrogatives_for_word(self.conj)
+
+    def test_search_kazinego(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "kazinego"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "kazi")
+        self.assertEqual(rows[0]["matched_form"], "kazinego")
+        labels = rows[0]["matched_form_labels_krl"]
+        self.assertIn(
+            "kyžymyš (-go) · pieniskö (-ne) · yksikön nominativa",
+            labels,
+        )
+
+    def test_lemma_form_is_not_duplicated(self):
+        codes = set(
+            WordForm.objects.filter(word=self.kazi, form="kazigo").values_list(
+                "grammar_form__code", flat=True
+            )
+        )
+        self.assertEqual(codes, {"q_nom_sg"})
+
+    def test_search_adverb_go(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "aigazehgo"})
+        self.assertEqual(resp.status_code, 200)
+        rows = resp.json()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["word"], "aigazeh")
+        self.assertEqual(rows[0]["matched_form"], "aigazehgo")
+        self.assertEqual(rows[0]["matched_form_labels_krl"], ["kyžymyš (-go)"])
+
+    def test_conjunction_has_no_go(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "dago"})
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json(), [])
+        self.assertFalse(
+            WordForm.objects.filter(word=self.conj, form_clean="dago").exists()
+        )

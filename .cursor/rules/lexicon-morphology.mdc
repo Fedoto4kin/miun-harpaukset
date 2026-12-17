@@ -71,8 +71,8 @@ POS: `s.`, `a.`, `v.`, `pron.`, `v. negat.`; пометы `pl` / `sing` / `v_def
 
 ### Вопросительная частица `-go` (MORPH-GO)
 
-- Grammatika/учебник: энклитика к готовой словоформе (не к основе); без гармонии (`äijägo`, не `*äijägö`).
-- WordForm на той же лемме, `GrammarForm.category=interrogative`, коды `q_{base}` (от noun/verb/pron), ярлык `kyžymyš (-go) · {слот}`.
+- Grammatika/учебник: энклитика к готовой словоформе (не к основе); без гармонии (`äijägo`, не `*äijägö`). К любому знаменательному слову: падеж/лицо, `diminutive` / `possessive` / `comparative`, а также сама лемма, если словоформы нет (`adv.` / `num.` → `q_lemma`). Не клеится к служебным и междометиям.
+- WordForm на той же лемме, `GrammarForm.category=interrogative`, коды `q_{base}` (и `q_lemma`), ярлык `kyžymyš (-go) · {слот}`.
 - Skip: аналитика с пробелом; уже `*go`; `surface+go` = `word_clean` леммы (не затенять `digo`/`halgo`).
 - `ParadigmView` исключает interrogative / `q_*`. Без отдельной карточки частицы `go` в выдаче.
 - Команда: `manage.py generate_interrogatives` (локально; в фикстуру — отдельным dump).
