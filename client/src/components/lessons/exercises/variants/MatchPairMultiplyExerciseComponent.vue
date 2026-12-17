@@ -11,6 +11,7 @@
           <div class="input-group pair-slot-container position-relative input-wrapper"
             @click="selectWord(questionIndex, index)">
             <span :style="{
+              width: `${longestPairLength}em`,
               minWidth: `${longestPairLength}em`,
               color: results[questionIndex][index] === undefined ? 'black' : results[questionIndex][index] ? 'green' : 'red'
             }" class="pair-slot bg-light form-control">
@@ -20,7 +21,7 @@
             <!-- Подсказка поверх слота -->
             <div v-if="isShowHints && hintForField[questionIndex]?.[index]"
               class="hint-overlay"
-              :style="{ minWidth: `${longestPairLength}em` }">
+              :style="{ width: `${longestPairLength}em`, minWidth: `${longestPairLength}em` }">
               <span class="hint-content">
                 {{ getCorrectPairDisplay(word, questionIndex) }}
               </span>
@@ -359,10 +360,17 @@ export default {
     display: none !important;
   }
 
+  .words-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
   .words-container > .d-flex {
     flex-wrap: nowrap;
-    max-width: 100%;
-    min-width: 0;
+    width: max-content;
+    min-width: 100%;
   }
 
   .word-button {
@@ -371,15 +379,7 @@ export default {
 
   .pair-slot-container {
     cursor: pointer;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .pair-slot {
-    min-width: 0 !important;
-    flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: 0 0 auto;
   }
 }
 
@@ -402,7 +402,6 @@ export default {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  min-width: 0;
 }
 
 .pair-slot {
@@ -412,7 +411,11 @@ export default {
   margin-right: 0.5rem;
   position: relative;
   z-index: 1;
-  min-width: 0;
+  box-sizing: border-box;
+  flex: 0 0 auto !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .input-group-append {
