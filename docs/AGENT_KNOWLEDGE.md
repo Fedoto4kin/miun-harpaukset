@@ -151,7 +151,7 @@ API в основном **read-only**. Запись — через Django Admin.
 
 **Local (`docker-compose.yml`):** nginx:80, django:8000, vue serve:8080, postgres, pgadmin:5050.
 
-**Prod (`docker-compose.internal.yml` + host nginx):** контейнеры `mhkk_web`, `mhkk_db`, build-only `mhkk_client`; статика → `/var/www/mhkk_client`. Деплой: `./upgrade.sh` или вручную по `app/README.md`. Без passwordless sudo для SPA: копирование dist через Docker-том (alpine). Апгрейд PG major — dump/restore (§2.1).
+**Prod (`docker-compose.internal.yml` + host nginx на karielan-hub, user `krl`):** контейнеры `mhkk_web`, `mhkk_db`, build-only `mhkk_client`; статика → `/var/www/mhkk_client`. Деплой с локали: `../deploy.sh` → SSH `krl@karielan-hub` → `./upgrade.sh`. Passwordless sudo нет — SPA только через docker alpine (+ `chown` на `krl`); reload nginx для статики не нужен. Апгрейд PG major — dump/restore (§2.1).
 
 Большой деплой уроков (фикстура + миграции): перед `reload_lessons_fixtures` снять дамп в `~/backups/`; после — проверить media по **HTTPS** (localhost HTTP `/media` может 404 из-за другого server block).
 

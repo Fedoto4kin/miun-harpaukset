@@ -125,12 +125,16 @@ ls -la client/dist
 ---
 
 ## 🌐 5. **Развёртывание фронтенда в nginx (хост)**
-Контейнер nginx **не** поднимаем. Копируем билд в каталог, откуда читает systemd-nginx:
+Контейнер nginx **не** поднимаем. Копируем билд в каталог, откуда читает systemd-nginx.
+На karielan-hub (user `krl`) passwordless sudo нет — копируем через docker alpine (как в `./upgrade.sh`):
 
 ```bash
-sudo rm -rf /var/www/mhkk_client/*
-sudo cp -r client/dist/* /var/www/mhkk_client/
-sudo systemctl reload nginx
+docker run --rm \
+  -v "$PWD/client/dist:/src:ro" \
+  -v /var/www/mhkk_client:/dest \
+  alpine:3.20 \
+  sh -c 'rm -rf /dest/*; cp -a /src/. /dest/; chown -R '"$(id -u):$(id -g)"' /dest'
+# reload nginx для статики не нужен
 ```
 
 Проверка:
@@ -155,8 +159,7 @@ curl -I https://karielankieleh.ru
 
 Не делайте `compose down` на проде без нужды — это останавливает БД.  
 Не поднимайте nginx из Docker — только host systemd nginx.  
-Если нет passwordless `sudo` для копирования SPA:  
-`docker run --rm -v "$PWD/client/dist:/src:ro" -v /var/www/mhkk_client:/dest alpine:3.20 sh -c 'rm -rf /dest/*; cp -a /src/. /dest/'`
+SPA на karielan-hub: **без sudo** через docker alpine (см. §5 / `./upgrade.sh`); reload nginx для статики не нужен.
 
 ### Полный цикл (бэк + фронт)
 
@@ -170,12 +173,14 @@ docker compose -f docker-compose.internal.yml up -d db web
 docker compose -f docker-compose.internal.yml exec -T web python manage.py migrate
 docker compose -f docker-compose.internal.yml exec -T web python manage.py collectstatic --noinput
 
-# Frontend → host nginx
+# Frontend → host nginx (без sudo; см. §5)
 docker compose -f docker-compose.internal.yml run --rm client npm install   # если менялись зависимости
 docker compose -f docker-compose.internal.yml run --rm client npm run build
-sudo rm -rf /var/www/mhkk_client/*
-sudo cp -r client/dist/* /var/www/mhkk_client/
-sudo systemctl reload nginx
+docker run --rm \
+  -v "$PWD/client/dist:/src:ro" \
+  -v /var/www/mhkk_client:/dest \
+  alpine:3.20 \
+  sh -c 'rm -rf /dest/*; cp -a /src/. /dest/; chown -R '"$(id -u):$(id -g)"' /dest'
 ```
 
 Проверки:
@@ -197,6 +202,8 @@ curl -I https://karielankieleh.ru/api/
 
 Репозиторий должен быть чистым (иначе скрипт откажется делать `git pull`).
 
+С локальной машины (parent-каталог репо): `../deploy.sh` → SSH `krl@karielan-hub` → remote `./upgrade.sh`. SPA копируется через docker alpine **без sudo** (на karielan-hub passwordless sudo нет; reload nginx для статики не нужен).
+
 ### Только бэкенд (кратко)
 
 ```bash
@@ -211,9 +218,11 @@ docker compose -f docker-compose.internal.yml exec -T web python manage.py migra
 ```bash
 git pull --ff-only
 docker compose -f docker-compose.internal.yml run --rm client npm run build
-sudo rm -rf /var/www/mhkk_client/*
-sudo cp -r client/dist/* /var/www/mhkk_client/
-sudo systemctl reload nginx
+docker run --rm \
+  -v "$PWD/client/dist:/src:ro" \
+  -v /var/www/mhkk_client:/dest \
+  alpine:3.20 \
+  sh -c 'rm -rf /dest/*; cp -a /src/. /dest/; chown -R '"$(id -u):$(id -g)"' /dest'
 ```
 
 ---

@@ -30,7 +30,7 @@ cd client && npm run build                 # dist/
 
 1. `docker compose -f docker-compose.internal.yml run --rm client npm run build`
 2. Скопировать `client/dist/` → `/var/www/mhkk_client` (host nginx)
-3. При отсутствии passwordless `sudo` — копирование через Docker-том (alpine), как в README
+3. Копирование SPA через Docker alpine (без sudo), как в `app/README.md` / `./upgrade.sh`
 
 ## Заметки
 

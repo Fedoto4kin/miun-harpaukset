@@ -4,7 +4,9 @@
 # Compose: docker-compose.internal.yml (web + db + client-для-сборки).
 # nginx — на хосте (systemd), статика SPA → /var/www/mhkk_client.
 #
-# nginx/certbot в Docker не используем (legacy compose удалён).
+# На karielan-hub (user krl): passwordless sudo НЕТ. SPA копируем через
+# docker alpine (root в контейнере) + chown на текущего пользователя.
+# Reload nginx для обновления статики не нужен.
 #
 # Запуск на сервере из корня репозитория:
 #   ./upgrade.sh
@@ -19,14 +21,30 @@ cd "$ROOT"
 
 COMPOSE=(docker compose -f docker-compose.internal.yml)
 WWW_ROOT="${WWW_ROOT:-/var/www/mhkk_client}"
+ALPINE_IMAGE="${ALPINE_IMAGE:-alpine:3.20}"
 
 SKIP_FRONTEND=0
 SKIP_BACKEND=0
 NPM_INSTALL=1
 
 usage() {
-  sed -n '2,16p' "$0" | sed 's/^# \?//'
+  sed -n '2,15p' "$0" | sed 's/^# \?//'
   exit "${1:-0}"
+}
+
+# Копирование SPA в WWW_ROOT без host sudo (файлы могли остаться root от старых деплоев).
+deploy_spa() {
+  local dest="$1"
+  if [[ ! -d "$dest" ]]; then
+    echo "Нет каталога ${dest} — создайте его (владелец: $(id -un)) и повторите." >&2
+    exit 1
+  fi
+  echo "=== Frontend: копирование в ${dest} (docker ${ALPINE_IMAGE}, без sudo) ==="
+  docker run --rm \
+    -v "${ROOT}/client/dist:/src:ro" \
+    -v "${dest}:/dest" \
+    "$ALPINE_IMAGE" \
+    sh -c "rm -rf /dest/..?* /dest/.[!.]* /dest/* 2>/dev/null; cp -a /src/. /dest/; chown -R $(id -u):$(id -g) /dest"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -82,13 +100,15 @@ if [[ "$SKIP_FRONTEND" -eq 0 ]]; then
     exit 1
   fi
 
-  echo "=== Frontend: копирование в ${WWW_ROOT} (host nginx) ==="
-  sudo mkdir -p "$WWW_ROOT"
-  sudo rm -rf "${WWW_ROOT:?}/"*
-  sudo cp -r client/dist/* "$WWW_ROOT/"
+  deploy_spa "$WWW_ROOT"
 
-  echo "=== host nginx: reload ==="
-  sudo systemctl reload nginx
+  # Статика читается с диска — reload nginx не требуется.
+  # Passwordless sudo на karielan-hub нет; не блокируем деплой.
+  if sudo -n systemctl reload nginx 2>/dev/null; then
+    echo "=== host nginx: reload ==="
+  else
+    echo "=== host nginx: reload пропущен (нет passwordless sudo; для SPA не нужен) ==="
+  fi
 else
   echo "=== Frontend пропущен (--skip-frontend) ==="
 fi

@@ -22,9 +22,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
+# Прод: mhkk_web + docker-compose.internal.yml.
+# Локаль: обычно mhkk_django + docker-compose.yml.
+# В репо оба compose-файла — выбираем по запущенному контейнеру.
 COMPOSE=(docker compose)
-if [[ -f docker-compose.yml ]]; then
+if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx mhkk_web \
+  && [[ -f docker-compose.internal.yml ]]; then
+  COMPOSE=(docker compose -f docker-compose.internal.yml)
+elif [[ -f docker-compose.yml ]]; then
   COMPOSE=(docker compose -f docker-compose.yml)
+elif [[ -f docker-compose.internal.yml ]]; then
+  COMPOSE=(docker compose -f docker-compose.internal.yml)
 fi
 
 FIXTURE="lessons/fixtures/lessons.json"
