@@ -94,6 +94,7 @@ Lesson
 | Филворд | **FillWord** | 1 |
 | Рисование на фоне (циферблаты и т.п.) | **CanvasDrawing** | 1 |
 | Рассортировать слова по корзинам (N→M, переменный счёт) | **SortBuckets** | 1 |
+| Классический кроссворд (сетка + нумерованные слова + картинка/текст) | **Crossword** | 1 |
 | Таблица toži/valehuš (✓/✗) без Exercise | **HTML CSS-квиз** (L9.14, L14 #13) | — |
 | Только обсуждение / свободный ответ / устно | HTML-only модуль | — |
 
@@ -121,12 +122,13 @@ Lesson
 
 | Тип | Поведение |
 |---|---|
-| FillBlankText, FillBlankTable, FillBlankTableSlots, FillGapWithChoice, FillTextSlots, SortBuckets | Кнопка проверки через `v-if="hasCheck"` |
+| FillBlankText, FillBlankTable, FillBlankTableSlots, FillGapWithChoice, FillTextSlots, SortBuckets, Crossword | Кнопка проверки через `v-if="hasCheck"` |
 | FillBlank, SyllableAssembly | Live-проверка на вводе; кнопка не нужна |
 | MatchPair*, SentenceAssembly* | Кнопка проверки всегда (prop почти не гейтит) |
 | InteractiveHint | Ключ по клику (одна строка); проверки нет |
 | FillWord | Слово засчитывается при нахождении; `hasCheck` нет |
 | CanvasDrawing | Свободное рисование; `hasCheck` не используется |
+| Crossword | Live по слову при commit + кнопка проверки; confetti когда все entries верны |
 
 Для свободных пропусков без ключа в Text/Table пишите `[N*:-]` и ставьте `has_answers_check=false`.
 
@@ -532,6 +534,43 @@ Lesson
 - В каждой корзине **переменное** число слов (не N слотов × 1 слово).
 - Не путать с **MatchPair** (1↔1, дублирует ярлыки корзин в банке).
 
+### 6.15. Crossword (1)
+
+```json
+{
+  "field": ["##....#...", "..."],
+  "entries": [
+    {
+      "id": 1,
+      "row": 2,
+      "col": 0,
+      "direction": "across",
+      "answer": "pomidora",
+      "clue": {
+        "type": "image",
+        "src": "/media/uploads/2026/12/17/l20_xw_01.png",
+        "alt": "1"
+      }
+    },
+    {
+      "id": 5,
+      "row": 0,
+      "col": 4,
+      "direction": "down",
+      "answer": "diinʼa",
+      "clue": { "type": "text", "text": "…" }
+    }
+  ]
+}
+```
+
+- Канон: **pk=121** (mod 340, L20 #15 / Šanarissikkö).
+- `field[]` — строки одинаковой длины; `#` блок, `.` белая клетка (буквы только в `entries[].answer`).
+- `entries[]`: `id` = номер на клетке; `row`/`col` 0-based старт; `direction` `across`|`down`; `answer` канон с `ʼ`; `clue.type` `image`|`text`.
+- Клик по старту (или по миниатюре в боковой колонке) → подсветка слова + absolute input у стартовой клетки; при двух стартах в клетке — chooser →/↓.
+- Длина слова = число клеток: буква + опциональный `ʼ` считаются одной клеткой.
+- `has_answers_check=true` + теги `game` + `key`; боковая колонка на мобилке уходит под сетку.
+
 ---
 
 ## 7. Workflow: добавить задание через Cursor
@@ -712,5 +751,6 @@ pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2
 Загадка с подсказкой             → InteractiveHint
 Рисование на картинке-фоне       → CanvasDrawing
 Слова → корзины (N→M)            → SortBuckets
+Кроссворд (сетка + подсказки)    → Crossword
 Устно / свободно                 → только HTML модуля
 ```

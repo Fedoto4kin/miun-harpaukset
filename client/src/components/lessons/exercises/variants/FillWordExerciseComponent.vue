@@ -41,6 +41,7 @@
 
 <script>
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
 
 export default {
     name: 'FillWord',
@@ -226,7 +227,8 @@ export default {
             let word = this.hasWord();
 
             if (word) {
-                const foundWord = this.word.join("").toLowerCase();
+                // Канон из списка words (с ʼ), не сырой join ячеек
+                const foundWord = word;
 
                 // Получаем последнюю ячейку
                 const lastCell = this.lastCell();
@@ -254,7 +256,10 @@ export default {
                 // После завершения анимации добавляем слово в список
                 setTimeout(() => {
                     this.found.unshift(foundWord);
-                    this.words = this.words.filter(w => w.toLowerCase() !== foundWord);
+                    const foundNorm = normalizeExerciseAnswer(foundWord);
+                    this.words = this.words.filter(
+                        (w) => normalizeExerciseAnswer(w) !== foundNorm
+                    );
 
                     if (this.isEndGame()) {
                         this.launchConfetti();
@@ -268,9 +273,10 @@ export default {
             this.$forceUpdate();
         },
         hasWord() {
-            return this.words.filter(word => {
-                return this.word.join("") === word.toUpperCase();
-            })[0];
+            const selected = normalizeExerciseAnswer(this.word.join(''));
+            return this.words.find(
+                (word) => normalizeExerciseAnswer(word) === selected
+            );
         },
         isEndGame() {
             return this.words.length === 0;

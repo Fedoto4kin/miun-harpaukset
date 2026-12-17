@@ -9,12 +9,29 @@ class SortBucketsExercise(ExerciseSchema):
 
         buckets[].id — stable key; label — UI title.
         items[].text — chip; items[].bucket — correct buckets[].id.
+        Optional layout=menu: restaurant sheet; columns[] = bucket id groups
+        (book two-pane); menuTitle — masthead.
+        Without check, menu confetti when every bucket has ≥1 item and
+        average items/bucket ≥ perBucketAvg (default 3); bank may stay
+        non-empty (e.g. 4 in one section and 2 in another is fine).
         """
         return {
             "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
             "properties": {
                 "title": {"type": "string"},
+                "layout": {"type": "string", "enum": ["menu"]},
+                "menuTitle": {"type": "string"},
+                "perBucketAvg": {"type": "number", "minimum": 1},
+                "columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {"type": "string", "minLength": 1},
+                    },
+                },
                 "buckets": {
                     "type": "array",
                     "minItems": 2,

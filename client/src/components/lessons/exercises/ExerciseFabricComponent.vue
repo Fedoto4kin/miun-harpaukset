@@ -21,6 +21,7 @@ import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.
 import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
 import FindErrorHintExercise from './variants/FindErrorHintExerciseComponent.vue';
 import SortBucketsExercise from './variants/SortBucketsExerciseComponent.vue';
+import CrosswordExercise from './variants/CrosswordExerciseComponent.vue';
 
 export default {
   name: 'ExerciseFactory',
@@ -67,6 +68,8 @@ export default {
           return FindErrorHintExercise;
         case 'SortBuckets':
           return SortBucketsExercise;
+        case 'Crossword':
+          return CrosswordExercise;
         default:
           return null;
       }

@@ -125,6 +125,7 @@
                 :key="index"
                 type="button"
                 class="btn btn-outline-secondary btn-sm pair-button"
+                :disabled="isVariantUsed(variant)"
                 @click="selectVariant(variant)"
             >
                 {{ variant }}
@@ -235,6 +236,7 @@ export default {
         return {
             slotAnswers: [],
             slotResults: [],
+            slotMeta: [],
             blankAnswers: [],
             blankMeta: [],
             blankResults: [],
@@ -248,6 +250,12 @@ export default {
     computed: {
         afterWordHtml() {
             return this.data.afterWord || null;
+        },
+        // Free Ken?-style slots ([*n:-]) keep chips reusable; keyed slots consume chips.
+        slotsConsumeVariants() {
+            return this.slotMeta.some(
+                (meta) => !(meta.correctAnswers.length === 1 && meta.correctAnswers[0] === '-')
+            );
         },
         parsedTable() {
             const counters = { slot: 0, blank: 0 };
@@ -269,28 +277,40 @@ export default {
             return String(exampleString || '').replace(/<\/?[^>]+(>|$)/g, '').length * 0.7;
         },
 
+        isFreeSlotMeta(meta) {
+            return meta.correctAnswers.length === 1 && meta.correctAnswers[0] === '-';
+        },
+
+        isVariantUsed(variant) {
+            if (!this.slotsConsumeVariants) {
+                return false;
+            }
+            return this.slotAnswers.some((ans) => ans === variant);
+        },
+
         initState() {
             const counters = { slot: 0, blank: 0 };
             const blanks = [];
-            let slotCount = 0;
+            const slots = [];
             (this.data.table || []).forEach((row) => {
                 row.forEach((cell) => {
                     parseFragments(cell.content, counters).forEach((fragment) => {
                         if (fragment.type === 'slot') {
-                            slotCount += 1;
+                            slots.push(fragment);
                         } else if (fragment.type === 'blank') {
                             blanks.push(fragment);
                         }
                     });
                 });
             });
-            this.slotAnswers = Array(slotCount).fill('');
-            this.slotResults = Array(slotCount).fill(undefined);
+            this.slotMeta = slots;
+            this.slotAnswers = Array(slots.length).fill('');
+            this.slotResults = Array(slots.length).fill(undefined);
             this.blankMeta = blanks;
             this.blankAnswers = blanks.map((b) => b.prefilledValue || '');
             this.blankResults = blanks.map(() => undefined);
             this.hintForBlank = blanks.map(() => false);
-            this.selectedSlotIndex = slotCount ? 0 : null;
+            this.selectedSlotIndex = slots.length ? 0 : null;
             this.shuffledVariants = this.shuffleArray([...(this.data.variants || [])]);
         },
 
@@ -374,10 +394,13 @@ export default {
             let allCorrect = true;
             let checkedCount = 0;
 
-            // Ken?: any non-empty animal; value not matched to a key
-            this.slotResults = this.slotAnswers.map((_, index) => {
+            // [*n:-] → any non-empty; [*n:ANSWERS] → match key (normalize soft sign)
+            this.slotResults = this.slotAnswers.map((answer, index) => {
                 checkedCount += 1;
-                const ok = this.isSlotFilled(index);
+                const meta = this.slotMeta[index];
+                const ok = this.isFreeSlotMeta(meta)
+                    ? this.isSlotFilled(index)
+                    : answersMatch(answer, meta.correctAnswers);
                 if (!ok) {
                     allCorrect = false;
                 }

@@ -35,6 +35,7 @@ class ExerciseType(Enum):
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
     FIND_ERROR_HINT = ("FindErrorHint", "Find Errors (key hints)")
     SORT_BUCKETS = ("SortBuckets", "Sort into Buckets")
+    CROSSWORD = ("Crossword", "Crossword")
 
     def __init__(self, value, label):
         self._value_ = value
@@ -77,6 +78,7 @@ class Exercise(models.Model):
         """
         from ..exercises import (
             CanvasDrawingExercise,
+            CrosswordExercise,
             FillBlankExercise,
             FillBlankTableExercise,
             FillBlankTableSlotsExercise,
@@ -98,6 +100,7 @@ class Exercise(models.Model):
         # Mapping of exercise types to schema classes
         type_to_schema_class = {
             ExerciseType.CANVAS_DRAWING.value: CanvasDrawingExercise,
+            ExerciseType.CROSSWORD.value: CrosswordExercise,
             ExerciseType.FILL_BLANK.value: FillBlankExercise,
             ExerciseType.FILL_BLANK_TABLE.value: FillBlankTableExercise,
             ExerciseType.FILL_BLANK_TABLE_SLOTS.value: FillBlankTableSlotsExercise,

@@ -1,8 +1,9 @@
 <template>
     <div class="interactive-hint-exercise" :class="rootClass">
         <div v-for="(question, index) in data.questions" :key="index" class="hint-question mb-3">
-            <div class="question-content">
-                <div v-if="isFullLayout" class="hint-lemma-cell">
+            <!-- layout=full: лемма + оверлей-полоса + ключ -->
+            <div v-if="isFullLayout" class="question-content">
+                <div class="hint-lemma-cell">
                     <span class="hint-width-sizer" aria-hidden="true">{{ widestAnswer }}</span>
                     <div class="text-with-hint">
                         <div class="question-text" v-html="question.text"></div>
@@ -15,19 +16,52 @@
                     </div>
                 </div>
 
-                <template v-else>
-                    <div class="text-with-hint position-relative d-inline-flex align-items-center">
-                        <div class="question-text position-relative">
-                            <span v-html="question.text"></span>
-                            <div
-                                v-if="activeHintIndex === index"
-                                class="hint-overlay hint-left"
-                            >
-                                {{ question.answer }}
-                            </div>
+                <button
+                    v-if="question.hint_button !== false"
+                    type="button"
+                    class="btn border-dark flex-shrink-0 hint-key-btn"
+                    :class="activeHintIndex === index ? 'btn-secondary' : 'btn-light'"
+                    title="Jiävi otvietat"
+                    @click="toggleHint(index)"
+                >
+                    <font-awesome-icon :icon="['fas', 'key']" />
+                </button>
+            </div>
+
+            <!-- Ребус/картинка: [img] [🔑] [ответ справа от ключа, без растягивания] -->
+            <div v-else-if="hasRebusImage(question)" class="rebus-hint-block">
+                <div class="question-text" v-html="question.text"></div>
+                <button
+                    v-if="question.hint_button !== false"
+                    type="button"
+                    class="btn border-dark flex-shrink-0 hint-key-btn"
+                    :class="activeHintIndex === index ? 'btn-secondary' : 'btn-light'"
+                    title="Jiävi otvietat"
+                    @click="toggleHint(index)"
+                >
+                    <font-awesome-icon :icon="['fas', 'key']" />
+                </button>
+                <div
+                    v-if="activeHintIndex === index"
+                    class="hint-beside"
+                >
+                    {{ question.answer }}
+                </div>
+            </div>
+
+            <!-- Обычные загадки: оверлей поверх текста -->
+            <div v-else class="question-content">
+                <div class="text-with-hint position-relative d-inline-flex align-items-center">
+                    <div class="question-text position-relative">
+                        <span v-html="question.text"></span>
+                        <div
+                            v-if="activeHintIndex === index"
+                            class="hint-overlay hint-left"
+                        >
+                            {{ question.answer }}
                         </div>
                     </div>
-                </template>
+                </div>
 
                 <button
                     v-if="question.hint_button !== false"
@@ -94,6 +128,9 @@ export default {
         this.removeOutsideClickListener();
     },
     methods: {
+        hasRebusImage(question) {
+            return /<img\b/i.test((question && question.text) || '');
+        },
         toggleHint(index) {
             this.activeHintIndex = this.activeHintIndex === index ? null : index;
         },
@@ -140,11 +177,11 @@ export default {
 }
 
 .question-text :deep(img.rebus-img) {
-    display: inline-block;
+    display: block;
     vertical-align: middle;
     max-height: 4.5rem;
     width: auto;
-    margin-left: 0.35em;
+    margin: 0;
 }
 
 .answer-indicator {
@@ -181,6 +218,42 @@ export default {
     font-size: 1em;
     line-height: 1.6;
     box-sizing: border-box;
+}
+
+/* Ребус: [img] [ключ] [ответ справа, компактно] */
+.rebus-hint-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    width: fit-content;
+}
+
+.rebus-hint-block .question-text {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.rebus-hint-block .hint-key-btn {
+    margin: 0;
+}
+
+.hint-beside {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75em;
+    padding: 0.2em 0.55em;
+    font-size: 1em;
+    line-height: 1.4;
+    color: #856404;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    box-sizing: border-box;
+    white-space: nowrap;
 }
 
 /*
