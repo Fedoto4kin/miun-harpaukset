@@ -20032,5 +20032,30 @@
       "has_answers_check": true,
       "order": null
     }
+  },
+  {
+    "model": "lessons.module",
+    "pk": 341,
+    "fields": {
+      "lesson": 20,
+      "number": 16,
+      "html_content": "<h4 style=\"text-align: center;\"><strong>Miän buabo</strong></h4>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 420px;\">\n<tbody>\n<tr>\n<td><span style=\"font-size:1.12em;\"><span style=\"white-space: nowrap;\">Ongo buabo meilä hyvä!</span><br />\n<span style=\"white-space: nowrap;\">Jogo kežiä häneh ajan.</span><br />\n<span style=\"white-space: nowrap;\">Čiban maiduo šaučen juuva,</span><br />\n<span style=\"white-space: nowrap;\">baban čiba lypšäy äijän.</span><br />\n<br />\n<span style=\"white-space: nowrap;\">Tulen kyläh, vaštuau buabo:</span><br />\n<span style=\"white-space: nowrap;\">– Tulit, valgie čirone!</span><br />\n<span style=\"white-space: nowrap;\">Piädä silittäy i kabuou:</span><br />\n<span style=\"white-space: nowrap;\">– Šyöllä buabon piiruane.</span><br />\n<br />\n<span style=\"white-space: nowrap;\">Šuačen buaboh gostih tulla:</span><br />\n<span style=\"white-space: nowrap;\">– Piirua šyöllä, maiduo juolla!</span><br />\n<span style=\"white-space: nowrap;\">Šuačen kuulla šuarnua baban,</span><br />\n<span style=\"white-space: nowrap;\">laskiečemma, lujah kabuou.</span></span></td>\n</tr>\n<tr>\n<td style=\"text-align: right;\"><span style=\"font-size:1.12em;\"><em>Stanislav Tarasov</em></span></td>\n</tr>\n</tbody>\n</table>",
+      "tags": [
+        9,
+        13,
+        11
+      ]
+    }
+  },
+  {
+    "model": "lessons.lessonspeech",
+    "pk": 275,
+    "fields": {
+      "text": "",
+      "mp3": "lessons/20/4be7eadc-99be-4add-97c4-72b93d753db6.mp3",
+      "content_type": 14,
+      "object_id": 341,
+      "code": "20.13"
+    }
   }
 ]
