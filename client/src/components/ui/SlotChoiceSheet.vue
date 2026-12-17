@@ -21,14 +21,6 @@
         </div>
         <div class="slot-choice-sheet__body">
           <button
-            v-if="clearLabel"
-            type="button"
-            class="btn btn-outline-danger btn-sm slot-choice-sheet__option slot-choice-sheet__clear"
-            @click="clear"
-          >
-            {{ clearLabel }}
-          </button>
-          <button
             v-for="(option, index) in options"
             :key="`${index}-${option}`"
             type="button"
@@ -37,7 +29,16 @@
           >
             {{ option }}
           </button>
-          <p v-if="!options.length && !clearLabel" class="text-muted mb-0 small">—</p>
+          <button
+            v-if="showClear"
+            type="button"
+            class="btn btn-outline-danger btn-sm slot-choice-sheet__option slot-choice-sheet__clear"
+            aria-label="Clear"
+            @click="clear"
+          >
+            <font-awesome-icon :icon="['fas', 'delete-left']" />
+          </button>
+          <p v-if="!options.length && !showClear" class="text-muted mb-0 small">—</p>
         </div>
       </div>
     </div>
@@ -60,10 +61,10 @@ export default {
       type: String,
       default: '',
     },
-    /** When set, show a clear/remove action above the options (mobile filled-slot UX). */
-    clearLabel: {
-      type: String,
-      default: '',
+    /** Show a clear/remove action below the options (mobile filled-slot UX). */
+    showClear: {
+      type: Boolean,
+      default: false,
     },
   },
   emits: ['select', 'clear', 'close'],
@@ -151,7 +152,8 @@ export default {
 }
 
 .slot-choice-sheet__clear {
-  margin-bottom: 0.15rem;
+  margin-top: 0.15rem;
+  text-align: center;
 }
 </style>
 

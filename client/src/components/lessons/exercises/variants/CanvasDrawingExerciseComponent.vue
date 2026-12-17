@@ -19,11 +19,10 @@
         <button
           type="button"
           class="btn btn-outline-secondary btn-sm"
-          title="poista kaikki"
+          aria-label="Clear"
           @click="clearCanvas(index)"
         >
-          <font-awesome-icon :icon="['fas', 'eraser']" class="me-1" />
-          poista
+          <font-awesome-icon :icon="['fas', 'eraser']" />
         </button>
       </div>
     </div>

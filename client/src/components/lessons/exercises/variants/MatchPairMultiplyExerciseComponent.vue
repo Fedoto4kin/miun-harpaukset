@@ -69,7 +69,7 @@
       :show="sheetOpen"
       :options="availablePairs"
       title="Valliče"
-      :clear-label="sheetClearLabel"
+      :show-clear="sheetShowClear"
       @select="onSheetSelect"
       @clear="onSheetClear"
       @close="closeSheet"
@@ -145,11 +145,11 @@ export default {
       // Bank keeps unique labels; hide ones already placed in other slots
       return this.shuffledPairs.filter((pair) => !used.includes(pair) || pair === current);
     },
-    sheetClearLabel() {
-      if (!this.isMobile || this.selectedWordIndex === null) return '';
+    sheetShowClear() {
+      if (!this.isMobile || this.selectedWordIndex === null) return false;
       const q = this.selectedQuestionIndex;
       const i = this.selectedWordIndex;
-      return this.userAnswers[q]?.[i] ? 'Poista' : '';
+      return !!this.userAnswers[q]?.[i];
     },
   },
   mounted() {
