@@ -359,8 +359,27 @@ export default {
     display: none !important;
   }
 
+  .words-container > .d-flex {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .word-button {
+    flex-shrink: 0;
+  }
+
   .pair-slot-container {
     cursor: pointer;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .pair-slot {
+    min-width: 0 !important;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -381,7 +400,9 @@ export default {
 
 .pair-slot-container {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
+  min-width: 0;
 }
 
 .pair-slot {
@@ -391,15 +412,19 @@ export default {
   margin-right: 0.5rem;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .input-group-append {
   z-index: 3;
+  flex-shrink: 0;
 }
 
 .btn-clear {
   z-index: 4;
   position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .divider {
