@@ -73,9 +73,7 @@
               <router-link class="nav-link" to="/books" @click="closeMobileMenu"
                 exact-active-class="active">Literatura</router-link>
             </li>
-          </ul>
 
-          <ul class="navbar-nav">
             <li class="nav-item">
               <router-link class="nav-link" to="/authors" @click="closeMobileMenu"
                 exact-active-class="active">Luadijat</router-link>
