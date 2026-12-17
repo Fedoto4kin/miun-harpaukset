@@ -20,6 +20,7 @@ import MatchPairMultiplyExercise from './variants/MatchPairMultiplyExerciseCompo
 import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.vue';
 import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
 import FindErrorHintExercise from './variants/FindErrorHintExerciseComponent.vue';
+import SortBucketsExercise from './variants/SortBucketsExerciseComponent.vue';
 
 export default {
   name: 'ExerciseFactory',
@@ -64,6 +65,8 @@ export default {
           return CanvasDrawingExercise;
         case 'FindErrorHint':
           return FindErrorHintExercise;
+        case 'SortBuckets':
+          return SortBucketsExercise;
         default:
           return null;
       }

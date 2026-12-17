@@ -78,7 +78,7 @@ Lesson
 
 | Задание в книге / методике | Тип | Частота в L1–14 |
 |---|---|---:|
-| Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 23 |
+| Таблица парадигмы / мн.ч. / падежей с пропусками | **FillBlankTable** | 24+ |
 | Таблица: слоты Ken? + reusable чип-банк + набор форм (ключ только на набор) | **FillBlankTableSlots** | 1 |
 | Предложения / текст с пропусками | **FillBlankText** | 21 |
 | Сопоставить пары (антонимы, перевод, «слово↔слово») | **MatchPair** | 7 |
@@ -93,6 +93,7 @@ Lesson
 | Один признак → несколько голов (или наоборот) | **MatchPairMultiple** | 1 |
 | Филворд | **FillWord** | 1 |
 | Рисование на фоне (циферблаты и т.п.) | **CanvasDrawing** | 1 |
+| Рассортировать слова по корзинам (N→M, переменный счёт) | **SortBuckets** | 1 |
 | Таблица toži/valehuš (✓/✗) без Exercise | **HTML CSS-квиз** (L9.14, L14 #13) | — |
 | Только обсуждение / свободный ответ / устно | HTML-only модуль | — |
 
@@ -102,7 +103,8 @@ Lesson
 2. **Связный текст / нумерованные предложения** → `FillBlankText` (набор) или **`FillTextSlots`** (слоты + банк, вид как MatchPair).
 3. **Одна буква/слог внутри слова, без таблицы** (фонетика L1–2) → `FillBlank` (`[**:…]`, не `[n*:…]`).
 4. **Выбор из готовых вариантов** (в т.ч. ✓/✗) → `FillGapWithChoice` (`[*n:…]`).
-5. Не изобретайте новый тип, пока задачу закрывает существующий. Новый тип — только если UI-поведение принципиально другое (см. §8).
+5. **Слова по категориям / корзинам** (переменное число на группу) → `SortBuckets`, не MatchPair.
+6. Не изобретайте новый тип, пока задачу закрывает существующий. Новый тип — только если UI-поведение принципиально другое (см. §8).
 
 ---
 
@@ -119,7 +121,7 @@ Lesson
 
 | Тип | Поведение |
 |---|---|
-| FillBlankText, FillBlankTable, FillBlankTableSlots, FillGapWithChoice, FillTextSlots | Кнопка проверки через `v-if="hasCheck"` |
+| FillBlankText, FillBlankTable, FillBlankTableSlots, FillGapWithChoice, FillTextSlots, SortBuckets | Кнопка проверки через `v-if="hasCheck"` |
 | FillBlank, SyllableAssembly | Live-проверка на вводе; кнопка не нужна |
 | MatchPair*, SentenceAssembly* | Кнопка проверки всегда (prop почти не гейтит) |
 | InteractiveHint | Ключ по клику (одна строка); проверки нет |
@@ -137,7 +139,7 @@ Lesson
 | Паттерн | Типы | Смысл |
 |---|---|---|
 | `[**:ANSWERS]` | **FillBlank** | Число `*` = ширина поля; ответы через `\|` |
-| `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable**, **FillBlankTableSlots** | `n` = ширина; `{PREFILLED}` опционально (часто «исправь форму») |
+| `[n*:ANSWERS{PREFILLED}]` | **FillBlankText**, **FillBlankTable**, **FillBlankTableSlots** | `n` → ширина `(n+2)em` (см. ниже); `{PREFILLED}` опционально |
 | `[*n:ANSWERS]` | **FillGapWithChoice**, **FillTextSlots**, **FillBlankTableSlots** (слоты) | Звезда **перед** числом; в TableSlots свободные слоты — `[*n:-]` + reusable `variants` |
 | `{TEXT}` | **FillBlankTable**, **FillBlankTableSlots** | Текст в span (не input) |
 | `A\|B\|C` в `answers` | SentenceAssembly* | Разделитель слотов |
@@ -147,10 +149,15 @@ Lesson
 
 - Альтернативные правильные ответы — **`|`**, не `/` (пример: `[**:ie|ua]`, `[*4:lehmiä|poččie|kanua]`).
 - Мягкий знак в ключах и текстах — канон **U+02BC `ʼ`**. При проверке ввода (`FillBlankText` / `FillBlankTable` / `FillBlank` / `SyllableAssembly`) все варианты (`ʼ` `’` `ʹ` `'`) **игнорируются**: `alasʼtʼa` ≈ `alas't'a` ≈ `alasta` (`client/src/utils/exerciseAnswerNormalize.js`). В данных ключей пишите канон `ʼ`.
-- Ширина `n` / число `*`: ориентир на длину ответа (часто 4–7; встречается до 24).
+- **Ширина `[n*:…]` (Text/Table):** на клиенте `width = (n + 2) em` (`FillBlankTable` / `FillBlankText`). **Не** ставить `n` = числу букв ответа — поле раздувается, широкая таблица уезжает в горизонтальный скролл.
+  - Компактный ориентир (парадигмы, ≥4 колонки форм): короткие формы **`4–5`**, `en`/`et`/`ei` + слово **`5–6`**, `emmä`/`että` + слово **`6–7`**. Канон: pk **99**, **107** (L19).
+  - Prefill `{TEXT}` ширину считает сам (`len × 0.7 em`) — отдельно не задавать.
+  - В Text / одиночных пропусках допустимо чуть шире; в широких Table — минимум.
 - `[N*:-]` — пустой пропуск без ключа (~30 в фикстуре).
 
 Семантика `{PREFILLED}` в Text/Table: в поле показывается значение из `{}`, а правильный ответ — то, что до `{…}`. Типичный сценарий «найди ошибку»: `[6*:on{olen}]` (показано `olen`, верно `on`). Обратный порядок в маркере — ошибка автора.
+
+В **FillBlankText** ещё `{value|note}`: `note` — muted italic `(note)` рядом с полем (не в value). Пустой value: `[5*:ongen{|Min loi?}]` — вопрос из скобок книги как пометка (канон pk **109**, L19 #20 / 19.16). То же для `|kieldo`: `[3*:ei ollun{olla|kieldo}]` (pk **102**, L19 #10).
 
 ---
 
@@ -158,9 +165,9 @@ Lesson
 
 Канонические pk — эталоны для копирования при добавлении через Cursor. Полный реестр pk → урок/модуль — в §9.
 
-### 6.1. FillBlankTable (23)
+### 6.1. FillBlankTable (24+)
 
-**Когда:** падежные/числовые таблицы, «ед. ↔ мн.», колонки форм.
+**Когда:** падежные/числовые таблицы, «ед. ↔ мн.», колонки форм, парадигмы глагола (nygyne/endine × +/−).
 
 ```json
 {
@@ -176,11 +183,40 @@ Lesson
 }
 ```
 
-- Канон: **pk=16** (mod 85, L5), **pk=15** (mod 84, L5).
-- `rows` / `cols` должны соответствовать `len(table)` и длине строк (в старых данных `rows` иногда занижен — для новых не повторять).
-- `class` таблицы: строка (`"table-borderless"`) или массив — Vue `:class` принимает оба; в схеме заявлен `string`, в канонах L5 — массив. Для новых предпочитайте **массив** `["table-borderless"]` как в pk 15/16.
-- Ячейка: `{ "content": "…", "class": ["table-info"]? }`.
-- HTML в `content` допустим точечно (`<mark>`, бейджи), но без нужды не усложняйте.
+Парадигма (шапка `colspan`, образцы `{…}`, компактные `n`):
+
+```json
+{
+  "cols": 5,
+  "rows": 8,
+  "class": ["text-center", "table-bordered"],
+  "table": [
+    [
+      {"class": ["fw-bold", "align-middle"], "colspan": 5, "content": "<em>kerätä</em>"}
+    ],
+    [
+      {"class": ["table-active"], "content": ""},
+      {"class": ["table-info", "fw-bold"], "colspan": 2, "content": "nygyne aiga"},
+      {"class": ["table-info", "fw-bold"], "colspan": 2, "content": "endine aiga"}
+    ],
+    [
+      {"class": ["table-warning", "fw-bold"], "content": "mie"},
+      {"content": "{keriän}"},
+      {"content": "[5*:en keriä]"},
+      {"content": "[4*:keräin]"},
+      {"content": "[6*:en kerännyn]"}
+    ]
+  ]
+}
+```
+
+- Канон (простая таблица): **pk=16** (mod 85, L5), **pk=15** (mod 84, L5).
+- Канон (парадигма глагола, широкая): **pk=107** (mod 319, L19 #18 / 19.14); также pk **98**/**99** (L19 imperfekta).
+- `rows` / `cols` = логическая ширина (с учётом `colspan`); `cols` у парадигмы = лицо + число колонок форм.
+- `class` таблицы: для новых — **массив** `["text-center", "table-bordered"]` / `["table-borderless"]`.
+- Ячейка: `{ "content", "class"?, "colspan"?, "rowspan"? }`. Шапка времени/леммы — `colspan` + `table-info`; лица — `table-warning`.
+- Образцы из книги — `{форма}` (read-only span); пустые — `[n*:ключ]` с **компактным** `n` (§5: клиент делает `n+2` em). Не копировать длину строки в `n`.
+- HTML в `content` допустим точечно (`<em>`, `<mark>`), без нужды не усложняйте.
 
 ### 6.1a. FillBlankTableSlots (1)
 
@@ -473,6 +509,29 @@ Lesson
 - Канон: **pk=59** (mod 205, L12 #8), `has_answers_check=false`, тег `write`.
 - Каждый item — canvas с фоном `image` и подписью `caption`; карандаш + очистка холста; проверки нет.
 
+### 6.14. SortBuckets (1)
+
+```json
+{
+  "buckets": [
+    {"id": "kalat", "label": "Kalat"},
+    {"id": "gribat", "label": "Gribat / šienet"},
+    {"id": "marjat", "label": "Marjat"}
+  ],
+  "items": [
+    {"text": "ahven", "bucket": "kalat"},
+    {"text": "lisička", "bucket": "gribat"},
+    {"text": "mussikka", "bucket": "marjat"}
+  ],
+  "afterWord": "<p>…</p>"
+}
+```
+
+- Канон: **pk=106** (mod 318, L19 #16 / задание к 19.12).
+- Чипы из банка кликом выбираются → клик по корзине кладёт; клик по чипу в корзине возвращает в банк.
+- В каждой корзине **переменное** число слов (не N слотов × 1 слово).
+- Не путать с **MatchPair** (1↔1, дублирует ярлыки корзин в банке).
+
 ---
 
 ## 7. Workflow: добавить задание через Cursor
@@ -507,6 +566,7 @@ Lesson
 - [ ] `has_answers_check` согласован с наличием ключа и ожиданием тега `key`
 - [ ] Мягкий знак `ʼ` (U+02BC)
 - [ ] Для Table: `rows`/`cols` = реальные размеры; без рассинхрона
+- [ ] Для Table/Text `[n*:…]`: компактный `n` (не = числу букв; учтён `n+2` em); широкие парадигмы — как pk 99/107
 - [ ] Для SentenceAssembly*: все валидные предложения в `answers`
 - [ ] Для MatchPairSentenceSlot: формат pk=31 (`variants` + `sentence`), не fill_default
 - [ ] При ≥2 Exercise на модуле — явный `order`
@@ -624,6 +684,7 @@ pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2
 1. **MatchPairSentenceSlot**: схема/`fill_default` = MatchPair (`word`), реальные данные и Vue = `variants` + `sentence`. Авторский источник истины — pk=31 + компонент.
 2. **FillBlankTable `class`**: схема `string`, в фикстуре часто `list` (и пустой `[]`). Vue принимает оба.
 3. **`rows` ≠ `len(table)`** у части старых Table (pk 21, 28, 45, 48, 49, 57) — для новых выравнивать.
+3a. **Ширина `[n*:…]` = числу букв** — частая ошибка автора: клиент рисует `(n+2)em`, таблица разъезжается. Новые — по §5 / pk 99·107.
 4. **Нет runtime validate** в admin — опечатка в маркере всплывёт только в UI.
 5. **HTML внутри JSON** (`afterWord`, ячейки, `<b>` в words) — допустимо точечно; не превращать Exercise в второй CKEditor.
 6. **CSS-квиз в HTML** (не Exercise): L9.14 и L14 #13 (toži/valehuš) — см. HTML-гайд §4.11. Не плодить третий вариант без нужды.
@@ -637,7 +698,8 @@ pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2
 ```
 Внутри слова, буквы/дифтонги     → FillBlank          [**:ie|ua]
 Предложение / текст              → FillBlankText      [6*:on] или [6*:on{olen}]
-Ячейка таблицы                   → FillBlankTable     [7*:vanha kana]  /  {span}
+Ячейка таблицы                   → FillBlankTable     [n*:…] компактно (n+2 em!) / {span}
+Парадигма nygyne/endine          → FillBlankTable     colspan + pk 107; n=4…7, не len(ответ)
 Таблица: слоты + набор + чипы    → FillBlankTableSlots [*8:-] + [6*:muašša{mua}] + variants
 Тест с вариантами                → FillGapWithChoice  [*4:Kozlovalla]
 Сплошной текст + слоты + банк    → FillTextSlots      [*6:tuuli] + variants
@@ -649,5 +711,6 @@ pk **24** в фикстуре отсутствует. У pk **39**/**40** (L9 #2
 Филворд                          → FillWord
 Загадка с подсказкой             → InteractiveHint
 Рисование на картинке-фоне       → CanvasDrawing
+Слова → корзины (N→M)            → SortBuckets
 Устно / свободно                 → только HTML модуля
 ```

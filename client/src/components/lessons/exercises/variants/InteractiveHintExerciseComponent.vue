@@ -5,7 +5,7 @@
                 <div v-if="isFullLayout" class="hint-lemma-cell">
                     <span class="hint-width-sizer" aria-hidden="true">{{ widestAnswer }}</span>
                     <div class="text-with-hint">
-                        <div class="question-text">{{ question.text }}</div>
+                        <div class="question-text" v-html="question.text"></div>
                     </div>
                     <div
                         v-if="activeHintIndex === index"
@@ -18,7 +18,7 @@
                 <template v-else>
                     <div class="text-with-hint position-relative d-inline-flex align-items-center">
                         <div class="question-text position-relative">
-                            {{ question.text }}
+                            <span v-html="question.text"></span>
                             <div
                                 v-if="activeHintIndex === index"
                                 class="hint-overlay hint-left"
@@ -137,6 +137,14 @@ export default {
     line-height: 1.6;
     max-width: 100%;
     white-space: pre-wrap;
+}
+
+.question-text :deep(img.rebus-img) {
+    display: inline-block;
+    vertical-align: middle;
+    max-height: 4.5rem;
+    width: auto;
+    margin-left: 0.35em;
 }
 
 .answer-indicator {

@@ -9,7 +9,8 @@
     padding: 0 0.3em;
     font-size: 0.9em;
     color: #856404;
-    z-index: 10;
+    /* Выше ✓/✗ во всех упражнениях (!important — scoped z-index в вариантах часто ниже) */
+    z-index: 20 !important;
     text-align: center;
     pointer-events: none;
     white-space: nowrap;
@@ -18,6 +19,11 @@
     height: calc(100% - 2px);
     line-height: 1.5;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Знаки проверки всегда ниже подсказки */
+.result-icon {
+    z-index: 5 !important;
 }
 
 .input-wrapper {

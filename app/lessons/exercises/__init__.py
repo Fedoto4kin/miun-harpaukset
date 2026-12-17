@@ -15,6 +15,7 @@ from .match_pair_multiple_exercise import MatchPairMultipleExercise
 from .match_pair_slots_exercise import MatchPairSlotsExercise
 from .sentence_assembly_prefilled_exercise import SentenceAssemblyPrefilledExercise
 from .sentence_assembly_simple_exercise import SentenceAssemblySimpleExercise
+from .sort_buckets_exercise import SortBucketsExercise
 from .syllable_assembly_exercise import SyllableAssemblyExercise
 
 __all__ = [
@@ -34,5 +35,6 @@ __all__ = [
     "MatchPairSlotsExercise",
     "SentenceAssemblyPrefilledExercise",
     "SentenceAssemblySimpleExercise",
+    "SortBucketsExercise",
     "SyllableAssemblyExercise",
 ]

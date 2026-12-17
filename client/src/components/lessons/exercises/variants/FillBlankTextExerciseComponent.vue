@@ -51,26 +51,41 @@
             <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
           </template>
           <template v-else>
-            <input v-model="userAnswers[textIndex][sentenceIndex][partIndex]"
-              :ref="'inputField' + textIndex + '-' + sentenceIndex + '-' + partIndex" :style="{
-                ...inlineBlankStyle(sentence, part),
-                color: results[textIndex][sentenceIndex][partIndex] === undefined ? 'black' : results[textIndex][sentenceIndex][partIndex] ? 'green' : 'red'
-              }" class="form-control input-field" @input="handleInputChange"
-              @focus="handleFocus(textIndex, sentenceIndex, partIndex)"
-              @blur="handleBlur(textIndex, sentenceIndex, partIndex)" />
-            <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
+            <span
+              class="blank-field"
+              :class="{ 'blank-field--with-note': part.prefillNote }"
+              :style="inlineBlankStyle(sentence, part)"
+            >
+              <input v-model="userAnswers[textIndex][sentenceIndex][partIndex]"
+                :ref="'inputField' + textIndex + '-' + sentenceIndex + '-' + partIndex" :style="{
+                  color: results[textIndex][sentenceIndex][partIndex] === undefined ? 'black' : results[textIndex][sentenceIndex][partIndex] ? 'green' : 'red'
+                }" class="form-control input-field" @input="handleInputChange"
+                @focus="handleFocus(textIndex, sentenceIndex, partIndex)"
+                @blur="handleBlur(textIndex, sentenceIndex, partIndex)" />
 
-            <!-- Подсказка поверх поля ввода -->
-            <div v-if="isShowHints && hintForField[textIndex]?.[sentenceIndex]?.[partIndex]" class="hint-overlay"
-              :style="inlineBlankStyle(sentence, part)">
-              {{ part.correctAnswers.join(', ') }}
-            </div>
+              <!-- Подсказка ровно по боксу input (не по всей part) -->
+              <div
+                v-if="isShowHints && hintForField[textIndex]?.[sentenceIndex]?.[partIndex]"
+                class="hint-overlay"
+              >
+                {{ part.correctAnswers.join(', ') }}
+              </div>
 
-            <span v-if="results[textIndex][sentenceIndex][partIndex] !== undefined" class="position-absolute result-icon">
-              <font-awesome-icon
-                :icon="results[textIndex][sentenceIndex][partIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
-                :class="results[textIndex][sentenceIndex][partIndex] ? 'text-success' : 'text-danger'" />
+              <span
+                v-if="results[textIndex][sentenceIndex][partIndex] !== undefined"
+                class="result-icon"
+                :class="part.prefillNote ? 'result-icon--before-note' : 'position-absolute'"
+              >
+                <font-awesome-icon
+                  :icon="results[textIndex][sentenceIndex][partIndex] ? ['fas', 'check'] : ['fas', 'xmark']"
+                  :class="results[textIndex][sentenceIndex][partIndex] ? 'text-success' : 'text-danger'" />
+              </span>
+              <span
+                v-if="part.prefillNote"
+                class="blank-prefill-note text-muted"
+              ><em>({{ part.prefillNote }})</em></span>
             </span>
+            <span v-if="part.trailing" class="blank-trailing">{{ part.trailing }}</span>
           </template>
         </div>
       </div>
@@ -92,7 +107,6 @@
       </div>
     </div>
     <div v-if="parsedAterWord" class="afterwords-section">
-      <hr />
       <div v-html="parsedAterWord"></div>
     </div>
 
@@ -225,7 +239,12 @@ export default {
     },
     inlineBlankStyle(sentence, part) {
       if (this.isPairSentence(sentence)) return {};
-      return { width: `${part.placeholderLength * 0.6}em` };
+      let units = part.placeholderLength;
+      if (part.prefillNote) {
+        // место под « (note)» внутри того же бокса
+        units += String(part.prefillNote).length + 3;
+      }
+      return { width: `${units * 0.6}em` };
     },
     parseText(textArray) {
       const regex = /\[(\d+)\*:([^\]{]+)({[^}]+})?\]/g;
@@ -242,12 +261,21 @@ export default {
           }
           const prefilledRaw = match[3] ? match[3].slice(1, -1) : '';
           const isExample = prefilledRaw === 'ex';
+          // {prefill|note} — note рисуется muted italic в боксе поля, в value не входит
+          let prefilledValue = isExample ? '' : prefilledRaw;
+          let prefillNote = '';
+          if (!isExample && prefilledRaw.includes('|')) {
+            const pipe = prefilledRaw.indexOf('|');
+            prefilledValue = prefilledRaw.slice(0, pipe);
+            prefillNote = prefilledRaw.slice(pipe + 1);
+          }
           parts.push({
             type: 'blank',
             id: match[1],
             placeholderLength: Number(match[1]) + 2,
             correctAnswers: match[2].split('|'),
-            prefilledValue: isExample ? '' : prefilledRaw,
+            prefilledValue,
+            prefillNote,
             isExample,
             trailing: '',
           });
@@ -474,11 +502,16 @@ export default {
   max-width: 100%;
 }
 
-.sentence-row--inline .input-field {
-  display: inline-block;
-  width: auto;
-  min-width: 40px;
+.sentence-row--inline .blank-field {
   margin: 0 0.15em 0 0.2em;
+  min-width: 40px;
+}
+
+.sentence-row--inline .input-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
 .blank-trailing {
@@ -507,10 +540,48 @@ export default {
   min-width: 0;
 }
 
+.sentence-row--pair .blank-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
 .sentence-row--pair .input-field {
   display: block;
   width: 100%;
   min-width: 0;
+}
+
+.blank-field {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+
+.blank-field--with-note {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  border-bottom: 1px solid #ccc;
+  padding: 0.15rem 0.35rem;
+  box-sizing: border-box;
+}
+
+.blank-field--with-note .input-field {
+  border-bottom: none;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 2.5em;
+  text-align: center;
+}
+
+.blank-prefill-note {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.5;
+  font-size: 1em;
 }
 
 .input-field {
@@ -520,6 +591,7 @@ export default {
   box-shadow: none;
   padding: 0.15rem 0.35rem;
   font-size: 1em;
+  line-height: 1.5;
   position: relative;
   z-index: 1;
   text-align: center;
@@ -532,8 +604,15 @@ export default {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  z-index: 2;
-  font-size: 0.85em;
+  /* z-index: глобально в hint-styles.css (выше ✓/✗) */
+  box-sizing: border-box;
+  padding: 0.15rem 0.35rem;
+  font-size: 1em;
+  line-height: 1.5;
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-align: center;
   color: #6c757d;
 }
 
@@ -541,7 +620,18 @@ export default {
   top: 50%;
   transform: translateY(-50%);
   right: 0.1em;
-  z-index: 3;
+  /* z-index: глобально в hint-styles.css */
+}
+
+/* С (kieldo): ✓/✗ сразу после ввода, до пометки */
+.result-icon--before-note {
+  position: static;
+  top: auto;
+  right: auto;
+  transform: none;
+  flex: 0 0 auto;
+  line-height: 1;
+  margin: 0 0.05em;
 }
 
 /* Парные строки на мобилке: вопрос → слова → ответ в одной карточке */

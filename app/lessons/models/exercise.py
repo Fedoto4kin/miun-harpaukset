@@ -34,6 +34,7 @@ class ExerciseType(Enum):
     FILL_WORD = ("FillWord", "Fillword Game")
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
     FIND_ERROR_HINT = ("FindErrorHint", "Find Errors (key hints)")
+    SORT_BUCKETS = ("SortBuckets", "Sort into Buckets")
 
     def __init__(self, value, label):
         self._value_ = value
@@ -90,6 +91,7 @@ class Exercise(models.Model):
             MatchPairSlotsExercise,
             SentenceAssemblyPrefilledExercise,
             SentenceAssemblySimpleExercise,
+            SortBucketsExercise,
             SyllableAssemblyExercise,
         )
 
@@ -110,6 +112,7 @@ class Exercise(models.Model):
             ExerciseType.MATCH_PAIR_SLOTS.value: MatchPairSlotsExercise,
             ExerciseType.SENTENCE_ASSEMBLY_WITH_PREFILL.value: SentenceAssemblyPrefilledExercise,
             ExerciseType.SENTENCE_ASSEMBLY.value: SentenceAssemblySimpleExercise,
+            ExerciseType.SORT_BUCKETS.value: SortBucketsExercise,
             ExerciseType.SYLLABLE_ASSEMBLY.value: SyllableAssemblyExercise,
         }
 

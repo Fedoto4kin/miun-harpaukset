@@ -126,9 +126,12 @@ API в основном **read-only**. Запись — через Django Admin.
 | FillTextSlots | FillTextSlotsExercise | FillTextSlotsExerciseComponent |
 | FillWord | FillWordExercise | FillWordExerciseComponent |
 | CanvasDrawing | CanvasDrawingExercise | CanvasDrawingExerciseComponent |
+| FindErrorHint | FindErrorHintExercise | FindErrorHintExerciseComponent |
+| SortBuckets | SortBucketsExercise | SortBucketsExerciseComponent |
 
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
 Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.
+Ширина `[n*:…]` в Table/Text: клиент `(n+2)em` — не ставить `n` = len(ответ); широкие парадигмы — pk **99** / **107**.
 Заполнение модуля по книге (цикл пересказ → ok → заливка → **сверка с PDF/Avuamet/словарём**) — `docs/LESSON_FILL_FROM_BOOK.md` §4b, правило `.cursor/rules/lesson-fill-from-book.mdc`. Агентный ввод орфографии ненадёжен; без отчёта «сверка: ок» модуль не считается залитым.
 
 ## 6. Frontend-маршруты

@@ -21,7 +21,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 
 | Жест | Тип |
 |---|---|
-| Таблица с пропусками | `FillBlankTable` (23) |
+| Таблица с пропусками | `FillBlankTable` (парадигмы → pk 107) |
 | Текст/предложения с пропусками | `FillBlankText` (21) |
 | Пары A↔B | `MatchPair` (7) |
 | Буквы в слове (фонетика) | `FillBlank` (3) |
@@ -34,9 +34,10 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Один word → несколько pair | `MatchPairMultiple` |
 | Филворд | `FillWord` |
 | Рисование на фоне | `CanvasDrawing` |
+| Слова → корзины (N→M) | `SortBuckets` |
 | Таблица toži/valehuš | HTML CSS-квиз (L9.14 / L14 #13), не новый тип |
 
-Каноны: Table 15–16; Text 6 / `newLine`+`{ex}` **66**; MatchPair 54/39+40 (`order`); FillTextSlots **65**; InteractiveHint 38/69; два Text на модуле **67/68** + `order`.
+Каноны: Table 15–16; парадигма Table **107** / L19 imperf. **98–99**; Text 6 / `newLine`+`{ex}` **66**; MatchPair 54/39+40 (`order`); FillTextSlots **65**; SortBuckets **106**; InteractiveHint 38/69; два Text на модуле **67/68** + `order`.
 
 ## Маркеры (не смешивать)
 
@@ -47,6 +48,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 - Свободный пропуск без ключа: `[N*:-]` + `has_answers_check=false`
 - Мягкий знак в данных: **U+02BC `ʼ`** (typed-check игнорирует `ʼ’ʹ'`); альтернативы только `|`, не `/`
 - `title` у Text/MatchPair/FillTextSlots — body-шрифт (`.exercise-title`), не `h1`–`h5`
+- **Ширина `[n*:…]`:** клиент → `(n+2)em`. **Не** `n` = числу букв. Широкие Table/парадигмы: короткое `4–5`, `en/et/ei …` `5–6`, `emmä/että …` `6–7` (канон pk **99**, **107**). Prefill `{TEXT}` — авто `len×0.7em`.
 
 ## Инварианты при правке/добавлении
 

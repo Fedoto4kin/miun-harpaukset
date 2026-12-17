@@ -58,6 +58,8 @@ export default {
 
 .exercise-container {
   width: 97%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2rem;

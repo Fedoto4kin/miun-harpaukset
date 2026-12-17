@@ -81,6 +81,8 @@
       @select="onSheetSelect"
       @close="closeSheet"
     />
+
+    <div v-if="data.afterWord" class="afterwords-section mt-3" v-html="data.afterWord"></div>
   </div>
 </template>
 

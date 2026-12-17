@@ -521,6 +521,12 @@ export default {
     min-width: 800px;
 }
 
+/* Opt-in: content-sized table (cancels default min-width: 800px). */
+.fill-blank-table-exercise table.table-fit {
+    min-width: 0;
+    width: auto;
+}
+
 .fill-blank-table-exercise.multi-tables table {
     min-width: 0;
     max-width: 480px;

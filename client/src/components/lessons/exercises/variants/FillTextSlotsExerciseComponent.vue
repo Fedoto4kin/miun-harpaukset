@@ -2,7 +2,7 @@
   <div class="fill-text-slots-exercise">
     <div class="slots-workarea">
       <div class="passage-col">
-        <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
+        <div v-if="data.title" class="exercise-title mb-3" v-html="data.title"></div>
         <div class="passage question-text">
           <template v-for="(part, partIndex) in textParts" :key="partIndex">
             <span v-if="!part.isGap" v-html="part.text"></span>
