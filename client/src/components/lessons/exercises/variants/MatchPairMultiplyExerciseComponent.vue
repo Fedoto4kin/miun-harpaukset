@@ -137,13 +137,9 @@ export default {
       return { width: em, minWidth: em };
     },
     availablePairs() {
-      const used = this.userAnswers.flat().filter(Boolean);
-      const current =
-        this.selectedWordIndex !== null
-          ? this.userAnswers[this.selectedQuestionIndex]?.[this.selectedWordIndex]
-          : '';
-      // Bank keeps unique labels; hide ones already placed in other slots
-      return this.shuffledPairs.filter((pair) => !used.includes(pair) || pair === current);
+      // Unique labels stay reusable: one pair (e.g. nenä/tukka) may fit several words.
+      // Desktop bank never removes them; mobile sheet must match that.
+      return this.shuffledPairs;
     },
     sheetShowClear() {
       if (!this.isMobile || this.selectedWordIndex === null) return false;
@@ -212,11 +208,7 @@ export default {
     },
     selectPair(index) {
       if (this.selectedWordIndex !== null) {
-        const currentPair = this.userAnswers[this.selectedQuestionIndex][this.selectedWordIndex];
-        if (currentPair) {
-          this.shuffledPairs.push(currentPair);
-        }
-
+        // Bank is unique+reusable — do not push/splice labels on place/replace.
         this.userAnswers[this.selectedQuestionIndex][this.selectedWordIndex] = this.shuffledPairs[index];
 
         let nextEmptySlotIndex = null;
