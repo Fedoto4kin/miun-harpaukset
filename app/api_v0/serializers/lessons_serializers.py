@@ -3,8 +3,15 @@ from rest_framework import serializers
 from lessons.models import Exercise, GrammarComment, Lesson, Module, Tag
 
 
+def _speech_media_url(speech):
+    """Relative /media/… URL so the SPA host (dev proxy / nginx) can serve audio."""
+    if not speech or not speech.mp3:
+        return None
+    return speech.mp3.url
+
+
 class LessonSerializer(serializers.ModelSerializer):
-    speech = serializers.FileField(source="speech.media", read_only=True)
+    speech = serializers.SerializerMethodField()
 
     class Meta:
         model = Lesson
@@ -18,6 +25,9 @@ class LessonSerializer(serializers.ModelSerializer):
             "slogan",
             "speech",
         ]
+
+    def get_speech(self, obj):
+        return _speech_media_url(obj.speech)
 
 
 class TagSerializer(serializers.ModelSerializer):
@@ -41,7 +51,7 @@ class GrammarCommentSerializer(serializers.ModelSerializer):
 
 class ModuleSerializer(serializers.ModelSerializer):
     tags = TagSerializer(many=True, read_only=True)
-    speech = serializers.FileField(source="speech.media", read_only=True, use_url=True)
+    speech = serializers.SerializerMethodField()
     exercises = ExerciseSerializer(many=True, read_only=True)
     grammar_comment = GrammarCommentSerializer(read_only=True)
 
@@ -57,3 +67,6 @@ class ModuleSerializer(serializers.ModelSerializer):
             "exercises",
             "grammar_comment",
         ]
+
+    def get_speech(self, obj):
+        return _speech_media_url(obj.speech)

@@ -59,6 +59,7 @@ class CrosswordExercise(ExerciseSchema):
                             },
                             "answer": {"type": "string", "minLength": 1},
                             "clue": {"oneOf": [clue_image, clue_text]},
+                            "prefilled": {"type": "boolean"},
                         },
                         "required": [
                             "id",

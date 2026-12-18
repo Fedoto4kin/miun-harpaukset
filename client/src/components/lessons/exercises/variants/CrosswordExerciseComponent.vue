@@ -233,7 +233,13 @@ export default {
       return (this.data && this.data.entries) || [];
     },
     sortedEntries() {
-      return this.entries.slice().sort((a, b) => a.id - b.id || a.direction.localeCompare(b.direction));
+      return this.entries
+        .filter((e) => !e.prefilled)
+        .slice()
+        .sort((a, b) => a.id - b.id || a.direction.localeCompare(b.direction));
+    },
+    playableEntries() {
+      return this.entries.filter((e) => !e.prefilled);
     },
     startsMap() {
       // "r:c" -> entries that start there
@@ -335,7 +341,7 @@ export default {
           const ch = row[c] || '#';
           const block = ch === '#';
           const startKey = `${r}:${c}`;
-          const starts = this.startsMap[startKey] || [];
+          const starts = (this.startsMap[startKey] || []).filter((e) => !e.prefilled);
           const numbers = [...new Set(starts.map((e) => e.id))].sort((a, b) => a - b);
           cells.push({
             key: startKey,
@@ -379,10 +385,19 @@ export default {
       };
     },
     allSolved() {
+      const playable = this.playableEntries;
       return (
-        this.entries.length > 0
-        && this.entries.every((e) => this.solved[this.entryKey(e)])
+        playable.length > 0
+        && playable.every((e) => this.solved[this.entryKey(e)])
       );
+    },
+    prefilledCells() {
+      const set = new Set();
+      this.entries.forEach((e) => {
+        if (!e.prefilled) return;
+        this.cellsForEntry(e).forEach((c) => set.add(`${c.row}:${c.col}`));
+      });
+      return set;
     },
   },
   watch: {
@@ -416,6 +431,7 @@ export default {
     } else if (this.mediaQuery.addListener) {
       this.mediaQuery.addListener(this.onMobileChange);
     }
+    this.applyPrefills();
     this.$nextTick(() => {
       this.setupResizeObserver();
       this.updateCellSize();
@@ -577,9 +593,11 @@ export default {
     letterClass(cell) {
       const status = this.cellCheckStatus(cell);
       const conflict = this.conflictCells.has(cell.key);
+      const given = this.prefilledCells.has(cell.key);
       return {
-        'text-success': status === 'ok' && !conflict,
+        'text-success': status === 'ok' && !conflict && !given,
         'text-danger': status === 'bad' || conflict,
+        'xw-letter-given': given,
       };
     },
     cellClass(cell) {
@@ -588,14 +606,16 @@ export default {
       const active = this.activeCells.has(ck);
       const status = this.cellCheckStatus(cell);
       const conflict = this.conflictCells.has(ck);
+      const given = this.prefilledCells.has(ck);
       return {
         'xw-white': true,
         'xw-start': cell.isStart && status !== 'empty',
         'xw-active': active && !status && !conflict,
         'xw-filled': !!this.cellLetters[ck],
+        'xw-given': given,
         'xw-edge-right': cell.edgeRight,
         'xw-edge-bottom': cell.edgeBottom,
-        'bg-danger-subtle': status === 'empty' || conflict,
+        'bg-danger-subtle': (status === 'empty' || conflict) && !given,
       };
     },
     setStartRef(cell) {
@@ -614,6 +634,19 @@ export default {
       this.showCheck = false;
       this.editBackup = null;
       this.startEls = {};
+      this.applyPrefills();
+    },
+    applyPrefills() {
+      const filled = { ...this.filled };
+      const solved = { ...this.solved };
+      this.entries.forEach((e) => {
+        if (!e.prefilled) return;
+        const key = this.entryKey(e);
+        filled[key] = e.answer;
+        solved[key] = true;
+      });
+      this.filled = filled;
+      this.solved = solved;
     },
     onGridClick(ev) {
       const cellEl = ev.target.closest('.xw-cell');
@@ -623,7 +656,7 @@ export default {
       }
       const row = Number(cellEl.dataset.row);
       const col = Number(cellEl.dataset.col);
-      const starts = this.startsMap[`${row}:${col}`] || [];
+      const starts = (this.startsMap[`${row}:${col}`] || []).filter((e) => !e.prefilled);
       if (!starts.length) {
         this.closeActive();
         return;
@@ -661,6 +694,7 @@ export default {
       this.results = {};
     },
     activateEntry(entry, startEl) {
+      if (!entry || entry.prefilled) return;
       this.directionChooser = null;
       this.clearCheck();
       const same = this.activeEntry
@@ -841,6 +875,12 @@ export default {
       let allOk = true;
       this.entries.forEach((e) => {
         const key = this.entryKey(e);
+        if (e.prefilled) {
+          this.filled[key] = e.answer;
+          this.solved[key] = true;
+          results[key] = true;
+          return;
+        }
         const val = this.filled[key] || '';
         const ok = answersMatch(val, [e.answer]);
         results[key] = ok;
@@ -962,6 +1002,15 @@ export default {
 
 .xw-filled .xw-letter {
   color: #212529;
+}
+
+.xw-given {
+  background: #f1f3f5;
+}
+
+.xw-letter-given {
+  color: #6c757d !important;
+  font-weight: 700;
 }
 
 .xw-letter.text-success,
