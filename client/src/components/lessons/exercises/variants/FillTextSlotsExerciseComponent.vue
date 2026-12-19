@@ -20,13 +20,13 @@
                   :class="{ 'slot-active': selectedGapIndex === part.gapIndex }"
                   :style="{ color: slotColor(part.gapIndex) }"
                 >
-                  {{ gapAnswers[part.gapIndex] || '\u00a0' }}
+                  {{ displayGapAnswer(part.gapIndex) }}
                 </span>
                 <div
                   v-if="isShowHints && hintForField[part.gapIndex]"
                   class="hint-overlay"
                 >
-                  {{ correctAnswers[part.gapIndex].join(' / ') }}
+                  {{ displayCorrectAnswers(part.gapIndex) }}
                 </div>
               </span>
               <button
@@ -144,6 +144,9 @@ export default {
     afterWordHtml() {
       return this.data.afterWord || null;
     },
+    reuseVariants() {
+      return !!this.data.reuseVariants;
+    },
     textParts() {
       const parts = this.data.text.split(GAP_SPLIT_RE).filter(Boolean);
       let gapIndex = 0;
@@ -214,6 +217,38 @@ export default {
       if (this.results[gapIndex] === undefined) return 'black';
       return this.results[gapIndex] ? 'green' : 'red';
     },
+    stripHtml(html) {
+      return String(html || '').replace(/<[^>]+>/g, '');
+    },
+    isSentenceStartGap(gapIndex) {
+      let before = '';
+      for (const part of this.textParts) {
+        if (part.isGap && part.gapIndex === gapIndex) break;
+        if (part.isGap) {
+          before += this.gapAnswers[part.gapIndex] || 'x';
+        } else {
+          before += this.stripHtml(part.text);
+        }
+      }
+      const trimmed = before.replace(/\s+$/u, '');
+      if (!trimmed) return true;
+      return /[.!?]["»”']?$/u.test(trimmed);
+    },
+    formatSlotWord(gapIndex, word) {
+      if (!word) return word;
+      if (!this.isSentenceStartGap(gapIndex)) return word;
+      return word.charAt(0).toLocaleUpperCase() + word.slice(1);
+    },
+    displayGapAnswer(gapIndex) {
+      const raw = this.gapAnswers[gapIndex];
+      if (!raw) return '\u00a0';
+      return this.formatSlotWord(gapIndex, raw);
+    },
+    displayCorrectAnswers(gapIndex) {
+      return this.correctAnswers[gapIndex]
+        .map((answer) => this.formatSlotWord(gapIndex, answer))
+        .join(' / ');
+    },
     selectGap(gapIndex) {
       this.selectedGapIndex = gapIndex;
       this.resetResults();
@@ -227,6 +262,7 @@ export default {
       this.resetResults();
     },
     isVariantUsed(variant) {
+      if (this.reuseVariants) return false;
       const idx = this.gapAnswers.indexOf(variant);
       return idx !== -1 && idx !== this.selectedGapIndex;
     },

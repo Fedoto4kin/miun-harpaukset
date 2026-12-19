@@ -9,6 +9,8 @@ class FillTextSlotsExercise(ExerciseSchema):
 
         Marker in text: [*n:ANSWERS] — n ≈ slot width, ANSWERS separated by '|'.
         Optional afterWord — HTML between the passage and the bank (e.g. source line).
+        Optional reuseVariants — chips stay in the bank so the same word can fill
+        several slots (default: one-shot consume).
         """
         return {
             "$schema": "http://json-schema.org/draft-07/schema#",
@@ -28,6 +30,13 @@ class FillTextSlotsExercise(ExerciseSchema):
                     "minItems": 1,
                 },
                 "afterWord": {"type": "string"},
+                "reuseVariants": {
+                    "type": "boolean",
+                    "description": (
+                        "If true, chips stay in the bank and the same word "
+                        "may fill several slots. Default false: one-shot consume."
+                    ),
+                },
             },
             "required": ["text", "variants"],
             "additionalProperties": False,
