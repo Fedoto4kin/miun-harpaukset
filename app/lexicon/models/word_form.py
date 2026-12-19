@@ -58,6 +58,23 @@ class WordFormQuerySet(models.QuerySet):
             qs = qs.exclude(form_clean__contains=" ")
         return qs
 
+    def for_paradigm(self):
+        """Слоты таблицы парадигмы: без search-only dim/poss/comp/q."""
+        return (
+            self.exclude(
+                grammar_form__category__in=(
+                    GrammarForm.Category.DIMINUTIVE,
+                    GrammarForm.Category.POSSESSIVE,
+                    GrammarForm.Category.COMPARATIVE,
+                    GrammarForm.Category.INTERROGATIVE,
+                )
+            )
+            .exclude(grammar_form__code__startswith="dim_")
+            .exclude(grammar_form__code__startswith="poss_")
+            .exclude(grammar_form__code__startswith="comp")
+            .exclude(grammar_form__code__startswith="q_")
+        )
+
 
 class WordForm(models.Model):
     """Сгенерированная словоформа леммы."""

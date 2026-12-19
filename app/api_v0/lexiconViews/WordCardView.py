@@ -18,7 +18,7 @@ class WordCardView(APIView):
                 Word.objects.select_related("pos", "speech")
                 .annotate(
                     has_paradigm_flag=Exists(
-                        WordForm.objects.filter(word_id=OuterRef("pk"))
+                        WordForm.objects.for_paradigm().filter(word_id=OuterRef("pk"))
                     )
                 )
                 .get(pk=word_id)

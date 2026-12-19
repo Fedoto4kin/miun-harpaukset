@@ -3,7 +3,7 @@ from collections import OrderedDict
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from lexicon.models import GrammarForm, Word, WordForm
+from lexicon.models import Word, WordForm
 
 
 class ParadigmView(APIView):
@@ -17,14 +17,7 @@ class ParadigmView(APIView):
 
         rows = (
             WordForm.objects.filter(word=word)
-            .exclude(grammar_form__category=GrammarForm.Category.DIMINUTIVE)
-            .exclude(grammar_form__category=GrammarForm.Category.POSSESSIVE)
-            .exclude(grammar_form__category=GrammarForm.Category.COMPARATIVE)
-            .exclude(grammar_form__category=GrammarForm.Category.INTERROGATIVE)
-            .exclude(grammar_form__code__startswith="dim_")
-            .exclude(grammar_form__code__startswith="poss_")
-            .exclude(grammar_form__code__startswith="comp")
-            .exclude(grammar_form__code__startswith="q_")
+            .for_paradigm()
             .select_related("grammar_form")
             .order_by("grammar_form__sort_order", "id")
         )

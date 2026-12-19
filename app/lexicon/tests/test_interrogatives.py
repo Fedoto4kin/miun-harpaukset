@@ -240,3 +240,42 @@ class InterrogativeContentWordTests(TestCase):
         self.assertFalse(
             WordForm.objects.filter(word=self.conj, form_clean="dago").exists()
         )
+
+    def test_adverb_has_paradigm_false_despite_q_lemma(self):
+        """q_lemma у наречия — поиск, не таблица: кнопки muutokšet нет."""
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "aigazeh"})
+        self.assertEqual(resp.status_code, 200)
+        rows = [r for r in resp.json() if r["id"] == self.adv.id]
+        self.assertEqual(len(rows), 1)
+        self.assertFalse(rows[0]["has_paradigm"])
+
+        card = client.get(f"/api/v0/lexicon/word-card/{self.adv.id}/")
+        self.assertEqual(card.status_code, 200)
+        self.assertFalse(card.json()["has_paradigm"])
+
+        paradigm = client.get(f"/api/v0/lexicon/word-card/{self.adv.id}/paradigm/")
+        self.assertEqual(paradigm.status_code, 200)
+        self.assertEqual(paradigm.json()["forms"], [])
+
+    def test_noun_has_paradigm_true_with_case_forms(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"query": "kazi"})
+        self.assertEqual(resp.status_code, 200)
+        rows = [r for r in resp.json() if r["id"] == self.kazi.id]
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["has_paradigm"])
+
+    def test_letter_browse_adverb_has_paradigm_false(self):
+        client = APIClient()
+        resp = client.get("/api/v0/lexicon/search/", {"letter": "A"})
+        self.assertEqual(resp.status_code, 200)
+        by_id = {r["id"]: r for r in resp.json()}
+        self.assertIn(self.adv.id, by_id)
+        self.assertFalse(by_id[self.adv.id]["has_paradigm"])
+
+        resp_k = client.get("/api/v0/lexicon/search/", {"letter": "K"})
+        self.assertEqual(resp_k.status_code, 200)
+        by_id_k = {r["id"]: r for r in resp_k.json()}
+        self.assertIn(self.kazi.id, by_id_k)
+        self.assertTrue(by_id_k[self.kazi.id]["has_paradigm"])

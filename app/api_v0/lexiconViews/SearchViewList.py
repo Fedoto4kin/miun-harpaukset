@@ -60,7 +60,7 @@ class SearchViewList(generics.ListAPIView):
             .select_related("pos", "speech")
             .annotate(
                 has_paradigm_flag=Exists(
-                    WordForm.objects.filter(word_id=OuterRef("pk"))
+                    WordForm.objects.for_paradigm().filter(word_id=OuterRef("pk"))
                 )
             )
             .prefetch_related(
@@ -106,7 +106,7 @@ class SearchViewList(generics.ListAPIView):
             .select_related("pos", "speech")
             .annotate(
                 has_paradigm_flag=Exists(
-                    WordForm.objects.filter(word_id=OuterRef("pk"))
+                    WordForm.objects.for_paradigm().filter(word_id=OuterRef("pk"))
                 )
             )
             .prefetch_related("definition_set", "alias")
