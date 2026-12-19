@@ -12386,7 +12386,7 @@
             "title": "(kaheškymmeneštoine) urokka",
             "slogan": "Gostʼa kahičči ihaššuttau: tullešša da lähtiessä",
             "description": "Gostissa\r\nEzi- da jälgišanat. Neuvondašanat",
-            "is_enabled": false
+            "is_enabled": true
         }
     },
     {
@@ -19079,6 +19079,16 @@
         }
     },
     {
+        "model": "lessons.grammarcomment",
+        "pk": 48,
+        "fields": {
+            "module": 360,
+            "html_content": "<p>В карельском языке употребляется большое число послелогов (<em>jälgišana</em>) и незначительное число предлогов (<em>ezišana</em>). Каждый предлог или послелог требует от имени определённого падежа. Основная часть послелогов употребляется с генитивом: <em>stolan alla</em> «под столом», <em>stolan luona</em> «рядом со столом», <em>stolan piällä</em> «над столом». В словаре для всех предлогов и послелогов в скобках указана падежная форма имени, с которым они употребляются.</p>",
+            "lang": "ru",
+            "summary": "Ezi- da jälgišanat: послелоги и предлоги"
+        }
+    },
+    {
         "model": "lessons.lessonspeech",
         "pk": 267,
         "fields": {
@@ -21547,6 +21557,32 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 132,
+        "fields": {
+            "module": 361,
+            "exercise_type": "FillTextSlots",
+            "data": {
+                "text": "Teppi läziy, mie rubien ruadamah Teppin [*6:eičči]. Miula tovarissa šaneli kalakkahah järveh [*6:näh]. Ei voi männä pihalla vihman [*6:tuačči]. Šukšiloilla kävelläh lunda [*6:myötʼ]. Elgiä ruadakkua hänen [*6:rukah]. Velleštä [*6:šyvin] miun haukku tuatto. Kuorittima hiržilöidä tanhuoh [*6:varoin]. Luadikkua azie loppuh [*6:šuat]. Vihma miun kašto vuatteista [*6:läbi]. Traktora mänöy [*6:ylči] kylän. Kirjoida työnnetäh poštua [*6:myötʼ].",
+                "variants": [
+                    "eičči",
+                    "läbi",
+                    "myötʼ",
+                    "näh",
+                    "rukah",
+                    "šuat",
+                    "šyvin",
+                    "tuačči",
+                    "varoin",
+                    "ylči"
+                ],
+                "reuseVariants": true
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
         "model": "lessons.lessonspeech",
         "pk": 287,
         "fields": {
@@ -21571,6 +21607,47 @@
         }
     },
     {
+        "model": "lessons.module",
+        "pk": 359,
+        "fields": {
+            "lesson": 22,
+            "number": 2,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä virreštä kaikki ezi- da jälgišanat.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"width: max-content; max-width: none;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em; white-space: nowrap;\">Issumma myö Iivanašša,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Kokotamma Kočkolašša,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Kačomma: kurrella kynnetäh,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Kurgie myö kubuo vaš,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Marjanšyöjä muada vaš.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">”Elä tapa, izändäzeni,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Elä tapa, emändäzeni,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Ota milma poijakši.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Kaglazella vevyön kannan,</span></td>\n<td style=\"vertical-align: top;\"><span style=\"font-size:1.12em; white-space: nowrap;\">Nʼokkazella kagran ležen,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Händäzellä pertin pyyhin,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Šiibilöillä stolan pežen.”</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">A izändä šanou:</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">”Oh, kurgi, kurgi!”</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Da goran alla pyrgi.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Hebo potkai,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Nʼokan katkai,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Goran alla i vieri.</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                7,
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 360,
+        "fields": {
+            "lesson": 22,
+            "number": 3,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Ezi- da jälgišanat</strong></h4>\n\n<table class=\"table table-bordered mx-auto\" style=\"max-width: 800px;\">\n<tbody>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>lapši<mark>h</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">näh</span></td>\n<td class=\"table-warning\" colspan=\"2\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><strong>Kuin?</strong></span></td>\n</tr>\n<tr>\n<td class=\"table-warning\" colspan=\"2\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><strong>Konža?</strong></span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>miu<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šijah / neičči / eičči</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>vihma<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">iellä</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kirvehe<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">vuoh</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>halla<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">jälgeh</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>velle<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">rukah</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>nedeli<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">piäh</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>mečä<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kautti</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>yö<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">aloh</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>perti<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">kyllečči</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>yö<mark>llä</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">vaštah</span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ylči</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>kylä<mark>n</mark> / kyli<mark>ä</mark></em></span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>ilda<mark>h</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šuat</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>rahvaha<mark>lla</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">keššeššä</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>yö<mark>dä</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">ennen</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>peldu<mark>o</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">myötʼ / myöten</span></td>\n</tr>\n<tr>\n<td class=\"table-warning\" colspan=\"2\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><strong>Mintän?</strong></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šiiričči</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>rengi<mark>e</mark></em></span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>tämä<mark>n</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">tuačči</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>doroga<mark>šta</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">poikki</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>häne<mark>llä</mark> / häne<mark>h</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">varoin</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>šiegla<mark>šta</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">läbi</span></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>häne<mark>štä</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">šyvin / šyötʼ</span></td>\n<td style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\"><em>talo<mark>šta</mark></em></span></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><span style=\"font-size:1.12em;\">piäličči</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                1,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 361,
+        "fields": {
+            "lesson": 22,
+            "number": 4,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane šobijat ezi- da jälgišanat.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
         "model": "lessons.lessonspeech",
         "pk": 288,
         "fields": {
@@ -21579,6 +21656,496 @@
             "content_type": 14,
             "object_id": 358,
             "code": "21.12"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 289,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/73687c4a-5bc5-450e-933b-444c2afbfda5.mp3",
+            "content_type": 12,
+            "object_id": 22,
+            "code": "22.0"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 290,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/ae7931ad-cb26-4064-b85a-f4eab328c6d3.mp3",
+            "content_type": 14,
+            "object_id": 359,
+            "code": "22.01"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 291,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/f98efaae-efaf-4dd5-88ba-b9bc1a80a8d1.mp3",
+            "content_type": 14,
+            "object_id": 360,
+            "code": "22.02"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 292,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/ca6f8d0e-c831-4686-9a72-591a5c51ff24.mp3",
+            "content_type": 14,
+            "object_id": 361,
+            "code": "22.03"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 362,
+        "fields": {
+            "lesson": 22,
+            "number": 5,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane nimišana oigieh šijah.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 133,
+        "fields": {
+            "module": 362,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Mančikka kažvau gorazilla [8*:kandoloista{kannot}] ymbäri. Kivi venyy [8*:pertie{perti}] vaš. Vihma miun kašto [8*:vuatteista{vuattiet}] läbi. Peldo on [8*:meččäh{meččä}] šuat. Kergeimä kodih ennen [8*:ildua{ilda}]. Griba kažvau [8*:koivun{koivu}] alla. Mie kualoin [8*:jovešta{jogi}] poikki. Ilʼlʼa toi aitašta buolua [8*:karbalon{karbalo}] neičči. Laukkah pidäy käyvä [8*:mečän{meččä}] kautti. Jogi virduau šiiričči [8*:kyliä{kylä}]. [8*:Tuulella{Tuuli}] vaštah on paha puhuo. Nämä gribat ollah šuolattava<strong>kši</strong> varoin."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 293,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/8614babb-6e7f-48f2-ae55-97a425100b91.mp3",
+            "content_type": 14,
+            "object_id": 362,
+            "code": "22.04"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 363,
+        "fields": {
+            "lesson": 22,
+            "number": 6,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Muuta jogi-šana niin kuin käšköy jälgišana.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 134,
+        "fields": {
+            "module": 363,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Lapšet ollah [6*:joven] taguana.",
+                            "Lapšet aššutah [6*:jogeh] päin.",
+                            "Lapšet ollah [6*:joven] luona.",
+                            "Lapšet tuldih [6*:jogeh] šuat.",
+                            "Lapšet paissah [6*:jogeh] näh.",
+                            "Lapšet kylmettih [6*:joven] tuačči."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 294,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/57b94eec-6993-4601-b0f5-d651dc927c52.mp3",
+            "content_type": 14,
+            "object_id": 363,
+            "code": "22.05"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 364,
+        "fields": {
+            "lesson": 22,
+            "number": 7,
+            "html_content": "<p><span style=\"font-size:1.12em;\">Mih varoin šie opaššut karielan kieldä?<br />\nMin vuoh šie opaššut tädä?<br />\nKenen rukah šie tahtozit paissa karielakši?<br />\nMih näh šie voičet šanella karielakši?<br />\nMin kautti tulit tänne?</span></p>",
+            "tags": [
+                7,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 295,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/c3fa565d-0db1-485b-987a-4d3ee5c27b0e.mp3",
+            "content_type": 14,
+            "object_id": 364,
+            "code": "22.06"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 365,
+        "fields": {
+            "lesson": 22,
+            "number": 8,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä vaštamielizet neuvondašanat.</strong></span></p>",
+            "tags": [
+                7,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 135,
+        "fields": {
+            "module": 365,
+            "exercise_type": "MatchPair",
+            "data": {
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "word": "äijä",
+                                "pair": "vähä"
+                            },
+                            {
+                                "word": "edähänä",
+                                "pair": "läššä"
+                            },
+                            {
+                                "word": "alahana",
+                                "pair": "ylähänä"
+                            },
+                            {
+                                "word": "kohaldi",
+                                "pair": "viäräldi"
+                            },
+                            {
+                                "word": "alembuana",
+                                "pair": "ylembiänä"
+                            },
+                            {
+                                "word": "taguana",
+                                "pair": "ieštä"
+                            },
+                            {
+                                "word": "šielä",
+                                "pair": "tiälä"
+                            },
+                            {
+                                "word": "ennen",
+                                "pair": "myöhemmä"
+                            },
+                            {
+                                "word": "eglein",
+                                "pair": "huomena"
+                            },
+                            {
+                                "word": "myöhä",
+                                "pair": "aigazeh"
+                            },
+                            {
+                                "word": "hilʼlʼah",
+                                "pair": "ruttoh"
+                            },
+                            {
+                                "word": "harvah",
+                                "pair": "rigeneh"
+                            },
+                            {
+                                "word": "hyvin",
+                                "pair": "pahoin"
+                            },
+                            {
+                                "word": "šomašti",
+                                "pair": "tuhmaldi"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 296,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/d5cf6a28-79b8-46ad-b504-e0b47374d84d.mp3",
+            "content_type": 14,
+            "object_id": 365,
+            "code": "22.07"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 366,
+        "fields": {
+            "lesson": 22,
+            "number": 9,
+            "html_content": "<table class=\"table table-borderless\" style=\"width: auto;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: middle;\">\n<div style=\"background-color: #cff4fc; padding: 0.75rem 1rem; display: inline-block;\">\n<span style=\"font-size:1.12em;\"><strong>važen, oigie</strong><br />\n<em>Missä?</em> = važamella kiällä, oigiella kiällä<br />\n<em>Kunne?</em> = važameh kädeh, oigieh kädeh</span>\n</div>\n</td>\n<td style=\"vertical-align: middle; text-align: left;\">\n<img alt=\"važen, oigie\" class=\"img-fluid\" src=\"/media/uploads/2026/12/19/l22_vaen_oigie.png\" style=\"max-width: 150px; width: 150px; height: auto;\" />\n</td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                1,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 297,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/03cff962-a7db-4142-9122-9b8e1d8ea5f6.mp3",
+            "content_type": 14,
+            "object_id": 366,
+            "code": "22.08"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 367,
+        "fields": {
+            "lesson": 22,
+            "number": 10,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä virryöštä kaikki neuvondašanat.</strong></span></p>\n\n<table class=\"table table-borderless\" style=\"width: max-content; max-width: none; margin-left: 40px;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top; text-align: left;\"><span style=\"font-size:1.12em; white-space: nowrap;\">Kačahan mie ylen yläh,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Kačahan mie ylen alah.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Ylähänä päiväne paistau,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Alahana pikkarazet lapšuot skokitah,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Liedžulla pyrritäh.</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                7,
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 298,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/2389cf87-a547-4166-9cdb-4715eac8f7dd.mp3",
+            "content_type": 14,
+            "object_id": 367,
+            "code": "22.09"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 368,
+        "fields": {
+            "lesson": 22,
+            "number": 11,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä tekstašta kaikki aziešanat da pane kyžynnät Konža?, Kuin?</strong></span></p>\n\n<h4 style=\"text-align: center;\"><strong>Progulka</strong></h4>\n\n<p><span style=\"font-size:1.12em;\">Eglein myö pagizima, što lähemmä kebiezeldi, otamma vain mittä ei voi olla. Aivoin myö ylenimä dorogah. Doroga mäni oigiešti i toi miät kohaldi meččäh. Ieššä losni jogi. Kaikin väliän luottuačettih kupaimah. Ravu, nagro. Veššeläldi brizgutteliečetah lapšet. Päiväne ägiešti paistau. Kaikilla šielä oliečou niin hyvä, duumait kerdah tervehemmi lienit.</span></p>\n\n<p style=\"text-align: right;\"><em><span style=\"font-size:1em;\">Karielan kielen učebnikka -kniigašta</span></em></p>",
+            "tags": [
+                7,
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 299,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/bad7f034-f4f8-4af8-a87d-460828a6fbda.mp3",
+            "content_type": 14,
+            "object_id": 368,
+            "code": "22.10"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 369,
+        "fields": {
+            "lesson": 22,
+            "number": 12,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä šobija neuvondašana.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 136,
+        "fields": {
+            "module": 369,
+            "exercise_type": "FillTextSlots",
+            "data": {
+                "text": "Mie tulen šiun luo gostih [*8:huomena]. Buabo noužou [*7:aivoin]. Vellet tuldih [*6:erisʼ], a mändih [*7:yheššä]. [*6:ennen] oldih adivonedelit. Annanda on luajittu [*7:oigieh]. Natto šeizo [*12:kyynelissä].",
+                "variants": [
+                    "aivoin",
+                    "ennen",
+                    "erisʼ",
+                    "huomena",
+                    "kyynelissä",
+                    "oigieh",
+                    "yheššä"
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 300,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/260273d9-1429-4d8f-beea-2f9f51419886.mp3",
+            "content_type": 14,
+            "object_id": 369,
+            "code": "22.11"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 370,
+        "fields": {
+            "lesson": 22,
+            "number": 13,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>GOSTISSA</strong></h4>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td class=\"table-info\"><span style=\"font-size:1.12em;\">Tule / Tulgua meilä gostih!<br />\nTule / Tulgua meilä pruazniekkana (Ilʼlʼana / Pedruna)!<br />\nTule / Tulgua besʼoudalla!<br />\nTule / Tulgua illalla čuajuo juomah!<br />\nPassibo, tulen / tulemma!<br />\nAššu / Aštukkua meilä gostih!<br />\nPassibo, hyvällä mielin lähen / lähemmä!<br />\nTule / Tulgua paraššoppeh!<br />\nIstuoče / Istuočekkua stolan tagah!<br />\nŠyö / Šyögiä tervehyökši!<br />\nŠyö / Šyögiä lihua / kalua / juablokkua!<br />\nOta / Ottakkua piiruada!<br />\nJuo / Juogua viinua / olutta / čuajuo!<br />\nPassibo emännällä da izännällä!<br />\nTule / Tulgua meilä vielä!<br />\nPassibo, tulemma! Tulgua i työ!</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                3,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 301,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/f7c0d5f8-eca1-4282-981f-d478e35eabf9.mp3",
+            "content_type": 14,
+            "object_id": 370,
+            "code": "22.12"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 371,
+        "fields": {
+            "lesson": 22,
+            "number": 14,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve dialoga da luaji oma.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td><span style=\"font-size:1.12em;\">– Terveh Sanʼa!<br />\n– Terveh Katti!<br />\n– Midä huomena ruat?<br />\n– En nimidä!<br />\n– Tule illalla miun luoh kinuo kaččomah da unoh kizuamah!<br />\n– Passibo, hyvällä mielin tulen.</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                4,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 302,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/e30beb64-507e-4cff-92d2-9def23db8951.mp3",
+            "content_type": 14,
+            "object_id": 371,
+            "code": "22.13"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 372,
+        "fields": {
+            "lesson": 22,
+            "number": 15,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kuundele teksta da löyvä oigiet otvietat.</strong></span></p>\n\n<style type=\"text/css\">\n.quiz-mc-2214 input[type=\"radio\"] {\n    position: absolute;\n    opacity: 0;\n    pointer-events: none;\n}\n.quiz-mc-2214 .mc-list {\n    max-width: 760px;\n    margin-left: auto;\n    margin-right: auto;\n}\n.quiz-mc-2214 .mc-item {\n    border-bottom: 1px solid #dee2e6;\n    padding: 0.7rem 0.25rem 0.85rem;\n}\n.quiz-mc-2214 .mc-item:last-child {\n    border-bottom: none;\n}\n.quiz-mc-2214 .mc-q {\n    font-size: 1.12em;\n    margin-bottom: 0.35rem;\n}\n.quiz-mc-2214 .mc-opts {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.35rem 1rem;\n}\n.quiz-mc-2214 .mc-label {\n    display: inline-flex;\n    align-items: flex-start;\n    cursor: pointer;\n    font-size: 1.12em;\n    line-height: 1.35;\n    padding: 0.15rem 0.35rem;\n    border-radius: 8px;\n    transition: background-color 0.2s ease;\n}\n.quiz-mc-2214 .mc-label:hover {\n    background-color: #f0f5ff;\n}\n.quiz-mc-2214 .mc-label::before {\n    content: '';\n    display: inline-block;\n    flex: 0 0 20px;\n    width: 20px;\n    height: 20px;\n    margin-top: 0.15rem;\n    margin-right: 0.45rem;\n    border: 2px solid #ccc;\n    border-radius: 50%;\n    background-color: white;\n    transition: all 0.2s ease;\n}\n\n    #q2214_1a:checked ~ .mc-list label[for=\"q2214_1a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_1a:checked ~ .mc-list label[for=\"q2214_1a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_1b:checked ~ .mc-list label[for=\"q2214_1b\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_1b:checked ~ .mc-list label[for=\"q2214_1b\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_1c:checked ~ .mc-list label[for=\"q2214_1c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_1c:checked ~ .mc-list label[for=\"q2214_1c\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_2a:checked ~ .mc-list label[for=\"q2214_2a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_2a:checked ~ .mc-list label[for=\"q2214_2a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_2b:checked ~ .mc-list label[for=\"q2214_2b\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_2b:checked ~ .mc-list label[for=\"q2214_2b\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_2c:checked ~ .mc-list label[for=\"q2214_2c\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_2c:checked ~ .mc-list label[for=\"q2214_2c\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_3a:checked ~ .mc-list label[for=\"q2214_3a\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_3a:checked ~ .mc-list label[for=\"q2214_3a\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_3b:checked ~ .mc-list label[for=\"q2214_3b\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_3b:checked ~ .mc-list label[for=\"q2214_3b\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_3c:checked ~ .mc-list label[for=\"q2214_3c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_3c:checked ~ .mc-list label[for=\"q2214_3c\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_4a:checked ~ .mc-list label[for=\"q2214_4a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_4a:checked ~ .mc-list label[for=\"q2214_4a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_4b:checked ~ .mc-list label[for=\"q2214_4b\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_4b:checked ~ .mc-list label[for=\"q2214_4b\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_4c:checked ~ .mc-list label[for=\"q2214_4c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_4c:checked ~ .mc-list label[for=\"q2214_4c\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_5a:checked ~ .mc-list label[for=\"q2214_5a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_5a:checked ~ .mc-list label[for=\"q2214_5a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_5b:checked ~ .mc-list label[for=\"q2214_5b\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_5b:checked ~ .mc-list label[for=\"q2214_5b\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_5c:checked ~ .mc-list label[for=\"q2214_5c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_5c:checked ~ .mc-list label[for=\"q2214_5c\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_6a:checked ~ .mc-list label[for=\"q2214_6a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_6a:checked ~ .mc-list label[for=\"q2214_6a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_6b:checked ~ .mc-list label[for=\"q2214_6b\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_6b:checked ~ .mc-list label[for=\"q2214_6b\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_6c:checked ~ .mc-list label[for=\"q2214_6c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_6c:checked ~ .mc-list label[for=\"q2214_6c\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_7a:checked ~ .mc-list label[for=\"q2214_7a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_7a:checked ~ .mc-list label[for=\"q2214_7a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_7b:checked ~ .mc-list label[for=\"q2214_7b\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_7b:checked ~ .mc-list label[for=\"q2214_7b\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_7c:checked ~ .mc-list label[for=\"q2214_7c\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_7c:checked ~ .mc-list label[for=\"q2214_7c\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_8a:checked ~ .mc-list label[for=\"q2214_8a\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_8a:checked ~ .mc-list label[for=\"q2214_8a\"] { color: #e03131; font-weight: 600; }\n\n    #q2214_8b:checked ~ .mc-list label[for=\"q2214_8b\"]::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_8b:checked ~ .mc-list label[for=\"q2214_8b\"] { color: #2f9e44; font-weight: 600; }\n\n    #q2214_8c:checked ~ .mc-list label[for=\"q2214_8c\"]::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    #q2214_8c:checked ~ .mc-list label[for=\"q2214_8c\"] { color: #e03131; font-weight: 600; }\n\n</style>\n\n<div class=\"quiz-mc-2214 quiz-container\">\n<input id=\"q2214_1a\" name=\"q2214_1\" type=\"radio\" /> <input id=\"q2214_1b\" name=\"q2214_1\" type=\"radio\" /> <input id=\"q2214_1c\" name=\"q2214_1\" type=\"radio\" /> <input id=\"q2214_2a\" name=\"q2214_2\" type=\"radio\" /> <input id=\"q2214_2b\" name=\"q2214_2\" type=\"radio\" /> <input id=\"q2214_2c\" name=\"q2214_2\" type=\"radio\" /> <input id=\"q2214_3a\" name=\"q2214_3\" type=\"radio\" /> <input id=\"q2214_3b\" name=\"q2214_3\" type=\"radio\" /> <input id=\"q2214_3c\" name=\"q2214_3\" type=\"radio\" /> <input id=\"q2214_4a\" name=\"q2214_4\" type=\"radio\" /> <input id=\"q2214_4b\" name=\"q2214_4\" type=\"radio\" /> <input id=\"q2214_4c\" name=\"q2214_4\" type=\"radio\" /> <input id=\"q2214_5a\" name=\"q2214_5\" type=\"radio\" /> <input id=\"q2214_5b\" name=\"q2214_5\" type=\"radio\" /> <input id=\"q2214_5c\" name=\"q2214_5\" type=\"radio\" /> <input id=\"q2214_6a\" name=\"q2214_6\" type=\"radio\" /> <input id=\"q2214_6b\" name=\"q2214_6\" type=\"radio\" /> <input id=\"q2214_6c\" name=\"q2214_6\" type=\"radio\" /> <input id=\"q2214_7a\" name=\"q2214_7\" type=\"radio\" /> <input id=\"q2214_7b\" name=\"q2214_7\" type=\"radio\" /> <input id=\"q2214_7c\" name=\"q2214_7\" type=\"radio\" /> <input id=\"q2214_8a\" name=\"q2214_8\" type=\"radio\" /> <input id=\"q2214_8b\" name=\"q2214_8\" type=\"radio\" /> <input id=\"q2214_8c\" name=\"q2214_8\" type=\"radio\" />\n<div class=\"mc-list\">\n<div class=\"mc-item\">\n<div class=\"mc-q\">1. Tverinkarielazet eletäh Tverin rannalla ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_1a\">a) kolme vuožišadua.</label>\n<label class=\"mc-label\" for=\"q2214_1b\">b) nellä vuožišadua.</label>\n<label class=\"mc-label\" for=\"q2214_1c\">č) viizi vuožišadua.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">2. Karielazin mualoin tuačči torattih ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_2a\">a) šuomelazet da švedat.</label>\n<label class=\"mc-label\" for=\"q2214_2b\">b) šuomelazet da hormat.</label>\n<label class=\"mc-label\" for=\"q2214_2c\">č) švedat da hormat.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">3. Tverin mualoilla tuli elämäh enämbi ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_3a\">a) 20 tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_3b\">b) 30 tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_3c\">č) 40 tuhattua karielasʼtʼa.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">4. 20. vuožišuan allušša Tverin Karielašša oli enämbi ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_4a\">a) 50 tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_4b\">b) 150 tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_4c\">č) 250 tuhattua karielasʼtʼa.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">5. Nyt Tverin mualla eläy läššä ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_5a\">a) viizi tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_5b\">b) šeiččimen tuhattua karielasʼtʼa.</label>\n<label class=\"mc-label\" for=\"q2214_5c\">č) yhekšän tuhattua karielasʼtʼa.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">6. Karielakši heistä pagizou ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_6a\">a) puolet.</label>\n<label class=\"mc-label\" for=\"q2214_6b\">b) kolmanneš.</label>\n<label class=\"mc-label\" for=\"q2214_6c\">č) nellänneš.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">7. Tverinkarielazet paissah ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_7a\">a) livvikši.</label>\n<label class=\"mc-label\" for=\"q2214_7b\">b) lyydikši.</label>\n<label class=\"mc-label\" for=\"q2214_7c\">č) varžinaiskarielakši.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">8. Tverinkarielašša on ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\" for=\"q2214_8a\">a) kakši murrehta.</label>\n<label class=\"mc-label\" for=\"q2214_8b\">b) kolme murrehta.</label>\n<label class=\"mc-label\" for=\"q2214_8c\">č) nellä murrehta.</label>\n</div>\n</div>\n</div>\n</div>",
+            "tags": [
+                13,
+                14
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 303,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/cbe1d12f-c757-44ef-bdb0-cff41e64f603.mp3",
+            "content_type": 14,
+            "object_id": 372,
+            "code": "22.14"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 373,
+        "fields": {
+            "lesson": 22,
+            "number": 16,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Tverinkarielazet</strong></h4>\n\n<style type=\"text/css\">\n.l22-compass-wrap img.l22-compass {\n  float: left;\n  width: 42%;\n  max-width: 260px;\n  height: auto;\n  margin: 0.15rem 1.1rem 0.5rem 0;\n}\n.l22-compass-wrap p.l22-after {\n  clear: both;\n}\n@media (max-width: 767px) {\n  .l22-compass-wrap img.l22-compass {\n    float: none;\n    display: block;\n    width: 100%;\n    max-width: 260px;\n    margin: 0.6rem auto;\n  }\n}\n</style>\n\n<div class=\"l22-compass-wrap\">\n<p><span style=\"font-size:1.12em;\">Tverinkarielan rahvahan pohjana on vanha Korela-rahvaš, kumbane eli 17. vuožišuan šuat Luadogan järven lašku- i vilurannalla. Švedat i hormat rigeneh torattih toine toizenke karielazin mualoin tuačči. Vuodena 1617, <img alt=\"viluranda, laškuranda, noužuranda, lämminranda\" class=\"img-fluid l22-compass\" src=\"/media/uploads/2026/12/19/l22_compass.png\" /> Stolbovan dogovorua myötʼ, kaikki karielazin muat jiädih švedoilla. Žen jälgeh karielazin eländä lieni vesʼma paha da hyö ruvettih uidimah pagoh Veniällä: nygyhizin Karielan Tažavallan, Leningradan, Novgorodan da Tverin oblastiloin mualoilla. Tverin rahvahattomilla mualoilla tuli elämäh enämbi 20 tuhattua karielasʼtʼa. Monet kodimuašta uidinnuot karielazet perehet moničči muutettih eländäpaikkua, primierakši erähät tuldih Tverin Karielah Vienan Karielašta da Keški-Karielašta vašta 17. vuožišuan lopušša. Karielazie Tverin Karielah lizäydy 18. vuozišuan allušša, Ništadskoin dogovoran jälgeh.</span></p>\n\n<p class=\"l22-after\"><span style=\"font-size:1.12em;\">20. vuožišuan allušša Tverin Karielašša eli enämbi 150 tuhattua karielasʼtʼa, ka istorijallizin tapahtumin tuačči hiän eländä rubei muuttumah. Nyt Tverin mualla eläy läššä 7 tuhattua karielasʼtʼa, ka karielakši pagizou vain kolmanneš heistä. Tverinkarielazet paissah (paistih) varžinaiskarielan piämurdehen kolmella murdehella. Nämä ollah Tolmačun, Vesʼjegonskan da Dʼjoržan (kuollun) murdehet, kumbazin fonetikkasistemat äijäldi erotah toine toizešta. Primierakši, konža Tolmačun karielazet šanotah <em>muamo, kežä, istuo, yö, vielä, pieluš</em>, Vesʼjegonskan šanotah <em>mïamo, kezä, ištuo, yö, vielä, pieluš</em>, a Dʼoržan karielazet šanottih <em>muam, kež, istu, yä, viälʼ, pialuš</em>. Tverinkarielah on tullun ylen äijä veniäläzie šanoida.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Vuodena 2017 täydyy 400 vuotta kuin karielazet eletäh Tverin mualla. Vielä šäilytäh hiän kieli da tavat, ka vain lugu ylen ruttoh puolenou...</span></p>\n</div>",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 374,
+        "fields": {
+            "lesson": 22,
+            "number": 17,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä stihašta kaikki neuvondašanat.</strong></span></p>\n\n<h4 style=\"text-align: center;\"><strong>Vanhat pruazniekat</strong></h4>\n\n<table class=\"table table-borderless mx-auto\" style=\"width: max-content; max-width: none;\">\n<tbody>\n<tr>\n<td style=\"vertical-align: top; text-align: left;\"><span style=\"font-size:1.12em; white-space: nowrap;\">Muissan: täyži perti gosʼtʼua,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">stola šoma piirualla.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Paisto buabo kaikenmuosʼtʼa –</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">vain myö šyömmä kiugualla.</span><br />\n<br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Gosʼtʼat kumarrellah, paissah:</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">leibäh näh, kuin žiivatta,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">ken da midä konža paistau,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">kellä midä himottau.</span><br />\n<br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Mistä päin vain eullun tulluot –</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">olgah omua roduo vain.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Enämmät jo ollah kuolluot –</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">nämbi ei lie šidä näin.</span><br />\n<br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Eigo pattieštan miän rodu,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">gorʼa tulou – autettih.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Tiettih mistä luadie brodu,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Jumalanke laulettih.</span><br />\n<br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Konža melličäzet oldih,</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">jogi oli umbipäin.</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">Ruakkuo, kalua voičči tordo</span><br />\n<span style=\"font-size:1.12em; white-space: nowrap;\">pyydiä – brihazena näin.</span></td>\n</tr>\n<tr>\n<td style=\"text-align: right;\"><span style=\"font-size:1.12em;\"><em>Stanislav Tarasov</em></span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                7,
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 304,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/22/b0366547-d3df-47f5-ae75-d82c96537d4d.mp3",
+            "content_type": 14,
+            "object_id": 374,
+            "code": "22.15"
         }
     }
 ]
