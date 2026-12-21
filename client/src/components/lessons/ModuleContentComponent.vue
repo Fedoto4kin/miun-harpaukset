@@ -27,9 +27,12 @@
 <script>
 import ExerciseFactory from '@/components/lessons/exercises/ExerciseFabricComponent.vue';
 import GrammarCommentsComponent from '@/components/lessons/GrammarCommentsComponent.vue';
+import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { bindCssQuizConfetti } from '@/utils/cssQuizConfetti.js';
 
 export default {
   name: 'ModuleContentComponent',
+  mixins: [confettiMixin],
   components: {
     ExerciseFactory,
     GrammarCommentsComponent,
@@ -39,6 +42,38 @@ export default {
     speech: String,
     exercises: Array,
     grammar_comment: Object,
+  },
+  data() {
+    return {
+      unbindCssQuiz: null,
+    };
+  },
+  watch: {
+    html_content() {
+      this.$nextTick(() => this.setupCssQuizConfetti());
+    },
+  },
+  mounted() {
+    this.setupCssQuizConfetti();
+  },
+  beforeUnmount() {
+    this.teardownCssQuizConfetti();
+  },
+  methods: {
+    setupCssQuizConfetti() {
+      this.teardownCssQuizConfetti();
+      const root = this.$el && this.$el.querySelector('.table-responsive');
+      if (!root) {
+        return;
+      }
+      this.unbindCssQuiz = bindCssQuizConfetti(root, () => this.launchConfetti());
+    },
+    teardownCssQuizConfetti() {
+      if (this.unbindCssQuiz) {
+        this.unbindCssQuiz();
+        this.unbindCssQuiz = null;
+      }
+    },
   },
 };
 </script>

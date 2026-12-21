@@ -12397,7 +12397,7 @@
             "title": "(kaheškymmeneškolmaš) urokka",
             "slogan": "Mierošša kuin mereššä – kaikkie on",
             "description": "Matkuššanda\r\nKondicionala",
-            "is_enabled": false
+            "is_enabled": true
         }
     },
     {
@@ -22146,6 +22146,542 @@
             "content_type": 14,
             "object_id": 374,
             "code": "22.15"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 305,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/96f47796-8d47-4289-90ed-2f06d4846072.mp3",
+            "content_type": 12,
+            "object_id": 23,
+            "code": "23.0"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 375,
+        "fields": {
+            "lesson": 23,
+            "number": 2,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Kondicionala</strong></h4>\n\n<table class=\"table table-bordered mx-auto\" style=\"max-width: 900px;\">\n<tbody>\n<tr>\n<td class=\"table-active\" style=\"text-align: center; vertical-align: middle;\">&nbsp;</td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><em><strong>juuva<br />\n(juo-)</strong></em></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><em><strong>ottua<br />\n(otta-)</strong></em></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><em><strong>itkie<br />\n(itke-)</strong></em></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><em><strong>männä<br />\n(mäne-)</strong></em></td>\n<td class=\"table-info\" style=\"text-align: center; vertical-align: middle;\"><em><strong>ruveta<br />\n(rubie-)</strong></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>mie</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>jo<strong>izi</strong><mark>n</mark><br />\nen jo<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>otta<strong>zi</strong><mark>n</mark><br />\nen otta<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>itk<strong>izi</strong><mark>n</mark><br />\nen itk<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>izi</strong><mark>n</mark><br />\nen män<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>rube<strong>izi</strong><mark>n</mark><br />\nen rube<strong>isʼ</strong></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>šie</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>jo<strong>izi</strong><mark>t</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>otta<strong>zi</strong><mark>t</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>itk<strong>izi</strong><mark>t</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>izi</strong><mark>t</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>rube<strong>izi</strong><mark>t</mark></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>hiän</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>jo<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>otta<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>itk<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>isʼ</strong></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>rube<strong>isʼ</strong></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>myö</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>jo<strong>izi</strong><mark>ma</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>otta<strong>zi</strong><mark>ma</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>itk<strong>izi</strong><mark>mä</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>izi</strong><mark>mä</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>rube<strong>izi</strong><mark>ma</mark></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>työ</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>jo<strong>izi</strong><mark>ja</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>otta<strong>zi</strong><mark>ja</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>itk<strong>izi</strong><mark>jä</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>izi</strong><mark>jä</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>rube<strong>izi</strong><mark>ja</mark></em></td>\n</tr>\n<tr>\n<td class=\"table-warning\" style=\"text-align: center; vertical-align: middle;\"><strong>hyö</strong></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>juo<strong>da</strong><mark>isʼ</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>ote<strong>tta</strong><mark>isʼ</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>ite<strong>ttä</strong><mark>isʼ</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>män<strong>dä</strong><mark>isʼ</mark></em></td>\n<td style=\"text-align: center; vertical-align: middle;\"><em>ruvet<strong>ta</strong><mark>isʼ</mark></em></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                1,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.grammarcomment",
+        "pk": 49,
+        "fields": {
+            "module": 375,
+            "html_content": "<p><strong>Условное наклонение</strong> (<em>kondicionala</em>) в формах 1 и 2 л. образуется при помощи показателей <em>-izi-</em>, <em>-zi-</em>, за которыми следуют те же лично-числовые окончания, что и в формах имперфекта (<em>mie ottazin</em> ‘я взял бы’, <em>myö ottazima</em> ‘мы взяли бы’). В формах 3 л. используется показатель кондиционала <em>-isʼ</em> (<em>hiän ottaisʼ</em> ‘он взял бы’, <em>hyö otettaisʼ</em> ‘они взяли бы’), этот же показатель используется для образования отрицательных форм (<em>mie en ottaisʼ</em> ‘я не взял бы’, <em>hyö ei otettaisʼ</em> ‘они не взяли бы’).</p>",
+            "lang": "ru",
+            "summary": "Kondicionala: -izi-/-zi-, -isʼ"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 306,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/dd7276d3-8bb9-48e8-b31c-bae592606c2a.mp3",
+            "content_type": 14,
+            "object_id": 375,
+            "code": "23.01"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 376,
+        "fields": {
+            "lesson": 23,
+            "number": 3,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Täyvennä tabličča. Pane kaikki aziešanat kondicionalah.</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 137,
+        "fields": {
+            "module": 376,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "cols": 7,
+                "rows": 7,
+                "class": [
+                    "text-center",
+                    "table-bordered"
+                ],
+                "table": [
+                    [
+                        {
+                            "content": "",
+                            "class": [
+                                "table-secondary"
+                            ]
+                        },
+                        {
+                            "content": "šyyvä",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "istuo",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "andua",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "lebiäčie",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "peššä",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "kizata",
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ]
+                        }
+                    ],
+                    [
+                        {
+                            "content": "mie",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "{šöizin}"
+                        },
+                        {
+                            "content": "[4*:istuzin]"
+                        },
+                        {
+                            "content": "[4*:andazin]"
+                        },
+                        {
+                            "content": "[5*:lebiäčizin]"
+                        },
+                        {
+                            "content": "[4*:pezizin]"
+                        },
+                        {
+                            "content": "[5*:kizaizin]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "šie",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "[4*:šöizit]"
+                        },
+                        {
+                            "content": "{istuzit}"
+                        },
+                        {
+                            "content": "[4*:andazit]"
+                        },
+                        {
+                            "content": "[5*:lebiäčizit]"
+                        },
+                        {
+                            "content": "[4*:pezizit]"
+                        },
+                        {
+                            "content": "[5*:kizaizit]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "hiän",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "[3*:šöisʼ]"
+                        },
+                        {
+                            "content": "[4*:istuisʼ]"
+                        },
+                        {
+                            "content": "{andaisʼ}"
+                        },
+                        {
+                            "content": "[5*:lebiäčisʼ]"
+                        },
+                        {
+                            "content": "[3*:pezisʼ]"
+                        },
+                        {
+                            "content": "[4*:kizaisʼ]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "myö",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "[4*:šöizimä]"
+                        },
+                        {
+                            "content": "[5*:istuzima]"
+                        },
+                        {
+                            "content": "[5*:andazima]"
+                        },
+                        {
+                            "content": "{lebiäčizimä}"
+                        },
+                        {
+                            "content": "[5*:pezizimä]"
+                        },
+                        {
+                            "content": "[5*:kizaizima]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "työ",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "[4*:šöizijä]"
+                        },
+                        {
+                            "content": "[5*:istuzija]"
+                        },
+                        {
+                            "content": "[5*:andazija]"
+                        },
+                        {
+                            "content": "[6*:lebiäčizijä]"
+                        },
+                        {
+                            "content": "{pezizijä}"
+                        },
+                        {
+                            "content": "[5*:kizaizija]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "hyö",
+                            "class": [
+                                "table-warning",
+                                "fw-bold"
+                            ]
+                        },
+                        {
+                            "content": "[4*:šyödäisʼ]"
+                        },
+                        {
+                            "content": "[5*:issuttaisʼ]"
+                        },
+                        {
+                            "content": "[5*:annettaisʼ]"
+                        },
+                        {
+                            "content": "[6*:lebiäčettäisʼ]"
+                        },
+                        {
+                            "content": "[4*:peštäisʼ]"
+                        },
+                        {
+                            "content": "{kizattaisʼ}"
+                        }
+                    ]
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 377,
+        "fields": {
+            "lesson": 23,
+            "number": 4,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane aziešanat kondicionalah.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 138,
+        "fields": {
+            "module": 377,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Mie [8*:läksizin{lähtie}] meččäh gribah ali marjah, ka vihmuu kaiken päivän. Čikko [7*:oštaisʼ{oštua}] tämän platʼjan, jesli hiän [8*:makšaisʼ{makšua}] vähemmän. [9*:Nieglozit{Niegluo}]go šie miula uuvet lämbimät alazet? Myö [10*:čurajizima{čurata}] šukšiloilla, jesli pihalla [5*:olisʼ{olla}] lämbimämbi. [12*:Šoittazijago{Šoittua}] työ šoituloilla miän pruazniekalla? Vanhemmat [9*:ajettaisʼ{ajua}] gostih toizeh linnah, ka mašina on rikkuočen. Hiän [7*:läksisʼ{lähtie}] pruazniekalla, da on händä pitkä. Pane velospetta katokšen alla, štobi vihma ei [8*:kaštaisʼ{kaštua}]. Lapšet, [7*:šöizijä{šyyvä}] työ vähäzen! Eule šidä miehyttä, ken [7*:ottaisʼ{ottua}] iččieh viäryttä. [7*:Tulizit{Tulla}] šie illalla miän luoh. Myö [10*:voiččizima{voija}] olla täššä vielä kodvazen, ka pidäy lähtie kodih. Naizet [11*:laulettaisʼ{laulua}], da on jo myöhä."
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 307,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/1e0943a1-9872-471b-a805-8dbdd405d6bd.mp3",
+            "content_type": 14,
+            "object_id": 377,
+            "code": "23.02"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 378,
+        "fields": {
+            "lesson": 23,
+            "number": 5,
+            "html_content": "<p><span style=\"font-size:1.12em;\">Kunne šie tahtozit matkuštua kežällä?<br />\nKunne šie tahtozit matkuštua talvella?<br />\nKedä šie ottazit keralla?<br />\nMillä srumentalla šie opaštuzit šoittamah?<br />\nMidä luadizit, jesli šiula olisʼ äijä aigua?<br />\nJesli šiula olisʼ aigamašina, kunne šie mänizit?<br />\nKuin šiula annettaisʼ äijä dengua, midä šie oštazit?<br />\nKenenke šie tahtozit vaštuačie?<br />\nMidä šie šanozit iččiellä lapšena?<br />\nKuin šiun eländä olisʼ kinona, mittyzen nimen šie andazit tällä?<br />\nMidä šie tahtozit luadie, ka et ruohi?<br />\nMidä luadizit enžistäh, jesli olizit prezidentana?<br />\nMidä lahjua tahtozit šuaha Šynnyndäpäiväkši?<br />\nMittyzenä zvierinä / linduna tahtozit olla?<br />\nMidä šie šöizit nyt?</span></p>",
+            "tags": [
+                2,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 308,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/56dbff8f-f2f3-41c0-bad5-530e51316825.mp3",
+            "content_type": 14,
+            "object_id": 378,
+            "code": "23.03"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 379,
+        "fields": {
+            "lesson": 23,
+            "number": 6,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane kaikki aziešanat kondicionalah.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 139,
+        "fields": {
+            "module": 379,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Leikata palane leibiä, voidua voilla, pirottua šuolua i šyyvä.",
+                            "[50*:Leikkaizin palazen leibiä, voidazin voilla, pirottazin šuolua i šöizin.]"
+                        ]
+                    },
+                    {
+                        "text": [
+                            "Istuočie stolan taguah, varuštua kaikki, midä pidäy, da niegluo.",
+                            "[50*:Istuočizin stolan taguah, varuštazin kaikki, midä pidäy, da nieglozin.]"
+                        ]
+                    },
+                    {
+                        "text": [
+                            "Aivombi noušša, šuoriečie, varuštuačie, lähtie šukšiloilla meččäh.",
+                            "[50*:Aivombi nouzizin, šuoriečizin, varuštuačizin, läksizin šukšiloilla meččäh.]"
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 309,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/8cf114b7-e393-4696-9230-5eea1d7a99b5.mp3",
+            "content_type": 14,
+            "object_id": 379,
+            "code": "23.04"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 380,
+        "fields": {
+            "lesson": 23,
+            "number": 7,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kuundele šanelenda da löyvä oigiet otvietat.</strong></span></p>\n\n<style type=\"text/css\">\n.quiz-mc-2305 input[type=\"radio\"] {\n    position: absolute;\n    opacity: 0;\n    pointer-events: none;\n    width: 1px;\n    height: 1px;\n    margin: 0;\n}\n.quiz-mc-2305 .mc-list {\n    max-width: 760px;\n    margin-left: auto;\n    margin-right: auto;\n}\n.quiz-mc-2305 .mc-item {\n    border-bottom: 1px solid #dee2e6;\n    padding: 0.7rem 0.25rem 0.85rem;\n}\n.quiz-mc-2305 .mc-item:last-child {\n    border-bottom: none;\n}\n.quiz-mc-2305 .mc-q {\n    font-size: 1.12em;\n    margin-bottom: 0.35rem;\n}\n.quiz-mc-2305 .mc-opts {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 0.35rem 1rem;\n}\n.quiz-mc-2305 .mc-label {\n    position: relative;\n    display: inline-flex;\n    align-items: flex-start;\n    cursor: pointer;\n    font-size: 1.12em;\n    line-height: 1.35;\n    padding: 0.15rem 0.35rem;\n    border-radius: 8px;\n    transition: background-color 0.2s ease;\n}\n.quiz-mc-2305 .mc-label:hover {\n    background-color: #f0f5ff;\n}\n.quiz-mc-2305 .mc-label::before {\n    content: '';\n    display: inline-block;\n    flex: 0 0 20px;\n    width: 20px;\n    height: 20px;\n    margin-top: 0.15rem;\n    margin-right: 0.45rem;\n    border: 2px solid #ccc;\n    border-radius: 50%;\n    background-color: white;\n    transition: all 0.2s ease;\n}\n\n    .quiz-mc-2305 .mc-label:has(#q2305_1a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_1a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_1b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_1b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_1c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_1c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_2a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_2a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_2b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_2b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_2c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_2c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_3a:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_3a:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_3b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_3b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_3c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_3c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_4a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_4a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_4b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_4b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_4c:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_4c:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_5a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_5a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_5b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_5b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_5c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_5c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_6a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_6a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_6b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_6b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_6c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_6c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_7a:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_7a:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_7b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_7b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_7c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_7c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_8a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_8a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_8b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_8b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_8c:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_8c:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_9a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_9a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_9b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_9b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_9c:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_9c:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_10a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_10a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_10b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_10b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_10c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_10c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_11a:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_11a:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_11b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_11b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_11c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_11c:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_12a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_12a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_12b:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_12b:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_12c:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_12c:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_13a:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_13a:checked) { color: #e03131; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_13b:checked)::before {\n        border-color: #2f9e44; background-color: #2f9e44; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_13b:checked) { color: #2f9e44; font-weight: 600; }\n\n    .quiz-mc-2305 .mc-label:has(#q2305_13c:checked)::before {\n        border-color: #e03131; background-color: #e03131; box-shadow: inset 0 0 0 4px white;\n    }\n    .quiz-mc-2305 .mc-label:has(#q2305_13c:checked) { color: #e03131; font-weight: 600; }\n\n</style>\n\n<div class=\"quiz-mc-2305 quiz-container\">\n<div class=\"mc-list\">\n<div class=\"mc-item\">\n<div class=\"mc-q\">1. Enämbi kaikkie kežälaškuo vuotettih ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_1a\" name=\"q2305_1\" type=\"radio\" />Oksʼo da Jyrgi.</label>\n<label class=\"mc-label\"><input id=\"q2305_1b\" name=\"q2305_1\" type=\"radio\" />Olʼo da Arsʼo.</label>\n<label class=\"mc-label\"><input id=\"q2305_1c\" name=\"q2305_1\" type=\"radio\" />Nadʼo da Sergo.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">2. Kežän aigana lapšet ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_2a\" name=\"q2305_2\" type=\"radio\" />nouššah aivokkazeh.</label>\n<label class=\"mc-label\"><input id=\"q2305_2b\" name=\"q2305_2\" type=\"radio\" />myöhäh.</label>\n<label class=\"mc-label\"><input id=\"q2305_2c\" name=\"q2305_2\" type=\"radio\" />muatah läbi päivät.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">3. Kežällä lapšet ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_3a\" name=\"q2305_3\" type=\"radio\" />kävelläh pihalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_3b\" name=\"q2305_3\" type=\"radio\" />uijah jovešša.</label>\n<label class=\"mc-label\"><input id=\"q2305_3c\" name=\"q2305_3\" type=\"radio\" />issutah koissa.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">4. Oksʼon lašku on ... päiviä.</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_4a\" name=\"q2305_4\" type=\"radio\" />28.</label>\n<label class=\"mc-label\"><input id=\"q2305_4b\" name=\"q2305_4\" type=\"radio\" />30.</label>\n<label class=\"mc-label\"><input id=\"q2305_4c\" name=\"q2305_4\" type=\"radio\" />44.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">5. Jyrrin lašku on ... Oksʼon laškuo.</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_5a\" name=\"q2305_5\" type=\"radio\" />pitembi.</label>\n<label class=\"mc-label\"><input id=\"q2305_5b\" name=\"q2305_5\" type=\"radio\" />lyhyömbi.</label>\n<label class=\"mc-label\"><input id=\"q2305_5c\" name=\"q2305_5\" type=\"radio\" />yhenpidune.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">6. Jyrgi pakkuou laššun ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_6a\" name=\"q2305_6\" type=\"radio\" />kežäkuušša.</label>\n<label class=\"mc-label\"><input id=\"q2305_6b\" name=\"q2305_6\" type=\"radio\" />heinäkuušša.</label>\n<label class=\"mc-label\"><input id=\"q2305_6c\" name=\"q2305_6\" type=\"radio\" />elokuušša.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">7. Laššun aigah Jyrgi ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_7a\" name=\"q2305_7\" type=\"radio\" />niitäy heiniä.</label>\n<label class=\"mc-label\"><input id=\"q2305_7b\" name=\"q2305_7\" type=\"radio\" />leikkuau kagrua.</label>\n<label class=\"mc-label\"><input id=\"q2305_7c\" name=\"q2305_7\" type=\"radio\" />kaivau muajuablokkua.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">8. Jyrgi ajelou jovella ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_8a\" name=\"q2305_8\" type=\"radio\" />uimah.</label>\n<label class=\"mc-label\"><input id=\"q2305_8b\" name=\"q2305_8\" type=\"radio\" />huuhtomah vuatteida.</label>\n<label class=\"mc-label\"><input id=\"q2305_8c\" name=\"q2305_8\" type=\"radio\" />ongittamah kalua.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">9. Laššun aigah Oksʼo ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_9a\" name=\"q2305_9\" type=\"radio\" />kävelöy marjah.</label>\n<label class=\"mc-label\"><input id=\"q2305_9b\" name=\"q2305_9\" type=\"radio\" />keittäy varenʼnʼua.</label>\n<label class=\"mc-label\"><input id=\"q2305_9c\" name=\"q2305_9\" type=\"radio\" />valelou ogordua.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">10. Pereh ajau velospetoilla ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_10a\" name=\"q2305_10\" type=\"radio\" />Lihoslavlʼah.</label>\n<label class=\"mc-label\"><input id=\"q2305_10b\" name=\"q2305_10\" type=\"radio\" />Mikulʼnʼah.</label>\n<label class=\"mc-label\"><input id=\"q2305_10c\" name=\"q2305_10\" type=\"radio\" />Tiifinča-jovella.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">11. Smirnovin pereh mänöy ... merellä.</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_11a\" name=\"q2305_11\" type=\"radio\" />Muššalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_11b\" name=\"q2305_11\" type=\"radio\" />Keldazella.</label>\n<label class=\"mc-label\"><input id=\"q2305_11c\" name=\"q2305_11\" type=\"radio\" />Valgiella.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">12. Anapa-linnah hyö männäh ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_12a\" name=\"q2305_12\" type=\"radio\" />mašinalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_12b\" name=\"q2305_12\" type=\"radio\" />samolʼotalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_12c\" name=\"q2305_12\" type=\"radio\" />pojezdalla.</label>\n</div>\n</div>\n<div class=\"mc-item\">\n<div class=\"mc-q\">13. Järeštäh hyö tullah ...</div>\n<div class=\"mc-opts\">\n<label class=\"mc-label\"><input id=\"q2305_13a\" name=\"q2305_13\" type=\"radio\" />mašinalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_13b\" name=\"q2305_13\" type=\"radio\" />samolʼotalla.</label>\n<label class=\"mc-label\"><input id=\"q2305_13c\" name=\"q2305_13\" type=\"radio\" />pojezdalla.</label>\n</div>\n</div>\n</div>\n</div>",
+            "tags": [
+                13,
+                14
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 310,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/73790fd0-c745-4fd9-9ea7-de3cc3484aa5.mp3",
+            "content_type": 14,
+            "object_id": 380,
+            "code": "23.05"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 381,
+        "fields": {
+            "lesson": 23,
+            "number": 8,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Kežälašku</strong></h4>\n\n<p><span style=\"font-size:1.12em;\">Smirnovilla on kežälašku. Enämbi kaikkie tädä vuotettih Olʼo da Arsʼo. Kežän aigana heilä ei pie noušša aivokkazeh huomnekšella da männä školah ali päiväkodih. Olʼolla ei pie luadie školan kodiruavot, voiččou läbi päivät kävellä pihalla tovarissoinke.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Kežällä škola on šalvattu puolekšitoista kuukši, žentäh Oksʼon lašku on 44 päiviä. Jurrin lašku on lyhyömbi – 28 päiviä. Hiän nagole pakkuou laššun kežällä, heinäkuušša, štobi olla enämbi aigua naizenke da lapšinke. Laššun aigah hänellä on kaikenmuosʼtʼa ruaduo. Smirnovilla on žiivattua, žentäh pidäy varuštua heilä varoin heiniä talvekši. Jyrrillä on oma uuži traktora, žentäh tämä ruado ei ota äijä aigua. Sergo da Kirʼu autetah hänellä. Konža on hyvä šiä Jyrgi da Sergo ajellah mašinalla Tiifinča-jovella ongittamah kalua, toičči otetah keralla Arsʼon, ka hiän on vielä pieni, ei šua tirpua, kuni zavodiečou tikutanda. Päivällä Jyrgi viey lapšet jovella. Olʼo jo mahtau uija, ka Arsʼuo vielä pidäy opaštua uimah.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Oksʼolla kežällä on nagole ruaduo ogordašša. Illalla hiän kitköy da valelou riädyzet. Huomnekšella Oksʼo da Olʼo kävelläh meččäh marjah, a Nadʼo keittäy marjašta magieda varenʼnʼua.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Konža vanhemmilla on enämbi aigua, pereh ajelou velospetoilla: Arsʼo Jurrinke yhellä velospetalla, Oksʼo da Olʼo omilla. Hyö ajetah Mikulʼnʼalla Oksʼon vanhemmin luoh. Ildazin hyö kaikin yheššä kizatah pihalla miäččyzeh ali stolakizoih.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Tällä kežällä Jyrgi da Oksʼo lapšinke männäh kahekši nedeliksi Muššalla merellä. Sergo šuattau hiät mašinalla Tverih, a šieldä hyö männäh pojezdalla Anapa-linnah. Pojezdašša on niin veššelä ajella! Järeštäh hyö tullah samolʼotalla Moskuh, a šieldä pojezdalla Spiirovah šuat. Kaikki bilietat ollah jo oššettu. Anapašša Smirnovat ruvetah elämäh otelʼašša, meren rannalla. Lapšet äijäldi vuotetah tädä matkua, hyö nikonža ei nähty merdä. Vilulla talvella lieu midä muissutella!</span></p>\n",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 382,
+        "fields": {
+            "lesson": 23,
+            "number": 9,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Mityš on šiun lašku? Luaji šanelenda. Avukši ollah kyžymykšet da shema.</strong></span></p>\n\n<p><span style=\"font-size:1.12em;\">Ruatgo šie ali olet pensiillä?<br />\nJesli ruat, niin konža tänä vuodena šiula on lašku?<br />\nMidä šie ruat laššun aigah?<br />\nMidä šie ruat kežän aigah?<br />\nŠuačetgo šie matkuštua?<br />\nMillä šie šuačet matkuštua?<br />\nMissä šie kävelit jo tällä kežällä?<br />\nKunne vielä da mintäh šinne šie tahtozit matkuštua tällä kežällä?<br />\nKedä šie ottazit keralla?</span></p>\n\n<style type=\"text/css\">\n.l23-matka {\n    max-width: 680px;\n    margin: 1.1rem 0 0.4rem;\n}\n.l23-matka-stage {\n    position: relative;\n    width: 100%;\n    height: 360px;\n}\n.l23-matka-lines {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    pointer-events: none;\n}\n.l23-matka-bubble {\n    position: absolute;\n    transform: translate(-50%, -50%);\n    background: #f6e2a4;\n    color: #2f3d28;\n    border-radius: 999px;\n    padding: 0.42rem 0.8rem;\n    text-align: center;\n    font-size: 1.12em;\n    line-height: 1.25;\n    max-width: 8.2rem;\n    box-sizing: border-box;\n    z-index: 1;\n}\n.l23-matka-center {\n    background: #486840;\n    color: #fff8e8;\n    font-weight: 700;\n    font-size: 1.4em;\n    max-width: none;\n    min-width: 7.75rem;\n    padding: 0.875rem 1.5625rem;\n    z-index: 2;\n}\n.l23-matka-bubble.n-mista { left: 50%; top: 18%; background: #d5e4c8; }\n.l23-matka-bubble.n-konza { left: 32%; top: 22%; background: #f6e2a4; }\n.l23-matka-bubble.n-kunne { left: 68%; top: 22%; background: #f6e2a4; }\n.l23-matka-bubble.n-tuot { left: 22%; top: 40%; background: #d5e4c8; }\n.l23-matka-bubble.n-kenenke { left: 78%; top: 40%; background: #d5e4c8; }\n.l23-matka-bubble.n-niat { left: 22%; top: 60%; background: #f6e2a4; }\n.l23-matka-bubble.n-milla { left: 78%; top: 60%; background: #f6e2a4; }\n.l23-matka-bubble.n-ruat { left: 25%; top: 80%; background: #d5e4c8; }\n.l23-matka-bubble.n-otat { left: 50%; top: 84%; background: #f6e2a4; }\n.l23-matka-bubble.n-pitak { left: 75%; top: 80%; background: #d5e4c8; }\n.l23-matka-bubble.n-matka { left: 50%; top: 50%; }\n@media (max-width: 767px) {\n    .l23-matka-stage {\n        height: auto;\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 0.5rem;\n    }\n    .l23-matka-lines { display: none; }\n    .l23-matka-bubble {\n        position: static;\n        transform: none;\n        max-width: none;\n        width: 100%;\n    }\n    .l23-matka-center {\n        grid-column: 1 / -1;\n        justify-self: center;\n        width: auto;\n        min-width: 8.75rem;\n        order: 0;\n    }\n    .l23-matka-bubble.n-konza { order: 1; }\n    .l23-matka-bubble.n-mista { order: 2; }\n    .l23-matka-bubble.n-kenenke { order: 3; }\n    .l23-matka-bubble.n-kunne { order: 4; }\n    .l23-matka-bubble.n-milla { order: 5; }\n    .l23-matka-bubble.n-pitak { order: 6; }\n    .l23-matka-bubble.n-ruat { order: 7; }\n    .l23-matka-bubble.n-otat { order: 8; }\n    .l23-matka-bubble.n-niat { order: 9; }\n    .l23-matka-bubble.n-tuot { order: 10; }\n}\n</style>\n\n<div class=\"l23-matka\">\n<div class=\"l23-matka-stage\">\n<svg class=\"l23-matka-lines\" viewBox=\"0 0 680 360\" aria-hidden=\"true\">\n<line x1=\"340\" y1=\"180\" x2=\"340\" y2=\"65\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"218\" y2=\"79\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"462\" y2=\"79\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"150\" y2=\"144\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"530\" y2=\"144\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"150\" y2=\"216\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"530\" y2=\"216\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"170\" y2=\"288\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"340\" y2=\"302\" stroke=\"#486840\" stroke-width=\"2.5\" />\n<line x1=\"340\" y1=\"180\" x2=\"510\" y2=\"288\" stroke=\"#486840\" stroke-width=\"2.5\" />\n</svg>\n<div class=\"l23-matka-bubble l23-matka-center n-matka\">Matka</div>\n<div class=\"l23-matka-bubble n-konza\">Konža?</div>\n<div class=\"l23-matka-bubble n-mista\">Mistä?</div>\n<div class=\"l23-matka-bubble n-kunne\">Kunne?</div>\n<div class=\"l23-matka-bubble n-kenenke\">Kenenke?</div>\n<div class=\"l23-matka-bubble n-milla\">Millä?</div>\n<div class=\"l23-matka-bubble n-pitak\">Kuin pitäkši?</div>\n<div class=\"l23-matka-bubble n-otat\">Midä otat keralla?</div>\n<div class=\"l23-matka-bubble n-ruat\">Midä ruat šielä?</div>\n<div class=\"l23-matka-bubble n-niat\">Midä niät šielä?</div>\n<div class=\"l23-matka-bubble n-tuot\">Midä tuot šieldä?</div>\n</div>\n</div>\n",
+            "tags": [
+                2,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 311,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/0bf2a182-ae6f-4272-b744-7092576d42a3.mp3",
+            "content_type": 14,
+            "object_id": 382,
+            "code": "23.06"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 383,
+        "fields": {
+            "lesson": 23,
+            "number": 10,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luve dialoga da luaji oma.</strong></span></p>\n\n<table class=\"table table-borderless mx-auto\" style=\"max-width: 700px;\">\n<tbody>\n<tr>\n<td><span style=\"font-size:1.12em;\">– Terveh Katti!<br />\n– Terveh Masʼo!<br />\n– Kunne šie kopitat čemodananke?<br />\n– Mie aššun vokžualalla! Mie lähen pojezdalla nedeliksi Piiterih.<br />\n– Lähetgo šie yksinäh?<br />\n– Niin. Ka Piiterissä eläy miun čikko, hiän ožuttau miula linnua.<br />\n– Oh! Miula himottaisʼ käyvä Piiterih. Ka toizeh kerdah!</span></td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                4,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 312,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/aa3aa6ee-2bc1-40e6-bf08-d06c0200b4b6.mp3",
+            "content_type": 14,
+            "object_id": 383,
+            "code": "23.07"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 384,
+        "fields": {
+            "lesson": 23,
+            "number": 11,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Častuškat</strong></h4>\n\n<style type=\"text/css\">\n.l23-castuskat {\n    max-width: 640px;\n    margin-left: auto;\n    margin-right: auto;\n}\n.l23-castuskat td {\n    vertical-align: top;\n    width: 50%;\n}\n.l23-castuska-line {\n    font-size: 1.12em;\n    white-space: nowrap;\n}\n.l23-castuskat-last {\n    text-align: center;\n    margin: 0.85rem 0 1.15rem;\n}\n@media (max-width: 767px) {\n    .l23-castuskat,\n    .l23-castuskat tbody,\n    .l23-castuskat tr,\n    .l23-castuskat td {\n        display: block;\n        width: 100%;\n    }\n    .l23-castuskat td + td {\n        margin-top: 0.85rem;\n    }\n}\n</style>\n\n<table class=\"table table-borderless mx-auto l23-castuskat\">\n<tbody>\n<tr>\n<td>\n<span class=\"l23-castuska-line\">Oizin tiedän omat ožat,</span><br />\n<span class=\"l23-castuska-line\">En oisʼ mie syndynyn,</span><br />\n<span class=\"l23-castuska-line\">Oizin mie stʼoklanaine,</span><br />\n<span class=\"l23-castuska-line\">Oizin ammuin murennun.</span>\n<br />\n<br />\n<span class=\"l23-castuska-line\">Olizin mie čiganane,</span><br />\n<span class=\"l23-castuska-line\">Oldaisʼ šilmät muštazet,</span><br />\n<span class=\"l23-castuska-line\">Olizin mie šomane,</span><br />\n<span class=\"l23-castuska-line\">Olisʼgo vain ožane.</span>\n</td>\n<td>\n<span class=\"l23-castuska-line\">Läksizin mie illaččih,</span><br />\n<span class=\"l23-castuska-line\">Eule miula jallaččie.</span><br />\n<span class=\"l23-castuska-line\">Kurildazin tabakasʼtʼa,</span><br />\n<span class=\"l23-castuska-line\">Eule miula bumuagasʼtʼa.</span>\n<br />\n<br />\n<span class=\"l23-castuska-line\">Laulazin mie virryttä,</span><br />\n<span class=\"l23-castuska-line\">Eule hyviä iänyttä.</span><br />\n<span class=\"l23-castuska-line\">Ana iänyt kohenou,</span><br />\n<span class=\"l23-castuska-line\">Vellen šoittu šomenou.</span>\n</td>\n</tr>\n</tbody>\n</table>\n\n<div class=\"l23-castuskat-last\">\n<span class=\"l23-castuska-line\">Šaisʼgo löydiä koivusʼtʼa,</span><br />\n<span class=\"l23-castuska-line\">Štob vihmane ei kaštaisʼ.</span><br />\n<span class=\"l23-castuska-line\">Šaisʼgo löydiä varasʼtʼa,</span><br />\n<span class=\"l23-castuska-line\">Štob muamone ei tiedäisʼ.</span>\n</div>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä častuškoista kaikki kondicionalašša olijat šanat.</strong></span></p>",
+            "tags": [
+                10,
+                7
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 385,
+        "fields": {
+            "lesson": 23,
+            "number": 12,
+            "html_content": "<style type=\"text/css\">\n.l23-poems {\n    max-width: 720px;\n    margin-left: auto;\n    margin-right: auto;\n}\n.l23-poems td {\n    vertical-align: top;\n    width: 50%;\n}\n.l23-poem-line {\n    font-size: 1.12em;\n    white-space: nowrap;\n}\n.l23-poem-author {\n    display: block;\n    text-align: right;\n    margin-top: 0.65rem;\n    font-size: 1.12em;\n}\n@media (max-width: 767px) {\n    .l23-poems,\n    .l23-poems tbody,\n    .l23-poems tr,\n    .l23-poems td {\n        display: block;\n        width: 100%;\n    }\n    .l23-poems td + td {\n        margin-top: 1.35rem;\n    }\n}\n</style>\n\n<table class=\"table table-borderless mx-auto l23-poems\">\n<tbody>\n<tr>\n<td>\n<h4 style=\"text-align: center;\"><strong>Toine muamo</strong></h4>\n<span class=\"l23-poem-line\">Pani kiät miun olgupiällä,</span><br />\n<span class=\"l23-poem-line\">ihuo silittäy i kabuou</span><br />\n<span class=\"l23-poem-line\">ylen kallehella kiällä.</span><br />\n<span class=\"l23-poem-line\">Läzit, vaivut – tulou abuh.</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">Mečän ryndähillä magain.</span><br />\n<span class=\"l23-poem-line\">Muahut šyötti, kažvatti.</span><br />\n<span class=\"l23-poem-line\">Missä šyndyö – hengi arvai,</span><br />\n<span class=\"l23-poem-line\">tuulet vaštah nagrettih.</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">On kuin muamo oma randa,</span><br />\n<span class=\"l23-poem-line\">olgupiällä ruavon kiät,</span><br />\n<span class=\"l23-poem-line\">oma kieli, meččä, kando –</span><br />\n<span class=\"l23-poem-line\">missä armahembua niät?</span>\n<span class=\"l23-poem-author\"><em>Stanislav Tarasov</em></span>\n</td>\n<td>\n<h4 style=\"text-align: center;\"><strong>Oma randa</strong></h4>\n<span class=\"l23-poem-line\">Oma randa – kallisʼ randa,</span><br />\n<span class=\"l23-poem-line\">kaiken tuačči hyvä on!</span><br />\n<span class=\"l23-poem-line\">Jogo päiviä omua randua</span><br />\n<span class=\"l23-poem-line\">omah kieleh kiittelen!</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">Viijit koista huomnekšella,</span><br />\n<span class=\"l23-poem-line\">linnut zorʼua vaššatah!</span><br />\n<span class=\"l23-poem-line\">Peziečellät jovuzella,</span><br />\n<span class=\"l23-poem-line\">kalat ieššä kizatah.</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">Hakkuat ložon niitokšella,</span><br />\n<span class=\"l23-poem-line\">Šadakielet lauletah!</span><br />\n<span class=\"l23-poem-line\">Viržilöinke okšazilla</span><br />\n<span class=\"l23-poem-line\">niittäjäzie vuotetah.</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">Mänet gribah kangahalla,</span><br />\n<span class=\"l23-poem-line\">augieh päiten huukkahat:</span><br />\n<span class=\"l23-poem-line\">kuuluu edäh huomnekšilla,</span><br />\n<span class=\"l23-poem-line\">kaju lendäy kylih šuat!</span>\n<br />\n<br />\n<span class=\"l23-poem-line\">Kaššan aigah kukkazilla</span><br />\n<span class=\"l23-poem-line\">tilkat šelgiet riputah.</span><br />\n<span class=\"l23-poem-line\">Itkietäh hyö eigo niidä,</span><br />\n<span class=\"l23-poem-line\">ket edähänä eletäh?</span>\n<span class=\"l23-poem-author\"><em>Nikolai Morozov</em></span>\n</td>\n</tr>\n</tbody>\n</table>",
+            "tags": [
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 313,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/23/25243bc0-fc2a-4710-af49-b7b86c926502.mp3",
+            "content_type": 14,
+            "object_id": 385,
+            "code": "23.08"
         }
     }
 ]
