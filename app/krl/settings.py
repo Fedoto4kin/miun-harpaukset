@@ -303,11 +303,12 @@ CKEDITOR_5_CONFIGS = {
                 "tableCellProperties",
             ],
         },
-        # Preserve legacy CKEditor 4 HTML (badges, Bootstrap table classes, etc.)
+        # Preserve lesson HTML (badges, Bootstrap classes, <style> blocks, etc.).
+        # django-ckeditor-5 turns "/regex/" strings into JS RegExp; a dict is ignored.
         "htmlSupport": {
             "allow": [
                 {
-                    "name": {"pattern": ".*"},
+                    "name": "/.*/",
                     "attributes": True,
                     "classes": True,
                     "styles": True,

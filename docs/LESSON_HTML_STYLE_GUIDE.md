@@ -414,7 +414,7 @@
 
 ### Требует переключения в `Source` (`sourceEditing`)
 
-`htmlSupport` в конфиге разрешает любые теги, классы и стили, поэтому ручной HTML сохраняется без затирания. Через `Source` добавляются:
+`htmlSupport` в конфиге разрешает любые теги, классы и стили, поэтому ручной HTML сохраняется без затирания. Блоки `<style>` в визуальном режиме скрыты (CSS не должен отображаться текстом); править их через `Source`. Через `Source` добавляются:
 
 - Классы самой таблицы Bootstrap: `class="table table-bordered"` или `class="table table-borderless"` + `mx-auto` и `max-width`.
 - Обёртка `<div class="table-responsive">` для широкой таблицы внутри `GrammarComment`.
