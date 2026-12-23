@@ -96,6 +96,8 @@ export default {
         return {
             activeHintIndex: null,
             outsideClickListener: null,
+            fullLayoutWrap: false,
+            resizeListener: null,
         };
     },
     computed: {
@@ -105,6 +107,7 @@ export default {
         rootClass() {
             return {
                 'hint-layout-full': this.isFullLayout,
+                'hint-layout-full-wrap': this.isFullLayout && this.fullLayoutWrap,
             };
         },
         widestAnswer() {
@@ -123,13 +126,66 @@ export default {
                 this.ensureOutsideClickListener();
             }
         },
+        data: {
+            deep: true,
+            handler() {
+                this.updateFullLayoutWrap();
+            },
+        },
+    },
+    mounted() {
+        this.updateFullLayoutWrap();
+        this.resizeListener = () => this.updateFullLayoutWrap();
+        window.addEventListener('resize', this.resizeListener);
     },
     beforeUnmount() {
         this.removeOutsideClickListener();
+        if (this.resizeListener) {
+            window.removeEventListener('resize', this.resizeListener);
+            this.resizeListener = null;
+        }
     },
     methods: {
         hasRebusImage(question) {
             return /<img\b/i.test((question && question.text) || '');
+        },
+        updateFullLayoutWrap() {
+            if (!this.isFullLayout || !this.$el) {
+                this.fullLayoutWrap = false;
+                return;
+            }
+            this.$nextTick(() => {
+                const root = this.$el;
+                const host = root.parentElement || root;
+                const avail = host.clientWidth;
+                if (!avail) {
+                    return;
+                }
+                const sizer = root.querySelector('.hint-width-sizer');
+                const cs = getComputedStyle(sizer || root);
+                const probe = document.createElement('span');
+                probe.setAttribute('aria-hidden', 'true');
+                probe.style.cssText = [
+                    'position:absolute',
+                    'visibility:hidden',
+                    'white-space:nowrap',
+                    `font:${cs.font}`,
+                    'padding:0 0.5em',
+                    'pointer-events:none',
+                ].join(';');
+                probe.textContent = this.widestAnswer;
+                root.appendChild(probe);
+                const answerW = probe.getBoundingClientRect().width;
+                root.removeChild(probe);
+                const key = root.querySelector('.hint-key-btn');
+                const keyW = key ? key.getBoundingClientRect().width : 42;
+                const question = root.querySelector('.hint-question');
+                const qcs = question ? getComputedStyle(question) : null;
+                const pad = qcs
+                    ? parseFloat(qcs.paddingLeft) + parseFloat(qcs.borderLeftWidth)
+                    : 19;
+                this.fullLayoutWrap = answerW + keyW + 8 + pad > avail + 1;
+            });
         },
         toggleHint(index) {
             this.activeHintIndex = this.activeHintIndex === index ? null : index;
@@ -338,5 +394,38 @@ export default {
     margin: 0;
     position: relative;
     z-index: 2;
+}
+
+/*
+ * Длинный ключ layout=full не влезает в колонку: перенос, кнопка остаётся справа.
+ * Короткие ключи (L15/L20) по-прежнему в одну строку.
+ */
+.hint-layout-full-wrap .question-content {
+    min-width: 0;
+}
+
+.hint-layout-full-wrap .hint-lemma-cell {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    width: max-content;
+}
+
+.hint-layout-full-wrap .hint-width-sizer {
+    white-space: normal;
+    max-width: 100%;
+    padding: 0.35em 0.5em;
+}
+
+.hint-layout-full-wrap .text-with-hint {
+    max-width: 100%;
+}
+
+.hint-layout-full-wrap .hint-row-overlay {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    align-items: flex-start;
+    padding: 0.35em 0.5em;
 }
 </style>
