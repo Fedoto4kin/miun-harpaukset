@@ -23,7 +23,10 @@
                             v-show="isNarrow && canScrollLeft"
                             aria-hidden="true"
                         >
-                            <font-awesome-icon :icon="['fas', 'arrow-left']" />
+                            <font-awesome-icon
+                                v-show="scrollHintActive"
+                                :icon="['fas', 'arrow-left']"
+                            />
                         </div>
                         <div
                             class="chain-field"
@@ -57,7 +60,10 @@
                             v-show="isNarrow && canScrollRight"
                             aria-hidden="true"
                         >
-                            <font-awesome-icon :icon="['fas', 'arrow-right']" />
+                            <font-awesome-icon
+                                v-show="scrollHintActive"
+                                :icon="['fas', 'arrow-right']"
+                            />
                         </div>
                     </div>
                     <div class="found-words align-items-center d-flex gap-2">
@@ -128,7 +134,8 @@ export default {
             isNarrow: false,
             canScroll: false,
             canScrollLeft: false,
-            canScrollRight: false
+            canScrollRight: false,
+            scrollHintActive: false
         };
     },
     computed: {
@@ -265,6 +272,7 @@ export default {
             this.touchStartIndex = this.indexFromTouch(event);
             if (this.touchStartIndex == null) {
                 this.touchGesture = 'scroll';
+                this.scrollHintActive = true;
                 return;
             }
             event.preventDefault();
@@ -339,6 +347,7 @@ export default {
             this.touchStartIndex = null;
             this.touchDragged = false;
             this.isTouching = false;
+            this.scrollHintActive = false;
             setTimeout(() => {
                 this.ignoreMouse = false;
             }, 400);
@@ -524,7 +533,7 @@ export default {
     touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
     box-sizing: border-box;
-    padding: 1.75rem 0.85rem;
+    padding: 0.875rem 0.85rem 3.5rem;
     background: #f4f6f7;
     border: 1px solid #dee2e6;
     scrollbar-width: thin;
