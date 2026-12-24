@@ -30,6 +30,7 @@ alwaysApply: false
   - Desktop — tip у selection; touch — нижняя панель по тапу/`caretRangeFromPoint`
   - Открывает `WordSearchPopupComponent` через `@lookup` в `LessonHeaderComponent`
   - Не вешать lookup на `.exercise-container` / controls (см. `SKIP_CLOSEST` в компоненте)
+  - FillBlankDict после верной проверки открывает тот же попап через inject `openLessonDictionary`
 
 ## Сервисы
 

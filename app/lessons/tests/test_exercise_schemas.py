@@ -1,6 +1,7 @@
 from django.test import SimpleTestCase
 from jsonschema.exceptions import ValidationError
 
+from lessons.exercises.fill_blank_dict_exercise import FillBlankDictExercise
 from lessons.models.exercise import Exercise, ExerciseType
 
 
@@ -30,3 +31,24 @@ class ExerciseSchemaTests(SimpleTestCase):
         exercise = Exercise(exercise_type="NotARealType")
         self.assertIsNone(exercise.get_exercise_schema_instance())
         self.assertEqual(exercise.get_default_data(), {})
+
+    def test_fill_blank_dict_accepts_columns_and_cards(self):
+        schema = FillBlankDictExercise()
+        schema.validate({"columns": ["KARIELAZET", "RISTIKANŽAT"]})
+        schema.validate(
+            {
+                "layout": "cards",
+                "pos": ["a."],
+                "grid": 2,
+                "cards": [
+                    {
+                        "image": "/media/uploads/2025/12/07/05_01.png",
+                        "blanks": ["", ""],
+                    }
+                ],
+            }
+        )
+        with self.assertRaises(ValidationError):
+            schema.validate({"cards": [{"blanks": [""]}]})
+        with self.assertRaises(ValidationError):
+            schema.validate({"columns": ["KA"], "cards": [{"blanks": [""]}]})

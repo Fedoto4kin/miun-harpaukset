@@ -9450,6 +9450,67 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 144,
+        "fields": {
+            "module": 157,
+            "exercise_type": "FillBlankDict",
+            "data": {
+                "layout": "cards",
+                "pos": [
+                    "a."
+                ],
+                "grid": 2,
+                "cards": [
+                    {
+                        "image": "/media/uploads/2025/12/07/05_01.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    },
+                    {
+                        "image": "/media/uploads/2025/12/07/05_03.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    },
+                    {
+                        "image": "/media/uploads/2025/12/07/05_02.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    },
+                    {
+                        "image": "/media/uploads/2025/12/07/05_04.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    },
+                    {
+                        "image": "/media/uploads/2025/12/07/05_05.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    },
+                    {
+                        "image": "/media/uploads/2025/12/07/05_06.png",
+                        "blanks": [
+                            "",
+                            ""
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -12419,7 +12480,7 @@
             "title": "(kaheškymmenešviiješ) urokka",
             "slogan": "Hyvin ruata – uniloitta muata",
             "description": "Lopun harpauš.",
-            "is_enabled": false
+            "is_enabled": true
         }
     },
     {
@@ -14310,9 +14371,10 @@
         "fields": {
             "lesson": 9,
             "number": 3,
-            "html_content": "<p style=\"margin-left: 40px;\"><strong><span style=\"font-size:1.25em;\">Kirjuta tunnu&scaron;&scaron;anat jogohizen resunkazen alla.</span></strong></p>\r\n\r\n<table border=\"1\" cellpadding=\"1\" cellspacing=\"1\" class=\"table-bordered\" style=\"width: 800px\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_01.png\" style=\"width: 280px; height: 343px;\" /></td>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_03.png\" style=\"width: 280px; height: 294px;\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_02.png\" style=\"width: 320px; height: 198px;\" /></td>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_04.png\" style=\"width: 320px; height: 171px;\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_05.png\" style=\"width: 320px; height: 227px;\" /></td>\r\n\t\t\t<td colspan=\"2\" rowspan=\"1\" style=\"text-align: center;\"><img alt=\"\" src=\"/media/uploads/2025/12/07/05_06.png\" style=\"width: 320px; height: 234px;\" /></td>\r\n\t\t</tr>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t\t<td style=\"text-align: center;\">&nbsp;</td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>\r\n\r\n<p>&nbsp;</p>",
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kirjuta tunnuššanat jogohizen resunkazen alla.</strong></span></p>",
             "tags": [
-                3
+                11,
+                15
             ]
         }
     },
@@ -23200,6 +23262,41 @@
             "html_content": "<p>Причастия на <em>-huoh / -hyöh</em>, <em>-duoh / -dyöh</em>, <em>-tuoh / -työh</em> обозначают действие, после которого происходит следующее, напр., <em>šyödyöh</em> ‘поев’, <em>šyöttähyöh</em> ‘накормив’.</p>",
             "lang": "ru",
             "summary": "Pričastijat: -huoh/-hyöh, -duoh/-dyöh, -tuoh/-työh"
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 328,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/34421166-3350-4a16-8b46-09722572558c.mp3",
+            "content_type": 12,
+            "object_id": 25,
+            "code": "25.0"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 403,
+        "fields": {
+            "lesson": 25,
+            "number": 2,
+            "html_content": "<table class=\"table table-borderless mx-auto l25-virzi\">\n<tbody>\n<tr>\n<td colspan=\"2\" style=\"text-align: center;\"><span class=\"l25-virzi-stars\">***</span></td>\n</tr>\n<tr>\n<td style=\"vertical-align: top;\">\n<span class=\"l25-virzi-line\">Veziheinä, šaviheinä</span><br />\n<span class=\"l25-virzi-line\">Ogordašša kažvetah,</span><br />\n<span class=\"l25-virzi-line\">Ei anneta ogurčoilla</span><br />\n<span class=\"l25-virzi-line\">Niin kuin pidäy ražeta.</span><br />\n<span class=\"l25-virzi-line\">Vanhat, nuoret, kaikin šubi,</span><br />\n<span class=\"l25-virzi-line\">Aštukkua ogordah,</span><br />\n<span class=\"l25-virzi-line\">Veššeläldi, laululoinke</span><br />\n<span class=\"l25-virzi-line\">Rubiemma myö kitkömäh.</span>\n</td>\n<td style=\"vertical-align: top;\">\n<span class=\"l25-virzi-line\">Kaikki luošto, heinät poisen,</span><br />\n<span class=\"l25-virzi-line\">Štobi kažvua vällä oisen</span><br />\n<span class=\"l25-virzi-line\">Nagrehella, ogurčalla,</span><br />\n<span class=\"l25-virzi-line\">Kapussalla, juablokalla,</span><br />\n<span class=\"l25-virzi-line\">Suaharnoilla hernehellä,</span><br />\n<span class=\"l25-virzi-line\">Ogordan einehellä.</span>\n</td>\n</tr>\n</tbody>\n</table>\n<style type=\"text/css\">\n.table.l25-virzi {\n    width: max-content;\n    max-width: 100%;\n    margin-left: auto;\n    margin-right: auto;\n}\n.l25-virzi td {\n    vertical-align: top;\n    width: auto;\n}\n.l25-virzi td:first-child {\n    padding-right: 3rem;\n}\n.l25-virzi-stars {\n    font-size: 1.12em;\n}\n.l25-virzi-line {\n    font-size: 1.12em;\n    white-space: nowrap;\n}\n@media (max-width: 767px) {\n    .l25-virzi,\n    .l25-virzi tbody,\n    .l25-virzi tr,\n    .l25-virzi td {\n        display: block;\n        width: 100%;\n    }\n    .l25-virzi td:first-child {\n        padding-right: 0.5rem;\n    }\n    .l25-virzi td + td {\n        margin-top: 1.25rem;\n    }\n}\n</style>",
+            "tags": [
+                9,
+                13
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 329,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/3d5d38fb-44e6-45b0-85c0-57a0d367fa17.mp3",
+            "content_type": 14,
+            "object_id": 403,
+            "code": "25.01"
         }
     }
 ]

@@ -16,6 +16,8 @@ import FillGapWithChoiceExercise from './variants/FillGapWithChoiceExerciseCompo
 import FillTextSlotsExercise from './variants/FillTextSlotsExerciseComponent.vue';
 import MatchPairSentenceSlotExercise from './variants/MatchPairSentenceSlotExerciseComponent.vue';
 import FillWordExercise from './variants/FillWordExerciseComponent.vue';
+import FillWordChainExercise from './variants/FillWordChainExerciseComponent.vue';
+import FillBlankDictExercise from './variants/FillBlankDictExerciseComponent.vue';
 import MatchPairMultiplyExercise from './variants/MatchPairMultiplyExerciseComponent.vue';
 import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.vue';
 import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
@@ -62,6 +64,10 @@ export default {
           return FillTextSlotsExercise;
         case 'FillWord':
           return FillWordExercise;
+        case 'FillWordChain':
+          return FillWordChainExercise;
+        case 'FillBlankDict':
+          return FillBlankDictExercise;
         case 'CanvasDrawing':
           return CanvasDrawingExercise;
         case 'FindErrorHint':

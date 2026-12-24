@@ -10,7 +10,7 @@
           :selectedModuleId="selectedModuleId" @module-clicked="loadModuleContent" />
       </div>
       <div class="col-md-12 mt-2" id="lesson-frame">
-        <LessonHeaderComponent :lesson="activeLesson" v-bind="filterModuleData(['number', 'tags', 'speech'])"
+        <LessonHeaderComponent ref="lessonHeader" :lesson="activeLesson" v-bind="filterModuleData(['number', 'tags', 'speech'])"
           v-if="activeLesson" :hasPreviousModule="hasPreviousModule" :hasNextModule="hasNextModule"
           :nextLesson="nextLesson" :previousLesson="previousLesson" @previous-module="goToPreviousModule"
           @next-module="goToNextModule" @next-lesson="goToNextLesson" @previous-lesson="goToPreviousLesson" />
@@ -41,6 +41,16 @@ export default {
     ModuleContentComponent,
     LessonHeaderComponent,
     LessonListComponent,
+  },
+  provide() {
+    return {
+      openLessonDictionary: (word) => {
+        const header = this.$refs.lessonHeader;
+        if (header && typeof header.openLookup === 'function') {
+          header.openLookup(word);
+        }
+      },
+    };
   },
   data() {
     return {

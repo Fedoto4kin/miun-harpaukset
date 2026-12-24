@@ -81,7 +81,7 @@ Pos, Speech (медиа)
 | Desktop | выделение одного слова в `#lesson-frame` | floating tip «Šanakniiga» |
 | Touch | короткий тап по слову (или выделение) | нижняя панель со словом + кнопка |
 
-Компоненты: `WordSelectionLookup.vue` → `WordSearchPopupComponent` (в шапке урока). Упражнения и controls не перехватываются. На мобильных не полагаться на selection-tip рядом со словом — его перекрывает системное меню Copy/Select.
+Компоненты: `WordSelectionLookup.vue` → `WordSearchPopupComponent` (в шапке урока). Упражнения и controls не перехватываются. На мобильных не полагаться на selection-tip рядом со словом — его перекрывает системное меню Copy/Select. FillBlankDict после верной проверки открывает тот же попап через `openLessonDictionary` с леммой в поиске.
 
 ### Grammar
 
@@ -125,7 +125,10 @@ API в основном **read-only**. Запись — через Django Admin.
 | FillGapWithChoice | FillGapWithChoiceExercise | FillGapWithChoiceExerciseComponent |
 | FillTextSlots | FillTextSlotsExercise | FillTextSlotsExerciseComponent |
 | FillWord | FillWordExercise | FillWordExerciseComponent |
+| FillWordChain | FillWordChainExercise | FillWordChainExerciseComponent |
+| FillBlankDict | FillBlankDictExercise | FillBlankDictExerciseComponent |
 | CanvasDrawing | CanvasDrawingExercise | CanvasDrawingExerciseComponent |
+| Crossword | CrosswordExercise | CrosswordExerciseComponent |
 | FindErrorHint | FindErrorHintExercise | FindErrorHintExerciseComponent |
 | SortBuckets | SortBucketsExercise | SortBucketsExerciseComponent |
 

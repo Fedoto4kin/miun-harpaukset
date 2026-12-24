@@ -32,6 +32,8 @@ class ExerciseType(Enum):
     FILL_GAP_WITH_CHOICE = ("FillGapWithChoice", "Fill Gap with Choice")
     FILL_TEXT_SLOTS = ("FillTextSlots", "Fill Text Slots (word bank)")
     FILL_WORD = ("FillWord", "Fillword Game")
+    FILL_WORD_CHAIN = ("FillWordChain", "Fillword Chain")
+    FILL_BLANK_DICT = ("FillBlankDict", "Fill Blank Dict")
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
     FIND_ERROR_HINT = ("FindErrorHint", "Find Errors (key hints)")
     SORT_BUCKETS = ("SortBuckets", "Sort into Buckets")
@@ -79,12 +81,14 @@ class Exercise(models.Model):
         from ..exercises import (
             CanvasDrawingExercise,
             CrosswordExercise,
+            FillBlankDictExercise,
             FillBlankExercise,
             FillBlankTableExercise,
             FillBlankTableSlotsExercise,
             FillBlankTextExercise,
             FillGapWithChoiceExercise,
             FillTextSlotsExercise,
+            FillWordChainExercise,
             FillWordExercise,
             FindErrorHintExercise,
             InteractiveHintExercise,
@@ -102,12 +106,14 @@ class Exercise(models.Model):
             ExerciseType.CANVAS_DRAWING.value: CanvasDrawingExercise,
             ExerciseType.CROSSWORD.value: CrosswordExercise,
             ExerciseType.FILL_BLANK.value: FillBlankExercise,
+            ExerciseType.FILL_BLANK_DICT.value: FillBlankDictExercise,
             ExerciseType.FILL_BLANK_TABLE.value: FillBlankTableExercise,
             ExerciseType.FILL_BLANK_TABLE_SLOTS.value: FillBlankTableSlotsExercise,
             ExerciseType.FILL_BLANK_TEXT.value: FillBlankTextExercise,
             ExerciseType.FILL_GAP_WITH_CHOICE.value: FillGapWithChoiceExercise,
             ExerciseType.FILL_TEXT_SLOTS.value: FillTextSlotsExercise,
             ExerciseType.FILL_WORD.value: FillWordExercise,
+            ExerciseType.FILL_WORD_CHAIN.value: FillWordChainExercise,
             ExerciseType.FIND_ERROR_HINT.value: FindErrorHintExercise,
             ExerciseType.INTERACTIVE_HINT.value: InteractiveHintExercise,
             ExerciseType.MATCH_PAIR.value: MatchPairExercise,

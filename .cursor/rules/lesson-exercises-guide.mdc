@@ -14,6 +14,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 
 - **`Module.html_content`** — формулировка задания (инструкция `1.25em` + `margin-left: 40px`), банк слов, картинки.
 - **`Exercise`** — `exercise_type` + JSON `data` + `has_answers_check`.
+- Картинки карточек `FillBlankDict` (`layout: cards`) и фон `CanvasDrawing` — в `Exercise.data`; в HTML модуля остаётся инструкция.
 - **Теги** `write` / `task` / `game` / `test` — жанр; `listen` / `key` — авто по speech / `has_answers_check` (signals).
 - Не каждое задание из книги = Exercise: свободный/устный ответ → HTML-only модуль.
 
@@ -33,6 +34,8 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Лексема → предложение-слот | `MatchPairSentenceSlot` (формат pk=31!) |
 | Один word → несколько pair | `MatchPairMultiple` |
 | Филворд | `FillWord` |
+| Цепочка букв (одна строка) | `FillWordChain` |
+| Словарная лемма без закрытого ключа: столбики букв или карточки | `FillBlankDict` |
 | Рисование на фоне | `CanvasDrawing` |
 | Слова → корзины (N→M) | `SortBuckets` |
 | Таблица toži/valehuš | HTML CSS-квиз (L9.14 / L14 #13), не новый тип |
