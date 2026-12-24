@@ -18,6 +18,7 @@ class FillBlankDictExercise(ExerciseSchema):
 
         Columns layout (L25): first letters prefilled.
         Cards layout (L9.3): optional image + blank prefixes (empty = free field).
+        Grid layout (L25 #13/#14): rows of cells; first letter + exact length.
         """
         return {
             "$schema": "http://json-schema.org/draft-07/schema#",
@@ -66,6 +67,24 @@ class FillBlankDictExercise(ExerciseSchema):
                         },
                     },
                     "required": ["layout", "cards"],
+                    "additionalProperties": False,
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "layout": {"type": "string", "enum": ["grid"]},
+                        "pos": _POS_PROPERTY,
+                        "rows": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "string",
+                                "minLength": 2,
+                                "pattern": r"^\S{2,}$",
+                            },
+                        },
+                    },
+                    "required": ["layout", "rows"],
                     "additionalProperties": False,
                 },
             ],

@@ -148,7 +148,7 @@ export default {
 
 .slot-choice-sheet__option {
   text-align: left;
-  white-space: normal;
+  white-space: pre-line;
   width: 100%;
 }
 

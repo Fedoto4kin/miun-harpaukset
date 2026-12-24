@@ -55,6 +55,21 @@ class ExerciseSchemaTests(SimpleTestCase):
         with self.assertRaises(ValidationError):
             schema.validate({"columns": ["KA"], "cards": [{"blanks": [""]}]})
 
+    def test_fill_blank_dict_accepts_grid_rows(self):
+        schema = FillBlankDictExercise()
+        schema.validate(
+            {
+                "layout": "grid",
+                "rows": ["K.", "K..", "K........."],
+            }
+        )
+        with self.assertRaises(ValidationError):
+            schema.validate({"layout": "grid"})
+        with self.assertRaises(ValidationError):
+            schema.validate({"layout": "grid", "rows": ["K"]})
+        with self.assertRaises(ValidationError):
+            schema.validate({"rows": ["K.", "K.."]})
+
     def test_fill_from_letters_accepts_letters_and_words(self):
         schema = FillFromLettersExercise()
         schema.validate(

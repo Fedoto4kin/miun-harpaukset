@@ -9540,6 +9540,2139 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 146,
+        "fields": {
+            "module": 407,
+            "exercise_type": "SortBuckets",
+            "data": {
+                "buckets": [
+                    {
+                        "id": "puut",
+                        "label": "PUUT"
+                    },
+                    {
+                        "id": "linnut",
+                        "label": "LINNUT"
+                    }
+                ],
+                "items": [
+                    {
+                        "text": "tammi",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "broni",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "kiuru",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "huaba",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "niinipuu",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "tedri",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "pyy",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "tuomi",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "čirku",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "näre",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "kurgi",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "kadaja",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "harakka",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "koivu",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "leppä",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "meččo",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "šorža",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "raida",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "vetla",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "kägi",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "räbinä",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "rataš",
+                        "bucket": "linnut"
+                    },
+                    {
+                        "text": "pedäjä",
+                        "bucket": "puut"
+                    },
+                    {
+                        "text": "tikku",
+                        "bucket": "linnut"
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 147,
+        "fields": {
+            "module": 408,
+            "exercise_type": "FillGapWithChoice",
+            "data": {
+                "layout": "variants",
+                "questions": [
+                    {
+                        "text": "[*6:Šuomi]",
+                        "type": "checkbox",
+                        "variants": [
+                            "kariela",
+                            "horma",
+                            "Šuomi",
+                            "angliskoi",
+                            "ruočči"
+                        ]
+                    },
+                    {
+                        "text": "[*6:omahine]",
+                        "type": "checkbox",
+                        "variants": [
+                            "tytär",
+                            "omahine",
+                            "käly",
+                            "velli",
+                            "niälä",
+                            "appi",
+                            "tuatto"
+                        ]
+                    },
+                    {
+                        "text": "[*6:varvaš]",
+                        "type": "checkbox",
+                        "variants": [
+                            "očča",
+                            "leuga",
+                            "huuli",
+                            "nenä",
+                            "varvaš",
+                            "korva",
+                            "nägö"
+                        ]
+                    },
+                    {
+                        "text": "[*6:šeppä]",
+                        "type": "checkbox",
+                        "variants": [
+                            "myöjä",
+                            "kiändäjä",
+                            "vrača",
+                            "oštaja",
+                            "šeppä",
+                            "opaštaja"
+                        ]
+                    },
+                    {
+                        "text": "[*6:päivä]",
+                        "type": "checkbox",
+                        "variants": [
+                            "tuuli",
+                            "päivä",
+                            "vihma",
+                            "tumana",
+                            "ukonvemmel",
+                            "halla"
+                        ]
+                    },
+                    {
+                        "text": "[*6:huaba]",
+                        "type": "checkbox",
+                        "variants": [
+                            "broni",
+                            "pyy",
+                            "haukka",
+                            "huaba",
+                            "tedri",
+                            "meččo"
+                        ]
+                    },
+                    {
+                        "text": "[*6:mägrä]",
+                        "type": "checkbox",
+                        "variants": [
+                            "hiiri",
+                            "hirvi",
+                            "härgä",
+                            "mägrä",
+                            "ilveyš",
+                            "orava"
+                        ]
+                    },
+                    {
+                        "text": "[*6:koivu]",
+                        "type": "checkbox",
+                        "variants": [
+                            "koivu",
+                            "huaba",
+                            "tuomi",
+                            "pedäjä",
+                            "raida",
+                            "tammi"
+                        ]
+                    },
+                    {
+                        "text": "[*6:pordahat]",
+                        "type": "checkbox",
+                        "variants": [
+                            "pordahat",
+                            "šoppi",
+                            "sinčo",
+                            "aitta",
+                            "perti",
+                            "ubornoi"
+                        ]
+                    },
+                    {
+                        "text": "[*6:kirveš]",
+                        "type": "checkbox",
+                        "variants": [
+                            "riehtilä",
+                            "kauha",
+                            "pučči",
+                            "veičči",
+                            "kirveš",
+                            "staučča"
+                        ]
+                    },
+                    {
+                        "text": "[*6:kengä]",
+                        "type": "checkbox",
+                        "variants": [
+                            "paida",
+                            "vyö",
+                            "kengä",
+                            "räččinä",
+                            "turki",
+                            "hattu"
+                        ]
+                    },
+                    {
+                        "text": "[*6:bilbo]",
+                        "type": "checkbox",
+                        "variants": [
+                            "bilbo",
+                            "buola",
+                            "hilla",
+                            "karbalo",
+                            "mussikka",
+                            "vavarno"
+                        ]
+                    },
+                    {
+                        "text": "[*6:juablokka]",
+                        "type": "checkbox",
+                        "variants": [
+                            "nagrisʼ",
+                            "pabu",
+                            "herneh",
+                            "nuatti",
+                            "morku",
+                            "juablokka"
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 148,
+        "fields": {
+            "module": 409,
+            "exercise_type": "SortBuckets",
+            "data": {
+                "buckets": [
+                    {
+                        "id": "syodava",
+                        "label": "ŠYÖDÄVÄ"
+                    },
+                    {
+                        "id": "astiet",
+                        "label": "AŠTIET"
+                    }
+                ],
+                "items": [
+                    {
+                        "text": "rokka",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "veičči",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "pudro",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "rahka",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "šuolavakka",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "luzikka",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "sulʼčina",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "morku",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "kattila",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "luukka",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "härkin",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "čaška",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "juablokka",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "pučči",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "pada",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "voi",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "purdilo",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "jäiččä",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "torelka",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "vilka",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "leibä",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "kakkara",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "malʼlʼa",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "šiegla",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "kuore",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "riehtilä",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "herneh",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "nuatti",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "kauha",
+                        "bucket": "astiet"
+                    },
+                    {
+                        "text": "taigina",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "mezi",
+                        "bucket": "syodava"
+                    },
+                    {
+                        "text": "stopka",
+                        "bucket": "astiet"
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 149,
+        "fields": {
+            "module": 411,
+            "exercise_type": "Crossword",
+            "data": {
+                "numbered": false,
+                "hints": [
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_17.png",
+                        "alt": "alazet"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_13.png",
+                        "alt": "vyö"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_12.png",
+                        "alt": "noskat"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_02.png",
+                        "alt": "stanit"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_01.png",
+                        "alt": "paida"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_03.png",
+                        "alt": "platja"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_10.png",
+                        "alt": "räččinä"
+                    },
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_15.png",
+                        "alt": "turki"
+                    }
+                ],
+                "field": [
+                    "#####...#",
+                    "####.....",
+                    "####.....",
+                    "##......#",
+                    "......###",
+                    "#.......#",
+                    "#......##",
+                    "......###"
+                ],
+                "entries": [
+                    {
+                        "id": 1,
+                        "row": 0,
+                        "col": 5,
+                        "direction": "across",
+                        "answer": "vyö"
+                    },
+                    {
+                        "id": 2,
+                        "row": 1,
+                        "col": 4,
+                        "direction": "across",
+                        "answer": "turki"
+                    },
+                    {
+                        "id": 3,
+                        "row": 2,
+                        "col": 4,
+                        "direction": "across",
+                        "answer": "paida"
+                    },
+                    {
+                        "id": 4,
+                        "row": 3,
+                        "col": 2,
+                        "direction": "across",
+                        "answer": "platja"
+                    },
+                    {
+                        "id": 5,
+                        "row": 4,
+                        "col": 0,
+                        "direction": "across",
+                        "answer": "noskat"
+                    },
+                    {
+                        "id": 6,
+                        "row": 5,
+                        "col": 1,
+                        "direction": "across",
+                        "answer": "räččinä"
+                    },
+                    {
+                        "id": 7,
+                        "row": 6,
+                        "col": 1,
+                        "direction": "across",
+                        "answer": "alazet"
+                    },
+                    {
+                        "id": 8,
+                        "row": 7,
+                        "col": 0,
+                        "direction": "across",
+                        "answer": "stanit"
+                    },
+                    {
+                        "id": 9,
+                        "row": 0,
+                        "col": 5,
+                        "direction": "down",
+                        "answer": "vuattiet",
+                        "prefilled": true
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 150,
+        "fields": {
+            "module": 412,
+            "exercise_type": "FillWord",
+            "data": {
+                "field": [
+                    "libaarža",
+                    "ečlävmäh",
+                    "hmähtörä",
+                    "blammägd",
+                    "okkoaški",
+                    "phebouug",
+                    "okanntko",
+                    "ččiaeako"
+                ],
+                "words": [
+                    "čiba",
+                    "varža",
+                    "lähtömä",
+                    "härgä",
+                    "bokko",
+                    "lammaš",
+                    "digo",
+                    "počči",
+                    "hebone",
+                    "kukko",
+                    "kana",
+                    "utʼa",
+                    "lehmä"
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 151,
+        "fields": {
+            "module": 413,
+            "exercise_type": "MatchPair",
+            "data": {
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "word": "yö",
+                                "pair": "päivä",
+                                "example": true
+                            },
+                            {
+                                "word": "kargie",
+                                "pair": "magie"
+                            },
+                            {
+                                "word": "šalvata",
+                                "pair": "avata"
+                            },
+                            {
+                                "word": "eglein",
+                                "pair": "huomena"
+                            },
+                            {
+                                "word": "talvi",
+                                "pair": "kežä"
+                            },
+                            {
+                                "word": "mušta",
+                                "pair": "valgie"
+                            },
+                            {
+                                "word": "ottua",
+                                "pair": "andua"
+                            },
+                            {
+                                "word": "hilʼlʼah",
+                                "pair": "ruttoh"
+                            },
+                            {
+                                "word": "šoma",
+                                "pair": "tuhma"
+                            },
+                            {
+                                "word": "edähänä",
+                                "pair": "läššä"
+                            },
+                            {
+                                "word": "ruadopäivä",
+                                "pair": "joudupäivä"
+                            },
+                            {
+                                "word": "važen",
+                                "pair": "oigie"
+                            },
+                            {
+                                "word": "kaida",
+                                "pair": "levie"
+                            },
+                            {
+                                "word": "myyvä",
+                                "pair": "oštua"
+                            },
+                            {
+                                "word": "ruadaja",
+                                "pair": "laiska"
+                            },
+                            {
+                                "word": "rigeneh",
+                                "pair": "harvah"
+                            },
+                            {
+                                "word": "kylä",
+                                "pair": "linna"
+                            },
+                            {
+                                "word": "šagie",
+                                "pair": "harva"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 152,
+        "fields": {
+            "module": 414,
+            "exercise_type": "FillBlankDict",
+            "data": {
+                "layout": "grid",
+                "rows": [
+                    "K.",
+                    "K..",
+                    "K...",
+                    "K....",
+                    "K.....",
+                    "K......",
+                    "K.......",
+                    "K........",
+                    "K........."
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 153,
+        "fields": {
+            "module": 415,
+            "exercise_type": "FillBlankDict",
+            "data": {
+                "layout": "grid",
+                "rows": [
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š....",
+                    "Š...."
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 154,
+        "fields": {
+            "module": 416,
+            "exercise_type": "MatchPair",
+            "data": {
+                "layout": "rows",
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "word": "Hyvä kello",
+                                "pair": "edäh kuuluu."
+                            },
+                            {
+                                "word": "Eu kaikilla yksi šomuš,",
+                                "pair": "kaikilla on yksi nuoruš."
+                            },
+                            {
+                                "word": "I kullašta läbi",
+                                "pair": "kyynelʼ tippuu."
+                            },
+                            {
+                                "word": "I pieni kando",
+                                "pair": "rejen kumuau."
+                            },
+                            {
+                                "word": "Ijäkši",
+                                "pair": "nimidä et varušša."
+                            },
+                            {
+                                "word": "Jogo linduzella",
+                                "pair": "on oma iäni."
+                            },
+                            {
+                                "word": "Luutta",
+                                "pair": "liha ei kažva."
+                            },
+                            {
+                                "word": "Midä enämmän eläy,",
+                                "pair": "šidä enämmän tiijuštau."
+                            },
+                            {
+                                "word": "Missä hoikka,",
+                                "pair": "šiidä i poikki."
+                            },
+                            {
+                                "word": "Parembi andua,",
+                                "pair": "mi ottua."
+                            },
+                            {
+                                "word": "Ristikanžan igä",
+                                "pair": "on kirjavembi tikkua."
+                            },
+                            {
+                                "word": "Šuuda viärissä,",
+                                "pair": "omua puolissa."
+                            },
+                            {
+                                "word": "Tervehyš",
+                                "pair": "on ilmalla paraš."
+                            },
+                            {
+                                "word": "Työdä ruat,",
+                                "pair": "niin leibiä šuat."
+                            },
+                            {
+                                "word": "Uuži vašta",
+                                "pair": "paremmin pyyhkiy."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 155,
+        "fields": {
+            "module": 417,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "cols": 6,
+                "rows": 24,
+                "class": [
+                    "text-center",
+                    "table-bordered"
+                ],
+                "table": [
+                    [
+                        {
+                            "class": [
+                                "table-active"
+                            ],
+                            "content": ""
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "kukka"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "kurgi"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "yö"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "kieli"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "hammaš"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "rowspan": 11,
+                            "content": "<span style=\"writing-mode: sideways-lr; display: inline-block;\">yksikkö</span>"
+                        },
+                        {
+                            "content": "{kukan}"
+                        },
+                        {
+                            "content": "[5*:kurren]"
+                        },
+                        {
+                            "content": "[5*:yön]"
+                        },
+                        {
+                            "content": "[5*:kielen]"
+                        },
+                        {
+                            "content": "[5*:hambahan]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkua}"
+                        },
+                        {
+                            "content": "[5*:kurgie]"
+                        },
+                        {
+                            "content": "[5*:yödä]"
+                        },
+                        {
+                            "content": "[5*:kieldä]"
+                        },
+                        {
+                            "content": "[5*:hammašta]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkana}"
+                        },
+                        {
+                            "content": "[5*:kurgena]"
+                        },
+                        {
+                            "content": "[5*:yönä]"
+                        },
+                        {
+                            "content": "[5*:kielenä]"
+                        },
+                        {
+                            "content": "[5*:hambahana]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukakši}"
+                        },
+                        {
+                            "content": "[5*:kurrekši]"
+                        },
+                        {
+                            "content": "[5*:yökši]"
+                        },
+                        {
+                            "content": "[5*:kielekši]"
+                        },
+                        {
+                            "content": "[5*:hambahakši]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukašša}"
+                        },
+                        {
+                            "content": "[5*:kurrešša]"
+                        },
+                        {
+                            "content": "[5*:yöššä]"
+                        },
+                        {
+                            "content": "[5*:kieleššä]"
+                        },
+                        {
+                            "content": "[5*:hambahašša]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukašta}"
+                        },
+                        {
+                            "content": "[5*:kurrešta]"
+                        },
+                        {
+                            "content": "[5*:yöštä]"
+                        },
+                        {
+                            "content": "[5*:kieleštä]"
+                        },
+                        {
+                            "content": "[5*:hambahašta]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkah}"
+                        },
+                        {
+                            "content": "[5*:kurgeh]"
+                        },
+                        {
+                            "content": "[5*:yöh]"
+                        },
+                        {
+                            "content": "[5*:kieleh]"
+                        },
+                        {
+                            "content": "[5*:hambahah]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukalla}"
+                        },
+                        {
+                            "content": "[5*:kurrella]"
+                        },
+                        {
+                            "content": "[5*:yöllä]"
+                        },
+                        {
+                            "content": "[5*:kielellä]"
+                        },
+                        {
+                            "content": "[5*:hambahalla]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukalda}"
+                        },
+                        {
+                            "content": "[5*:kurrelda]"
+                        },
+                        {
+                            "content": "[5*:yöldä]"
+                        },
+                        {
+                            "content": "[5*:kieleldä]"
+                        },
+                        {
+                            "content": "[5*:hambahalda]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukanke}"
+                        },
+                        {
+                            "content": "[5*:kurrenke]"
+                        },
+                        {
+                            "content": "[5*:yönke]"
+                        },
+                        {
+                            "content": "[5*:kielenke]"
+                        },
+                        {
+                            "content": "[5*:hambahanke]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukatta}"
+                        },
+                        {
+                            "content": "[5*:kurretta]"
+                        },
+                        {
+                            "content": "[5*:yöttä]"
+                        },
+                        {
+                            "content": "[5*:kielettä]"
+                        },
+                        {
+                            "content": "[5*:hambahatta]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "rowspan": 12,
+                            "content": "<span style=\"writing-mode: sideways-lr; display: inline-block;\">monikko</span>"
+                        },
+                        {
+                            "content": "{kukat}"
+                        },
+                        {
+                            "content": "[5*:kurret]"
+                        },
+                        {
+                            "content": "[5*:yöt]"
+                        },
+                        {
+                            "content": "[5*:kielet]"
+                        },
+                        {
+                            "content": "[5*:hambahat]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukin}"
+                        },
+                        {
+                            "content": "[5*:kurrin]"
+                        },
+                        {
+                            "content": "[5*:yölöin]"
+                        },
+                        {
+                            "content": "[5*:kielin]"
+                        },
+                        {
+                            "content": "[5*:hambahin]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkie}"
+                        },
+                        {
+                            "content": "[5*:kurgie]"
+                        },
+                        {
+                            "content": "[5*:yölöidä]"
+                        },
+                        {
+                            "content": "[5*:kielie]"
+                        },
+                        {
+                            "content": "[5*:hambahie]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkina}"
+                        },
+                        {
+                            "content": "[5*:kurgina]"
+                        },
+                        {
+                            "content": "[5*:yölöinä]"
+                        },
+                        {
+                            "content": "[5*:kielinä]"
+                        },
+                        {
+                            "content": "[5*:hambahina]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukiksi}"
+                        },
+                        {
+                            "content": "[5*:kurriksi]"
+                        },
+                        {
+                            "content": "[5*:yölöiksi]"
+                        },
+                        {
+                            "content": "[5*:kieliksi]"
+                        },
+                        {
+                            "content": "[5*:hambahiksi]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukissa}"
+                        },
+                        {
+                            "content": "[5*:kurrissa]"
+                        },
+                        {
+                            "content": "[5*:yölöissä]"
+                        },
+                        {
+                            "content": "[5*:kielissä]"
+                        },
+                        {
+                            "content": "[5*:hambahissa]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukista}"
+                        },
+                        {
+                            "content": "[5*:kurrista]"
+                        },
+                        {
+                            "content": "[5*:yölöistä]"
+                        },
+                        {
+                            "content": "[5*:kielistä]"
+                        },
+                        {
+                            "content": "[5*:hambahista]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukkih}"
+                        },
+                        {
+                            "content": "[5*:kurgih]"
+                        },
+                        {
+                            "content": "[5*:yölöih]"
+                        },
+                        {
+                            "content": "[5*:kielih]"
+                        },
+                        {
+                            "content": "[5*:hambahih]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukilla}"
+                        },
+                        {
+                            "content": "[5*:kurrilla]"
+                        },
+                        {
+                            "content": "[5*:yölöillä]"
+                        },
+                        {
+                            "content": "[5*:kielillä]"
+                        },
+                        {
+                            "content": "[5*:hambahilla]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukilda}"
+                        },
+                        {
+                            "content": "[5*:kurrilda]"
+                        },
+                        {
+                            "content": "[5*:yölöildä]"
+                        },
+                        {
+                            "content": "[5*:kielildä]"
+                        },
+                        {
+                            "content": "[5*:hambahilda]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukinke}"
+                        },
+                        {
+                            "content": "[5*:kurrinke]"
+                        },
+                        {
+                            "content": "[5*:yölöinke]"
+                        },
+                        {
+                            "content": "[5*:kielinke]"
+                        },
+                        {
+                            "content": "[5*:hambahinke]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{kukitta}"
+                        },
+                        {
+                            "content": "[5*:kurritta]"
+                        },
+                        {
+                            "content": "[5*:yölöittä]"
+                        },
+                        {
+                            "content": "[5*:kielittä]"
+                        },
+                        {
+                            "content": "[5*:hambahitta]"
+                        }
+                    ]
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 156,
+        "fields": {
+            "module": 418,
+            "exercise_type": "FillTextSlots",
+            "data": {
+                "text": "Tahon šanuo omua [*6:mieldä] muamon kielen unahtomizeh näh. Nikellä ei šua unahtua omua [*6:kieldä]. Že, min šanelen mie täššä, ylen äijäldi pohodiu [*7:šuarnah]. Vain že oli [*4:toži], uškokkua.\n\nYheššä pereheššä [*6:tuatto] da muamo työnnettih poijan mieroh ruadamah, [*6:dengua] šuamah. Pereh eli keyhäldi. Viizi [*6:vuotta] oli poiga mierošša. [*5:kodih|Kodih] tuli ni šanua ei malta omah kieleh šanuo. Šanou: ”Nimidä en muissa.” Muamolla lieni [*5:gorʼa]. Rubei hiän itkömäh: ”Kuinbua, poigane, rubiemma šiunke pagizomah?” Šyömäh kuččuu, [*4:šuuh] ožuttau.\n\nTuatto lämmitti poijalla [*5:kylyn]. Lähettih kylyh kylbimäh. ”Istuoče, poiga, palatilla, mie luon [*6:löylyö]” – šanou tuatto. Kerran loi, toizen loi da vielä i [*9:kolmannen] kerran viškai. Poiga möngähti palatilla šuurella [*7:iänellä] karielakši: ”Midä, tuatto, šie šielä ruat, miulda jo [*6:korvat] palettih!” Kočahti palatilda da hyppiämäh alašti [*7:pihalla].\n\nTuatolla šidä vain i pidi, nagramah rubei: ”Midä, [*9:poigazeni], oma kyly oman kielen ando?”\n\nTulou poiga kylyštä kodih, kyžyy [*8:muamolda]: ”Ongo, muamo, miula korvat piäššä?” Muamo rubei voivottamah. Ei hiän uššo, što poiga on [*6:terveh], muissutti oman kielen. Nyt hänenke voit paissa omah rukah.\n\nHotʼ kymmenen vuotta voit olla muuvualla, a oma kieli nikonža ei unahtuače.",
+                "variants": [
+                    "šuuh",
+                    "iänellä",
+                    "pihalla",
+                    "kieldä",
+                    "šuarnah",
+                    "muamolda",
+                    "löylyö",
+                    "korvat",
+                    "tuatto",
+                    "gorʼa",
+                    "mieldä",
+                    "poigazeni",
+                    "kolmannen",
+                    "toži",
+                    "dengua",
+                    "vuotta",
+                    "kodih",
+                    "kylyn",
+                    "terveh"
+                ],
+                "afterWord": "<p style=\"text-align: right; margin-bottom: 0;\"><em><span style=\"font-size:1em;\">A. Bojarinova (Armaš šana -kniigašta)</span></em></p>",
+                "title": "<h4 style=\"text-align: center; margin-bottom: 0;\"><strong>Tämä oli toži</strong></h4>"
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 157,
+        "fields": {
+            "module": 419,
+            "exercise_type": "InteractiveHint",
+            "data": {
+                "layout": "full",
+                "questions": [
+                    {
+                        "text": "Eule ni kirveštä, ni veistä, a huonehen luadiu.",
+                        "answer": "Pežo",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Härgänä möngyy, linduna lendäy.",
+                        "answer": "Börö",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Täyži haudane kullasʼtʼa kerästä.",
+                        "answer": "Hiilet hiilokšešša",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Mužikka aštuu, kuudoma šelläššä.",
+                        "answer": "Kirveš",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Iče on alašti, a šoba on sizelissä.",
+                        "answer": "Tuohuš",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Akkane šadapaikkane, ken ottau, že itköy.",
+                        "answer": "Luukka",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Šie čikkone šigäli, mie tägäli – yhteh yöšijazet.",
+                        "answer": "Vyö",
+                        "hint_button": true
+                    },
+                    {
+                        "text": "Mi on kaikelda ilmalda boikoin.",
+                        "answer": "Mieli",
+                        "hint_button": true
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 158,
+        "fields": {
+            "module": 420,
+            "exercise_type": "FillBlankTable",
+            "data": {
+                "cols": 7,
+                "rows": 32,
+                "class": [
+                    "text-center",
+                    "table-bordered"
+                ],
+                "table": [
+                    [
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "colspan": 2,
+                            "content": "I inf."
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "andua"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "ottua"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "myyvä"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "purra"
+                        },
+                        {
+                            "class": [
+                                "table-info",
+                                "fw-bold"
+                            ],
+                            "content": "kizata"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "rowspan": 16,
+                            "content": "<span style=\"writing-mode: sideways-lr; display: inline-block;\">indikativa</span>"
+                        },
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "rowspan": 8,
+                            "content": "<span style=\"writing-mode: sideways-lr; display: inline-block;\">prezensa</span>"
+                        },
+                        {
+                            "content": "{annan}"
+                        },
+                        {
+                            "content": "[4*:otan]"
+                        },
+                        {
+                            "content": "[4*:myön]"
+                        },
+                        {
+                            "content": "[4*:puren]"
+                        },
+                        {
+                            "content": "[5*:kizuan]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{en anna}"
+                        },
+                        {
+                            "content": "[6*:en ota]"
+                        },
+                        {
+                            "content": "[6*:en myö]"
+                        },
+                        {
+                            "content": "[6*:en pure]"
+                        },
+                        {
+                            "content": "[6*:en kizua]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annat}"
+                        },
+                        {
+                            "content": "[4*:otat]"
+                        },
+                        {
+                            "content": "[4*:myöt]"
+                        },
+                        {
+                            "content": "[4*:puret]"
+                        },
+                        {
+                            "content": "[5*:kizuat]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andau}"
+                        },
+                        {
+                            "content": "[4*:ottau]"
+                        },
+                        {
+                            "content": "[4*:myöy]"
+                        },
+                        {
+                            "content": "[4*:purou]"
+                        },
+                        {
+                            "content": "[5*:kizuau]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annamma}"
+                        },
+                        {
+                            "content": "[5*:otamma]"
+                        },
+                        {
+                            "content": "[5*:myömmä]"
+                        },
+                        {
+                            "content": "[5*:puremma]"
+                        },
+                        {
+                            "content": "[5*:kizuamma]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annatta}"
+                        },
+                        {
+                            "content": "[5*:otatta]"
+                        },
+                        {
+                            "content": "[5*:myöttä]"
+                        },
+                        {
+                            "content": "[5*:puretta]"
+                        },
+                        {
+                            "content": "[5*:kizuatta]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annetah}"
+                        },
+                        {
+                            "content": "[5*:otetah]"
+                        },
+                        {
+                            "content": "[5*:myyväh]"
+                        },
+                        {
+                            "content": "[5*:purrah]"
+                        },
+                        {
+                            "content": "[5*:kizatah]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{ei anneta}"
+                        },
+                        {
+                            "content": "[6*:ei oteta]"
+                        },
+                        {
+                            "content": "[6*:ei myyvä]"
+                        },
+                        {
+                            "content": "[6*:ei purra]"
+                        },
+                        {
+                            "content": "[6*:ei kizata]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "rowspan": 8,
+                            "content": "<span style=\"writing-mode: sideways-lr; display: inline-block;\">imperfekta</span>"
+                        },
+                        {
+                            "content": "{annoin}"
+                        },
+                        {
+                            "content": "[4*:otin]"
+                        },
+                        {
+                            "content": "[4*:möin]"
+                        },
+                        {
+                            "content": "[4*:purin]"
+                        },
+                        {
+                            "content": "[5*:kizain]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{en andan}"
+                        },
+                        {
+                            "content": "[6*:en ottan]"
+                        },
+                        {
+                            "content": "[6*:en myönyn]"
+                        },
+                        {
+                            "content": "[6*:en purrun]"
+                        },
+                        {
+                            "content": "[6*:en kizannun]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annoit}"
+                        },
+                        {
+                            "content": "[4*:otit]"
+                        },
+                        {
+                            "content": "[4*:möit]"
+                        },
+                        {
+                            "content": "[4*:purit]"
+                        },
+                        {
+                            "content": "[5*:kizait]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{ando}"
+                        },
+                        {
+                            "content": "[4*:otti]"
+                        },
+                        {
+                            "content": "[4*:möi]"
+                        },
+                        {
+                            "content": "[4*:puri]"
+                        },
+                        {
+                            "content": "[4*:kizai]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andoma}"
+                        },
+                        {
+                            "content": "[5*:ottima]"
+                        },
+                        {
+                            "content": "[5*:möimmä]"
+                        },
+                        {
+                            "content": "[5*:purima]"
+                        },
+                        {
+                            "content": "[5*:kizaimma]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andoja}"
+                        },
+                        {
+                            "content": "[5*:ottija]"
+                        },
+                        {
+                            "content": "[5*:möittä]"
+                        },
+                        {
+                            "content": "[5*:purija]"
+                        },
+                        {
+                            "content": "[5*:kizaitta]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annettih}"
+                        },
+                        {
+                            "content": "[5*:otettih]"
+                        },
+                        {
+                            "content": "[5*:myödih]"
+                        },
+                        {
+                            "content": "[5*:purdih]"
+                        },
+                        {
+                            "content": "[5*:kizattih]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{ei annettu}"
+                        },
+                        {
+                            "content": "[6*:ei otettu]"
+                        },
+                        {
+                            "content": "[6*:ei myödy]"
+                        },
+                        {
+                            "content": "[6*:ei purdu]"
+                        },
+                        {
+                            "content": "[6*:ei kizattu]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "colspan": 2,
+                            "rowspan": 2,
+                            "content": "imper."
+                        },
+                        {
+                            "content": "{anna}"
+                        },
+                        {
+                            "content": "[4*:ota]"
+                        },
+                        {
+                            "content": "[4*:myö]"
+                        },
+                        {
+                            "content": "[4*:pure]"
+                        },
+                        {
+                            "content": "[4*:kizua]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andakkua}"
+                        },
+                        {
+                            "content": "[5*:ottakkua]"
+                        },
+                        {
+                            "content": "[5*:myögiä]"
+                        },
+                        {
+                            "content": "[5*:purgua]"
+                        },
+                        {
+                            "content": "[5*:kizakkua]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "colspan": 2,
+                            "rowspan": 7,
+                            "content": "kond."
+                        },
+                        {
+                            "content": "{andazin}"
+                        },
+                        {
+                            "content": "[5*:ottazin]"
+                        },
+                        {
+                            "content": "[5*:möizin]"
+                        },
+                        {
+                            "content": "[5*:purizin]"
+                        },
+                        {
+                            "content": "[5*:kizaizin]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{en andaisʼ}"
+                        },
+                        {
+                            "content": "[6*:en ottaisʼ]"
+                        },
+                        {
+                            "content": "[6*:en möisʼ]"
+                        },
+                        {
+                            "content": "[6*:en purisʼ]"
+                        },
+                        {
+                            "content": "[6*:en kizaisʼ]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andazit}"
+                        },
+                        {
+                            "content": "[5*:ottazit]"
+                        },
+                        {
+                            "content": "[5*:möizit]"
+                        },
+                        {
+                            "content": "[5*:purizit]"
+                        },
+                        {
+                            "content": "[5*:kizaizit]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andaisʼ}"
+                        },
+                        {
+                            "content": "[5*:ottaisʼ]"
+                        },
+                        {
+                            "content": "[4*:möisʼ]"
+                        },
+                        {
+                            "content": "[4*:purisʼ]"
+                        },
+                        {
+                            "content": "[5*:kizaisʼ]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andazima}"
+                        },
+                        {
+                            "content": "[5*:ottazima]"
+                        },
+                        {
+                            "content": "[5*:möizimä]"
+                        },
+                        {
+                            "content": "[5*:purizima]"
+                        },
+                        {
+                            "content": "[6*:kizaizima]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andazija}"
+                        },
+                        {
+                            "content": "[5*:ottazija]"
+                        },
+                        {
+                            "content": "[5*:möizijä]"
+                        },
+                        {
+                            "content": "[5*:purizija]"
+                        },
+                        {
+                            "content": "[6*:kizaizija]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annettaisʼ}"
+                        },
+                        {
+                            "content": "[5*:otettaisʼ]"
+                        },
+                        {
+                            "content": "[5*:myödäisʼ]"
+                        },
+                        {
+                            "content": "[5*:purdaisʼ]"
+                        },
+                        {
+                            "content": "[6*:kizattaisʼ]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "colspan": 2,
+                            "rowspan": 2,
+                            "content": "inf."
+                        },
+                        {
+                            "content": "{anduasʼsʼa}"
+                        },
+                        {
+                            "content": "[5*:ottuasʼsʼa]"
+                        },
+                        {
+                            "content": "[5*:myyveššä]"
+                        },
+                        {
+                            "content": "[5*:purrešša]"
+                        },
+                        {
+                            "content": "[6*:kizatešša]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andamah}"
+                        },
+                        {
+                            "content": "[5*:ottamah]"
+                        },
+                        {
+                            "content": "[5*:myömäh]"
+                        },
+                        {
+                            "content": "[5*:puromah]"
+                        },
+                        {
+                            "content": "[5*:kizuamah]"
+                        }
+                    ],
+                    [
+                        {
+                            "class": [
+                                "table-warning",
+                                "fw-bold",
+                                "align-middle"
+                            ],
+                            "colspan": 2,
+                            "rowspan": 4,
+                            "content": "prič."
+                        },
+                        {
+                            "content": "{andaja}"
+                        },
+                        {
+                            "content": "[5*:ottaja]"
+                        },
+                        {
+                            "content": "[4*:myöjä]"
+                        },
+                        {
+                            "content": "[5*:purija]"
+                        },
+                        {
+                            "content": "[5*:kizuaja]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{andannun}"
+                        },
+                        {
+                            "content": "[5*:ottannun]"
+                        },
+                        {
+                            "content": "[5*:myönyn]"
+                        },
+                        {
+                            "content": "[5*:purrun]"
+                        },
+                        {
+                            "content": "[5*:kizannun]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annettava}"
+                        },
+                        {
+                            "content": "[5*:otettava]"
+                        },
+                        {
+                            "content": "[5*:myödävä]"
+                        },
+                        {
+                            "content": "[5*:purdava]"
+                        },
+                        {
+                            "content": "[6*:kizattava]"
+                        }
+                    ],
+                    [
+                        {
+                            "content": "{annettu}"
+                        },
+                        {
+                            "content": "[5*:otettu]"
+                        },
+                        {
+                            "content": "[4*:myödy]"
+                        },
+                        {
+                            "content": "[4*:purdu]"
+                        },
+                        {
+                            "content": "[5*:kizattu]"
+                        }
+                    ]
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 159,
+        "fields": {
+            "module": 421,
+            "exercise_type": "FillBlankText",
+            "data": {
+                "texts": [
+                    {
+                        "text": [
+                            "Ninazella mama [7*:šaneli{šanella|imperf.}] šuarnan hukkah näh, a Ninane pikkarane oli, [7*:dogadi{dogadie|imperf.}] šeinällä oman kuvahazen – [9*:pölläšty{pölläštyö|imperf.}]. Duumaiči, tämä on hukka. [10*:Kiännäldi{Kiännäldiä|imperf.}] piän, i kuvahane šeinällä [10*:kiännyldi{kiännyldiä|imperf.}]. Vielä enämmäldi Ninane [9*:pölläšty{pölläštyö|imperf.}], [6*:rubei{ruveta|imperf.}] äijäldi itkömäh.",
+                            "Muamoh [5*:kyžy{kyžyö|imperf.}] häneldä:",
+                            "– Šie midä [5*:itet{itkie|prez.}]?",
+                            "Ninane i [5*:šano{šanuo|imperf.}]:",
+                            "– Hukka šeinällä [5*:istuu{istuo|prez.}]. Seičas [6*:tahto{tahtuo|imperf.}] miuh kočahtua.",
+                            "[10*:Silitäldi{Silitäldiä|imperf.}] muamoh Ninazen piädä, [8*:aleutti{aleuttua|imperf.}]:",
+                            "– Gluuppane miun tyttörukkane, tämä on šiun kuvahane. Šeizauvu šeiniä vaš, tuaš hänen [7*:dogadit{dogadie|prez.}].",
+                            "[9*:Šeizaudu{Šeizauduo|imperf.}] Nina šeiniä vaš i lieni šeinällä kuvahane. [10*:Kočahaldi{Kočahaldua|imperf.}] Nina i kuvahane niin že [10*:kočahaldi{kočahaldua|imperf.}]. Veššelä lieni Ninazella. [8*:Logahti{Logahtua|imperf.}] hiän nagramah i šiidä šuat ei [6*:ruvennun{ruveta|imperf.}] varajamah kuvahasʼtʼa."
+                        ]
+                    }
+                ],
+                "afterWord": "<p style=\"text-align: right; margin-bottom: 0;\"><em><span style=\"font-size:1em;\">Aleksandr Neverov</span></em></p>\n<p style=\"text-align: right; margin-bottom: 0;\"><em><span style=\"font-size:1em;\">(Karielan kielen učebnikka -kniigašta)</span></em></p>"
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 160,
+        "fields": {
+            "module": 422,
+            "exercise_type": "MatchPair",
+            "data": {
+                "layout": "rows",
+                "stack": true,
+                "questions": [
+                    {
+                        "pairs": [
+                            {
+                                "word": "Istuu tyttö ikkunalla,\nŠyöttäy lašta talkunalla.",
+                                "pair": "Talkuna že muigie,\nTytöllä on huigie.",
+                                "example": true
+                            },
+                            {
+                                "word": "Läksi vara koista,\nŠanoin eči toista.",
+                                "pair": "Löydi hiän uudizen\nViizitoistavuodizen."
+                            },
+                            {
+                                "word": "Miun varane edähänä,\nTyöndi miula kirjazen,",
+                                "pair": "A mie luvin, muhahin,\nAmmuin hänen unahin"
+                            },
+                            {
+                                "word": "Piiččozet kuadiet,\nKoštone paida,",
+                                "pair": "Vielä kerran tullet,\nLieu panna aida."
+                            },
+                            {
+                                "word": "Tuldih meilä suatot,\nKolme hyviä mulʼuo,",
+                                "pair": "Šolahin mie karžinah,\nToin mie heilä bulʼuo."
+                            },
+                            {
+                                "word": "Višivaičin paikkazen,\nOman nimen kirjutin.",
+                                "pair": "Varazešša čuajuo join,\nStolan alla kirvotin."
+                            },
+                            {
+                                "word": "Ei kukita, ei kukita\nGorazella kukkazet.",
+                                "pair": "Ei šuorita, ei šuorita\nEdähizet brihazet."
+                            },
+                            {
+                                "word": "Alazet kaidazet,\nPiälyštäzet muštazet,",
+                                "pair": "Kiberät käbälät,\nVarajan, što miun jätät."
+                            }
+                        ]
+                    }
+                ]
+            },
+            "has_answers_check": true,
+            "order": 1
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -23338,6 +25471,488 @@
             "tags": [
                 7,
                 15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 407,
+        "fields": {
+            "lesson": 25,
+            "number": 6,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Missä ollah puut, missä linnut?</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 330,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/300c2685-1d2d-477f-9843-3f7602c5d2c8.mp3",
+            "content_type": 14,
+            "object_id": 407,
+            "code": "25.02"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 408,
+        "fields": {
+            "lesson": 25,
+            "number": 7,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Ota poisʼ liiga šana.</strong></span></p>",
+            "tags": [
+                7,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 409,
+        "fields": {
+            "lesson": 25,
+            "number": 8,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Midä voiččou šyyvä, midä ei?</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 410,
+        "fields": {
+            "lesson": 25,
+            "number": 9,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Midä šyömistä voiččou varuštua täštä. Luaji kolme receptua.</strong></span></p>\n\n<p style=\"margin-left: 40px;\"><span style=\"font-size:1.12em;\">– muajuablokka, ogurča, morku, jäiččä, liha, herneh, luukka<br />\n– jauho, pesku, jäiččä, voi, juablokka<br />\n– maido, šuurima, pesku, šuola, voi</span></p>",
+            "tags": [
+                2
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 411,
+        "fields": {
+            "lesson": 25,
+            "number": 10,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane šanat näin, štobi viidiis oigie šanarissikkö.</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 412,
+        "fields": {
+            "lesson": 25,
+            "number": 11,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kedä on tanhuošša?</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 413,
+        "fields": {
+            "lesson": 25,
+            "number": 12,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä jogo šanalla vaštamieline.</strong></span></p>",
+            "tags": [
+                7,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 331,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/b1418370-0849-449f-9d96-162df5ea63ae.mp3",
+            "content_type": 14,
+            "object_id": 413,
+            "code": "25.03"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 414,
+        "fields": {
+            "lesson": 25,
+            "number": 13,
+            "html_content": "<h3 style=\"text-align: center;\"><strong>Täyvennä</strong></h3>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 415,
+        "fields": {
+            "lesson": 25,
+            "number": 14,
+            "html_content": "<h3 style=\"text-align: center;\"><strong>Täyvennä</strong></h3>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 416,
+        "fields": {
+            "lesson": 25,
+            "number": 15,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Yhteytä šanapolviloin enžimäne puoli toizenke puolenke.</strong></span></p>",
+            "tags": [
+                6,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 332,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/9f8bf2e0-b4e2-4817-810b-5946f209271a.mp3",
+            "content_type": 14,
+            "object_id": 416,
+            "code": "25.04"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 417,
+        "fields": {
+            "lesson": 25,
+            "number": 16,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane nimišanat kaikkih muutokših yksiköššä da monikošša.</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 418,
+        "fields": {
+            "lesson": 25,
+            "number": 17,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Pane oigiet nimišanat tekstah.</strong></span></p>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 333,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/72679a09-8e9e-4178-8f09-51616baf7483.mp3",
+            "content_type": 14,
+            "object_id": 418,
+            "code": "25.05"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 419,
+        "fields": {
+            "lesson": 25,
+            "number": 18,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Arvautukšet</strong></span></p>",
+            "tags": [
+                8,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 334,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/2e5a5ffb-770d-4a47-bb24-c0464894d686.mp3",
+            "content_type": 14,
+            "object_id": 419,
+            "code": "25.06"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 420,
+        "fields": {
+            "lesson": 25,
+            "number": 19,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Muuta aziešanat.</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 421,
+        "fields": {
+            "lesson": 25,
+            "number": 20,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Muuta oigieh ažiešanat.</strong></span></p>\n\n<h4 style=\"text-align: center;\"><strong>Hukka šeinällä</strong></h4>",
+            "tags": [
+                11,
+                13,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.lessonspeech",
+        "pk": 335,
+        "fields": {
+            "text": "",
+            "mp3": "lessons/25/061bbfbe-4acb-406e-9776-f87a3489b23b.mp3",
+            "content_type": 14,
+            "object_id": 421,
+            "code": "25.07"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 422,
+        "fields": {
+            "lesson": 25,
+            "number": 21,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luaji častuškat da laula nämä.</strong></span></p>",
+            "tags": [
+                7,
+                10,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 423,
+        "fields": {
+            "lesson": 25,
+            "number": 22,
+            "html_content": "<h4 style=\"text-align: center;\"><strong>Ožakaš käzi</strong></h4>\n\n<p><span style=\"font-size:1.12em;\">Kerran, ei tuulizʼalla šiällä, što i lehti puušta ei liikahtan, istu pikkarane Iro juablokkapuun alla omašša ogordašša. Tyttöne kaččo kuin čirone kizai puun lehtilöinke, kuin taivašta myötʼ lennettih pilvezet, kuin piäkšyöt kizattih toine toizenke. I täššä hiän kekši kuin edähizeštä čolapaččahašta taivahah nouzi šuuri čolaroju. Tämä mušta pilvi, čolaroju, rubei pyörimäh juablokkapuun da sliivapuun ladvoin keššeššä. Iro ynnäh häpšisty. Tämänmuosʼtʼa čuudua hiän vielä ei nähnyn omalla pienellä ijällä, no kekši, što tämä uuži roju eččiy iččiellä varoin uutta kodie.</span></p>\n\n<p><span style=\"font-size:1.12em;\">– Roju, roju! – rubei ravizomah Iro i boiko läksi hyppiämäh čanan luoh. Hiän katkai oriehapuušta vaštazen, čerpni kauhalla čanašta vettä da hypyllä läksi brizguttamah vejellä čolarojuo. Tyttö brizgutti rojuh kuni vezi ei loppiečen. Roju rubei hilʼlʼakkazin istuočomah sliivapuun ladvah.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Iro muissutti kuin deda šano, što pidäy brizguttua rojuh, štobi čolat duumaidaisʼ što rubei vihmumah da ei lähettäisʼ lendoh. Jesli čolat lähetäh lendoh, niin jo et i tavota heidä. A vetʼ uuži roju on ylen vägövä! Šielä ollah vain nuoret čolat da uuži čolamuatka – kaikki paččahan vägi.</span></p>\n\n<p><span style=\"font-size:1.12em;\">Täh aigah i Iron diedo da buabo kerrittih. Iro ožutti diedolla rojun da šaneli kaikki šubi. Diedo avai čelʼnikän (čolakodizen, missä čolat oldih talvella da missä oli kaikenmuosʼtʼa vieššua čolilla varoin: pačašta, ramkua, voščinua, rojevnikkä, dimari i muut aziet), pani piällä valgien paijan, piäh pani sietkašliäpän da käški Irolla tože panna piäh sietkan. Hiän ylen boiko viritti dimarin, kobristi rojevnikän da hypyllä läksi sliivapuun luoh. Diedo koppai pordahat, rubei noužomah sliivapuuh da dimarilla šavuomah čolie. Kodvazin tuačči čolat jo oldih rojevnikäššä. Diedo šano: «Kuin šuau dogadie čolamuatkua, kumbane on kahta šuurembi čolua, da panna hänen rojevnikkäh, niin kaikki čolat iče ruvetah tulomah muatkan luoh. A šie, tyttöne, rohkie olet, kekšiit midä pidäy ruadua.»</span></p>\n\n<p><span style=\"font-size:1.12em;\">Konža roju vähäzen tyynisty viluzešša karžinašša, diedo pani hänen uudeh paččahah. Uuvešša paččahašša mäni ruado – čolat gudittih, duumaidih: jiähägo täššä uuvešša talošša ali lendiä poisʼ? Diedo šano: «Vain aivoin huomnekšešta ruvetah ruadamah, lähetäh lendoh, niin tämä on hyvä, a vain ruvetah tyynešti istumah, niin ei ole tabah uuži kodi, lähetäh eččimäh toista. Ahistuan hyö ei ruveta elämäh.»</span></p>\n\n<p><span style=\"font-size:1.12em;\">Yhelläh uuži kodine rodih rojulla tabahine. Aivokkazeh huomnekšella čolat jo lennettih. Šiidä šuat diedo nagole otti vunukasʼtʼa ruadamah čolinke. Iro opaštu kahizomah puuloih da keriämäh čolie rojevnikkäh, hiän autto diedolla ottua mettä. Ylen šuačči tämä pereh juuva čuajuo mejenke. Da kuin šanotah: mezi ei ole vezi, mezi kättä varajau!</span></p>\n\n<p style=\"text-align: right;\"><em><span style=\"font-size:1em;\">Irina Komissarova</span></em></p>",
+            "tags": [
+                9
+            ]
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 248,
+        "fields": {
+            "module": 405,
+            "exercise_type": "FillBlankDict",
+            "data": {
+                "columns": [
+                    "KARIELAZET",
+                    "RISTIKANŽAT"
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.exercise",
+        "pk": 250,
+        "fields": {
+            "module": 406,
+            "exercise_type": "FillFromLetters",
+            "data": {
+                "words": [
+                    "a",
+                    "aitta",
+                    "aivin",
+                    "aiza",
+                    "akka",
+                    "ana",
+                    "aptekka",
+                    "arvata",
+                    "auttua",
+                    "avata",
+                    "avuan",
+                    "azie",
+                    "ei",
+                    "etiketta",
+                    "eu",
+                    "ezi",
+                    "i",
+                    "ikkuna",
+                    "itkie",
+                    "itku",
+                    "ka",
+                    "kaikin",
+                    "kaivua",
+                    "kakattua",
+                    "kana",
+                    "katata",
+                    "kate",
+                    "kateta",
+                    "kattua",
+                    "kautti",
+                    "kazi",
+                    "ken",
+                    "kettu",
+                    "kinku",
+                    "kirki",
+                    "kirpu",
+                    "kitkie",
+                    "kiuru",
+                    "kivi",
+                    "kiza",
+                    "kizata",
+                    "kravatti",
+                    "kuave",
+                    "kuin",
+                    "kuiva",
+                    "kuivata",
+                    "kukittua",
+                    "kukuta",
+                    "kun",
+                    "kuni",
+                    "kurie",
+                    "kurtka",
+                    "kuu",
+                    "naittua",
+                    "ne",
+                    "ni",
+                    "nu",
+                    "nua",
+                    "nuatti",
+                    "paikka",
+                    "paikkane",
+                    "painua",
+                    "pakkane",
+                    "pareta",
+                    "parnikka",
+                    "pattie",
+                    "perti",
+                    "pieni",
+                    "pii",
+                    "piirua",
+                    "pikkarane",
+                    "pikki",
+                    "pravnukka",
+                    "pruazniekka",
+                    "puara",
+                    "puata",
+                    "puine",
+                    "puu",
+                    "raipata",
+                    "raukka",
+                    "ravu",
+                    "razi",
+                    "reizi",
+                    "reuna",
+                    "riputtua",
+                    "rukka",
+                    "ruveta",
+                    "takka",
+                    "tarka",
+                    "tattari",
+                    "tavata",
+                    "tavu",
+                    "taza",
+                    "teatra",
+                    "tie",
+                    "tikku",
+                    "tipa",
+                    "tipakkazin",
+                    "tipane",
+                    "tipattua",
+                    "tirpua",
+                    "tiukkua",
+                    "tua",
+                    "tukka",
+                    "turki",
+                    "tuttava",
+                    "tuuva",
+                    "unettua",
+                    "uni",
+                    "unitaza",
+                    "uta",
+                    "vain",
+                    "vakka",
+                    "vara",
+                    "varane",
+                    "varata",
+                    "varianta",
+                    "veri",
+                    "vet",
+                    "vezi",
+                    "vierie",
+                    "viina",
+                    "virka",
+                    "viruta",
+                    "vuarna",
+                    "vuata",
+                    "vuate",
+                    "vuatteine",
+                    "vuattiet",
+                    "vunukka",
+                    "zakurie",
+                    "znuakku",
+                    "zvieri"
+                ],
+                "target": 16,
+                "letters": "PRUAZNIEKKAVUATTIET"
+            },
+            "has_answers_check": false,
+            "order": null
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 405,
+        "fields": {
+            "lesson": 25,
+            "number": 4,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Kirjuta šana jogo bukvalla.</strong></span></p>",
+            "tags": [
+                11,
+                15
+            ]
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 406,
+        "fields": {
+            "lesson": 25,
+            "number": 5,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Luaji bukvista šanat.</strong></span></p>",
+            "tags": [
+                11
             ]
         }
     }

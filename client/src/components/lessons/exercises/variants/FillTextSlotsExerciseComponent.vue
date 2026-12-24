@@ -13,7 +13,7 @@
             >
               <span
                 class="slot-box position-relative"
-                :style="{ minWidth: `${Math.max(part.width, 3) * 0.55}em` }"
+                :style="slotBoxStyle(part)"
               >
                 <span
                   class="pair-slot bg-light form-control"
@@ -244,10 +244,26 @@ export default {
       if (!raw) return '\u00a0';
       return this.formatSlotWord(gapIndex, raw);
     },
+    uniqueCorrectLabels(gapIndex) {
+      const shown = [];
+      for (const answer of this.correctAnswers[gapIndex] || []) {
+        const formatted = this.formatSlotWord(gapIndex, answer);
+        if (formatted && !shown.includes(formatted)) shown.push(formatted);
+      }
+      return shown;
+    },
     displayCorrectAnswers(gapIndex) {
-      return this.correctAnswers[gapIndex]
-        .map((answer) => this.formatSlotWord(gapIndex, answer))
-        .join(' / ');
+      return this.uniqueCorrectLabels(gapIndex).join(' / ');
+    },
+    slotBoxStyle(part) {
+      const labels = this.uniqueCorrectLabels(part.gapIndex);
+      const longest = Math.max(
+        3,
+        part.width || 0,
+        ...labels.map((label) => label.length),
+      );
+      // Hint is 0.9em with side padding; keep nowrap text from ellipsis.
+      return { minWidth: `${(longest * 0.72 + 1.1).toFixed(2)}em` };
     },
     selectGap(gapIndex) {
       this.selectedGapIndex = gapIndex;

@@ -134,6 +134,8 @@ API в основном **read-only**. Запись — через Django Admin.
 | SortBuckets | SortBucketsExercise | SortBucketsExerciseComponent |
 
 Crossword: нумерованный канон L20/L21; вариант `"numbered": false` + `hints[]` — сетка без цифр, клик по клетке строки, картинки как несвязанные подсказки (L25 #10).
+FillBlankDict: столбики / карточки; `"layout": "grid"` + `rows[]` — клетки, клик по строке открывает поле ввода, первая буква и длина, проверка по словарю (L25 #13/#14).
+MatchPair `"layout": "rows"`: каждая пара на своей строке слева, банк ответов справа как у FillTextSlots (L25 #15). `\n` в `word`/`pair` сохраняет стихотворные строки. `"stack": true` ставит слот продолжения под началом (L25 #21).
 
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
 Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.

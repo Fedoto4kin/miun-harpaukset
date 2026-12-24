@@ -24,7 +24,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 |---|---|
 | Таблица с пропусками | `FillBlankTable` (парадигмы → pk 107) |
 | Текст/предложения с пропусками | `FillBlankText` (21) |
-| Пары A↔B | `MatchPair` (7) |
+| Пары A↔B | `MatchPair` (7); длинные половины — `"layout": "rows"`; стих — `\n` в `word`/`pair`; продолжение под началом — `"stack": true` |
 | Буквы в слове (фонетика) | `FillBlank` (3) |
 | Загадка / подсказка | `InteractiveHint` (3) |
 | Слоги → слово | `SyllableAssembly` |
@@ -35,7 +35,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Один word → несколько pair | `MatchPairMultiple` |
 | Филворд | `FillWord` |
 | Цепочка букв (одна строка) | `FillWordChain` |
-| Словарная лемма без закрытого ключа: столбики букв или карточки | `FillBlankDict` |
+| Словарная лемма без закрытого ключа: столбики букв, карточки или сетка клеток | `FillBlankDict` (`layout: grid` — клик по строке, первая буква и длина) |
 | Слова из заданных букв: закрытый список лемм | `FillFromLetters` |
 | Рисование на фоне | `CanvasDrawing` |
 | Слова → корзины (N→M) | `SortBuckets` |

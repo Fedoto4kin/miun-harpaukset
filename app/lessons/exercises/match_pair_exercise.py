@@ -9,6 +9,10 @@ class MatchPairExercise(ExerciseSchema):
 
         Explanation of the data format:
         - "title" (optional): Title of the exercise
+        - "layout" (optional): "rows" — each pair on its own left-aligned row;
+          desktop answer bank sits on the right, like FillTextSlots
+        - "stack" (optional): true — the answer slot sits under the prompt
+        - "word" / "pair" may contain newline characters to keep verse lines
         - The "questions" array contains objects with "pairs".
         - Each "pair" object includes a "pair" and its corresponding "word".
         - Optional "example": true — slot is prefilled with "pair", locked, and
@@ -19,6 +23,8 @@ class MatchPairExercise(ExerciseSchema):
             "type": "object",
             "properties": {
                 "title": {"type": "string"},
+                "layout": {"type": "string", "enum": ["rows"]},
+                "stack": {"type": "boolean"},
                 "questions": {
                     "type": "array",
                     "items": {

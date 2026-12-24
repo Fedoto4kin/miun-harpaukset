@@ -225,13 +225,20 @@ export default {
       flush();
       return lines;
     },
-    // Только «[вопрос] слова [ответ]» (как /lessons/3/55) — иначе обычный inline
+    // Только «[вопрос] слова [ответ]» (как /lessons/3/55) — иначе обычный inline.
+    // Prefill/note — обычные пропуски рассказа, не парный ряд.
     isPairSentence(sentence) {
       if (!sentence || sentence.length !== 3) return false;
-      return (
-        sentence[0].type === 'blank'
-        && sentence[1].type === 'text'
-        && sentence[2].type === 'blank'
+      const first = sentence[0];
+      const last = sentence[2];
+      if (first.type !== 'blank' || sentence[1].type !== 'text' || last.type !== 'blank') {
+        return false;
+      }
+      return !(
+        first.prefilledValue
+        || first.prefillNote
+        || last.prefilledValue
+        || last.prefillNote
       );
     },
     sentenceRowClass(sentence) {
@@ -466,6 +473,12 @@ export default {
 .fill-blank-text-exercise {
   font-size: 1.125em;
   overflow-x: clip;
+}
+
+/* Курсив справа выступает за бокс; overflow-x: clip иначе срезает хвост букв */
+.afterwords-section {
+  padding-right: 0.3em;
+  padding-bottom: 0.15em;
 }
 
 .text-section--spaced {

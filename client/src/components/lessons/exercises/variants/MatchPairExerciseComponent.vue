@@ -1,9 +1,23 @@
 <template>
-  <div class="match-pair-exercise">
+  <div
+    class="match-pair-exercise"
+    :class="{
+      'is-rows-layout': isRowsLayout,
+      'is-verse-layout': hasVerseLines,
+      'is-stack-pairs': isStackedPairs,
+    }"
+  >
+    <div :class="{ 'rows-workarea': isRowsLayout }">
+    <div :class="{ 'rows-main': isRowsLayout }">
     <!-- Заголовок упражнения -->
     <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
 
-    <div v-for="(question, questionIndex) in data.questions" :key="questionIndex" class="words-pairs-container">
+    <div
+      v-for="(question, questionIndex) in data.questions"
+      :key="questionIndex"
+      class="words-pairs-container"
+      :class="{ 'is-rows': isRowsLayout }"
+    >
       <div class="words-container">
         <div v-for="(word, index) in words[questionIndex]" :key="index"
           class="d-flex align-items-center mb-2 position-relative">
@@ -54,11 +68,11 @@
         </div>
       </div>
     </div>
-    <div class="divider mt-1">
+    <div v-if="!isRowsLayout" class="divider mt-1">
       <hr />
     </div>
 
-    <div v-show="!isMobile" class="fixed-height pairs-container mt-3 desktop-bank">
+    <div v-show="!isMobile && !isRowsLayout" class="fixed-height pairs-container mt-3 desktop-bank">
       <div class="pairs-container">
         <button v-for="(pair, index) in shuffledPairs" :key="index" class="btn btn-outline-secondary btn-sm pair-button"
           @click="selectPair(index)" :disabled="!pairsEnabled || isPairSelected(index)">
@@ -67,13 +81,32 @@
       </div>
     </div>
 
-    <div class="d-flex justify-content-end mt-2">
+    <div v-if="!isRowsLayout || isMobile" class="d-flex justify-content-end mt-2">
       <div class="btn-group">
         <HintButton @show-hint="toggleShowHints" />
         <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
           <font-awesome-icon :icon="['fas', 'spell-check']" />
         </button>
       </div>
+    </div>
+    </div>
+
+      <aside v-if="isRowsLayout" v-show="!isMobile" class="bank-sticky">
+        <div class="pairs-container">
+          <button v-for="(pair, index) in shuffledPairs" :key="index" class="btn btn-outline-secondary btn-sm pair-button"
+            @click="selectPair(index)" :disabled="!pairsEnabled || isPairSelected(index)">
+            {{ pair }}
+          </button>
+        </div>
+        <div class="d-flex justify-content-end mt-2 bank-actions">
+          <div class="btn-group">
+            <HintButton @show-hint="toggleShowHints" />
+            <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
+              <font-awesome-icon :icon="['fas', 'spell-check']" />
+            </button>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <SlotChoiceSheet
@@ -135,13 +168,26 @@ export default {
     };
   },
   computed: {
+    isRowsLayout() {
+      return this.data.layout === 'rows';
+    },
+    hasVerseLines() {
+      return this.data.questions.some((question) =>
+        question.pairs.some((pair) =>
+          String(pair.word || '').includes('\n') || String(pair.pair || '').includes('\n')
+        )
+      );
+    },
+    isStackedPairs() {
+      return this.data.stack === true;
+    },
     longestPairLength() {
       const allPairs = this.data.questions.flatMap(question => question.pairs.map(pair => pair.pair));
       return Math.max(...allPairs.map(pair => pair.length)) * 0.8;
     },
-    /** Desktop: fixed em width. Mobile: fill remaining row (stable empty/filled). */
+    /** Desktop: fixed em width. Mobile and rows: fill remaining row (stable empty/filled). */
     slotSizeStyle() {
-      if (this.isMobile) {
+      if (this.isMobile || this.isRowsLayout) {
         return { width: '100%', minWidth: '0', maxWidth: '100%' };
       }
       const em = `${this.longestPairLength}em`;
@@ -421,14 +467,157 @@ export default {
   justify-content: center;
 }
 
+.words-pairs-container.is-rows {
+  align-items: stretch;
+  width: 100%;
+}
+
+.words-pairs-container.is-rows .words-container {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+}
+
+.words-pairs-container.is-rows .words-container > .d-flex {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.words-pairs-container.is-rows .word-button {
+  text-align: left;
+}
+
+.words-pairs-container.is-rows .pair-slot {
+  text-align: left;
+}
+
+/* Стихотворные половины: \n в word/pair остаётся переносом строки */
+.match-pair-exercise.is-verse-layout .word-button,
+.match-pair-exercise.is-verse-layout .pair-button,
+.match-pair-exercise.is-verse-layout .pair-slot,
+.match-pair-exercise.is-verse-layout .hint-overlay {
+  white-space: pre-line;
+}
+
+.match-pair-exercise.is-verse-layout .word-button {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 100%;
+}
+
+.match-pair-exercise.is-verse-layout .pair-slot {
+  overflow: visible;
+  text-overflow: unset;
+  /* две строки стиха: пустой слот той же высоты, что и заполненный */
+  min-height: calc(2 * 1.5em + 0.5rem + 2px);
+  height: calc(2 * 1.5em + 0.5rem + 2px);
+}
+
+.match-pair-exercise.is-verse-layout .hint-overlay {
+  white-space: pre-line !important;
+  overflow: visible;
+  text-overflow: unset;
+  text-align: left;
+  height: auto;
+  min-height: calc(100% - 3px);
+  line-height: 1.35;
+  padding: 0.2rem 0.45rem;
+}
+
+.match-pair-exercise.is-verse-layout .words-container > .d-flex {
+  align-items: stretch;
+}
+
+/* Продолжение под началом: частушка читается сверху вниз */
+.match-pair-exercise.is-stack-pairs .words-container > .d-flex {
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 0.85rem !important;
+}
+
+.match-pair-exercise.is-stack-pairs .word-button {
+  width: 100%;
+  max-width: 100%;
+  margin-right: 0 !important;
+  margin-bottom: 0.2rem;
+}
+
+.match-pair-exercise.is-stack-pairs .pair-slot-container {
+  width: 100%;
+}
+
+.rows-workarea {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.rows-main {
+  min-width: 0;
+}
+
+.words-pairs-container.is-rows .pair-slot-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.words-pairs-container.is-rows .pair-slot {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.words-pairs-container.is-rows .hint-overlay {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100%;
+}
+
+.bank-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--lesson-sticky-offset, 6.5rem);
+  z-index: 4;
+  align-self: start;
+  min-width: 0;
+  background: var(--bs-body-bg, #fff);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #e9ecef;
+  border-radius: 0.375rem;
+}
+
+.bank-sticky .pairs-container {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.bank-sticky .pair-button {
+  width: 100%;
+  white-space: normal;
+}
+
+.match-pair-exercise.is-verse-layout .bank-sticky .pair-button {
+  white-space: pre-line;
+}
+
 .pairs-container.fixed-height {
   min-height: 2.5em;
   align-items: flex-start;
 }
 
 @media (max-width: 767.98px) {
-  .desktop-bank {
+  .desktop-bank,
+  .bank-sticky {
     display: none !important;
+  }
+
+  .rows-workarea {
+    display: block;
   }
 
   .match-pair-exercise {
@@ -459,6 +648,24 @@ export default {
   .word-button {
     flex-shrink: 0;
     max-width: 45%;
+  }
+
+  .match-pair-exercise.is-verse-layout .words-container > .d-flex,
+  .match-pair-exercise.is-stack-pairs .words-container > .d-flex {
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+
+  .match-pair-exercise.is-verse-layout .word-button,
+  .match-pair-exercise.is-stack-pairs .word-button {
+    max-width: 100%;
+    width: 100%;
+    white-space: pre-line;
+  }
+
+  .match-pair-exercise.is-verse-layout .pair-slot-container,
+  .match-pair-exercise.is-stack-pairs .pair-slot-container {
+    width: 100%;
   }
 
   .pair-slot-container {
