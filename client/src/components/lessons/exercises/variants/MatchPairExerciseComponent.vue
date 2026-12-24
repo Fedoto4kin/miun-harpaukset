@@ -51,10 +51,10 @@
               {{ getCorrectPair(questionIndex, index) }}
             </div>
 
-            <div v-if="!isMobile" class="input-group-append">
+            <div v-if="!isMobile && !isExample(questionIndex, index)" class="input-group-append">
               <button class="btn btn-link btn-clear btn-sm"
-                :class="{ 'text-black': !!userAnswers[questionIndex][index] && !isExample(questionIndex, index), 'text-secondary': !userAnswers[questionIndex][index] || isExample(questionIndex, index) }"
-                :disabled="!userAnswers[questionIndex][index] || isExample(questionIndex, index)"
+                :class="{ 'text-black': !!userAnswers[questionIndex][index], 'text-secondary': !userAnswers[questionIndex][index] }"
+                :disabled="!userAnswers[questionIndex][index]"
                 @click.stop="clearSlot(questionIndex, index)">
                 <font-awesome-icon :icon="['fas', 'delete-left']" />
               </button>
