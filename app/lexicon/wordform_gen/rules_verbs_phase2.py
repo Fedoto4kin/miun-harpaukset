@@ -46,18 +46,6 @@ def _inf3_ma_stem(stems: StemMap) -> Optional[str]:
     return st
 
 
-def _pass2_temporal(pass2: str) -> Optional[str]:
-    """II прич. пассива → временная форма: tuldu→tulduoh, šyödy→šyödyöh."""
-    if not pass2:
-        return None
-    last = pass2[-1]
-    if last.lower() == "u":
-        return pass2[:-1] + "uoh"
-    if last.lower() == "y":
-        return pass2[:-1] + "yöh"
-    return None
-
-
 def ends_vv(stem: str) -> bool:
     if len(stem) < 2:
         return False
@@ -304,30 +292,6 @@ def _part_pass2(stems: StemMap, lemma: str) -> Optional[str]:
     return _pass_u(stems)
 
 
-def _part_temp_pass(stems: StemMap, lemma: str) -> Optional[str]:
-    """Временная форма пассивного ряда: pass2 с u/y → uo/yö + h."""
-    p = _pass_u(stems)
-    return _pass2_temporal(p) if p else None
-
-
-def _part_temp_act(stems: StemMap, lemma: str) -> Optional[str]:
-    """
-    Активный ряд -huoh/-hyöh: одноосновные с II прич. пассива на -ttu/-tty.
-    Табл. 7 грамматики 2020: anda-huo; šyö-dyö / peš-työ / ruvet-tuo — пасс. ряд.
-    Учебник: конечный -h (šyöttähyöh). Без Ce→Co: корпус kylbehyöh.
-    """
-    s2 = stems.get(2)
-    s5 = stems.get(5)
-    if not s2 or not s5 or s2 != s5:
-        return None
-    if not s2[-1:] or not _is_vowel(s2[-1]):
-        return None
-    pass2 = _pass_u(stems)
-    if not pass2 or not pass2.lower().endswith(("ttu", "tty")):
-        return None
-    return s2 + pick(s2, "huoh", "hyöh")
-
-
 def _inf3_ades(stems: StemMap, lemma: str) -> Optional[str]:
     st = _inf3_ma_stem(stems)
     return None if not st else st + pick(st, "malla", "mällä")
@@ -384,8 +348,6 @@ PHASE2_BUILDERS: Dict[str, Builder] = {
     "part_act2_short": _part_act2_short,
     "part_pass1": _part_pass1,
     "part_pass2": _part_pass2,
-    "part_temp_pass": _part_temp_pass,
-    "part_temp_act": _part_temp_act,
     # инф. II–III
     "inf2_iness": _inf2_iness,
     "inf2_instr": _inf2_instr,
@@ -479,18 +441,6 @@ PHASE2_META: List[Tuple[str, str, str, int]] = [
     ),
     ("part_pass1", "1. pričastija passiva", "пассив 1-е причастие", 730),
     ("part_pass2", "2. pričastija passiva", "пассив 2-е причастие", 740),
-    (
-        "part_temp_pass",
-        "temporala pričastija (-duoh)",
-        "временная форма (-duoh/-tuoh)",
-        750,
-    ),
-    (
-        "part_temp_act",
-        "temporala pričastija (-huoh)",
-        "временная форма (-huoh/-hyöh)",
-        760,
-    ),
     ("inf2_iness", "II infinitiva inessiva", "II инфинитив инессив", 610),
     ("inf2_instr", "II infinitiva instruktiiva", "II инфинитив инструктив", 620),
     ("inf3_ades", "III infinitiva adessiva", "III инфинитив адессив", 630),
