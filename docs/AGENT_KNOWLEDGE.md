@@ -51,7 +51,7 @@ Lesson (number, title, slogan, description, is_enabled)
         └── LessonSpeech? (GenericFK: Lesson | Module)
 ```
 
-Заполнение по книге: `docs/LESSON_FILL_FROM_BOOK.md` (L13–14 эталоны: Заставки для `N.0`, Avuamet для ключей, CSS-квиз toži/valehuš, AIGA bake-PNG, `Exercise.order`).
+Оформление модулей: HTML `docs/LESSON_HTML_STYLE_GUIDE.md`, задания `docs/LESSON_EXERCISE_GUIDE.md`. Все уроки учебника залиты (`backlog.md` → CONTENT-LESSONS).
 
 `Module.html_content` может содержать плейсхолдер `[[widget:lesson_cover]]`.
 
@@ -140,7 +140,7 @@ MatchPair `"layout": "rows"`: каждая пара на своей строке
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
 Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.
 Ширина `[n*:…]` в Table/Text: клиент `(n+2)em` — не ставить `n` = len(ответ); широкие парадигмы — pk **99** / **107**.
-Заполнение модуля по книге (цикл пересказ → ok → заливка → **сверка с PDF/Avuamet/словарём**) — `docs/LESSON_FILL_FROM_BOOK.md` §4b, правило `.cursor/rules/lesson-fill-from-book.mdc`. Агентный ввод орфографии ненадёжен; без отчёта «сверка: ок» модуль не считается залитым.
+Новые модули и занятия в отдельном пространстве оформлять по HTML- и Exercise-гайдам.
 
 ## 6. Frontend-маршруты
 

@@ -2,7 +2,7 @@
 
 Практическое руководство по интерактивным упражнениям курса **«Miun harpaukšet karielan kieleh»**: как выбрать тип, собрать `Exercise.data`, связать с HTML-подводкой модуля и (при необходимости) добавить новый тип в код.
 
-Составлено по аудиту **68** объектов `lessons.exercise` в [`app/lessons/fixtures/lessons.json`](../app/lessons/fixtures/lessons.json) (уроки 1–14; 15–25 пока без Annanda), схемам в [`app/lessons/exercises/`](../app/lessons/exercises/), Vue-фабрике и учебнику-источнику `Novak_Miun_harpaukset_v_petcat.pdf`.
+Составлено по аудиту объектов `lessons.exercise` в [`app/lessons/fixtures/lessons.json`](../app/lessons/fixtures/lessons.json) (уроки 1–25 залиты), схемам в [`app/lessons/exercises/`](../app/lessons/exercises/), Vue-фабрике и учебнику-источнику `Novak_Miun_harpaukset_v_petcat.pdf`. Гайд остаётся каноном оформления заданий для новых модулей и занятий.
 
 Смежные документы:
 
@@ -735,7 +735,7 @@ Lesson
 
 ## 7. Workflow: добавить задание через Cursor
 
-Целевой сценарий — уроки 15–25 и правки L1–14.
+Целевой сценарий — новые модули и занятия, плюс правки уже залитых уроков.
 
 ### 7.1. Контент (типовой путь)
 
