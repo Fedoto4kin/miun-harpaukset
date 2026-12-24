@@ -9511,6 +9511,35 @@
         }
     },
     {
+        "model": "lessons.exercise",
+        "pk": 145,
+        "fields": {
+            "module": 404,
+            "exercise_type": "FillWordChain",
+            "data": {
+                "chain": "puužiivattalvihmagielläzijärvikkunaittammiešuuristikanža",
+                "words": [
+                    "puu",
+                    "žiivatta",
+                    "talvi",
+                    "vihma",
+                    "magie",
+                    "iellä",
+                    "läzijä",
+                    "järvi",
+                    "ikkuna",
+                    "aitta",
+                    "tammi",
+                    "mieš",
+                    "šuuri",
+                    "ristikanža"
+                ]
+            },
+            "has_answers_check": true,
+            "order": null
+        }
+    },
+    {
         "model": "lessons.grammarcomment",
         "pk": 1,
         "fields": {
@@ -23297,6 +23326,19 @@
             "content_type": 14,
             "object_id": 403,
             "code": "25.01"
+        }
+    },
+    {
+        "model": "lessons.module",
+        "pk": 404,
+        "fields": {
+            "lesson": 25,
+            "number": 3,
+            "html_content": "<p style=\"margin-left: 40px;\"><span style=\"font-size:1.25em;\"><strong>Löyvä čiepistä 14 šanuo.</strong></span></p>",
+            "tags": [
+                7,
+                15
+            ]
         }
     }
 ]
