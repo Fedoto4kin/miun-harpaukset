@@ -33,10 +33,11 @@
             v-if="showClear"
             type="button"
             class="btn btn-outline-danger btn-sm slot-choice-sheet__option slot-choice-sheet__clear"
-            aria-label="Clear"
+            aria-label="ota poisʼ"
             @click="clear"
           >
             <font-awesome-icon :icon="['fas', 'delete-left']" />
+            <span>ota poisʼ</span>
           </button>
           <p v-if="!options.length && !showClear" class="text-muted mb-0 small">—</p>
         </div>
@@ -153,6 +154,10 @@ export default {
 
 .slot-choice-sheet__clear {
   margin-top: 0.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   text-align: center;
 }
 </style>
