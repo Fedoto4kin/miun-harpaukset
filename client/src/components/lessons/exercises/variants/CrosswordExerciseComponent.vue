@@ -6,7 +6,10 @@
   >
     <p v-if="data.title" class="exercise-title mb-3" v-html="data.title"></p>
 
-    <div class="xw-layout">
+    <div
+      class="xw-layout"
+      :class="{ 'xw-layout--hints': !isNumbered }"
+    >
       <div class="xw-board-wrap" ref="boardWrap">
         <div class="table-responsive xw-grid-scroll" ref="gridScroll">
           <div
@@ -23,7 +26,7 @@
               :data-col="cell.col"
               :ref="cell.isStart ? setStartRef(cell) : undefined"
             >
-              <span v-if="cell.numbers.length" class="xw-num">
+              <span v-if="isNumbered && cell.numbers.length" class="xw-num">
                 {{ cell.numbers.join('/') }}
               </span>
               <span
@@ -61,8 +64,8 @@
           :class="{ 'xw-popover--docked': isMobile }"
           :style="isMobile ? undefined : popoverStyle"
         >
-          <div class="xw-popover-num">{{ activeEntry.id }}</div>
-          <div class="xw-popover-clue">
+          <div v-if="isNumbered" class="xw-popover-num">{{ activeEntry.id }}</div>
+          <div v-if="isNumbered && activeEntry.clue" class="xw-popover-clue">
             <img
               v-if="activeEntry.clue.type === 'image'"
               :src="activeEntry.clue.src"
@@ -99,7 +102,7 @@
         </div>
       </div>
 
-      <aside class="xw-rail" ref="rail">
+      <aside v-if="isNumbered" class="xw-rail" ref="rail">
         <div
           v-for="entry in sortedEntries"
           :key="entryKey(entry)"
@@ -114,18 +117,33 @@
           <span class="xw-rail-id">{{ entry.id }}</span>
           <div class="xw-rail-clue">
             <img
-              v-if="entry.clue.type === 'image'"
+              v-if="entry.clue && entry.clue.type === 'image'"
               :src="entry.clue.src"
               :alt="entry.clue.alt || String(entry.id)"
               class="xw-thumb"
             />
-            <span v-else class="xw-text-clue">{{ entry.clue.text }}</span>
+            <span v-else-if="entry.clue" class="xw-text-clue">{{ entry.clue.text }}</span>
           </div>
           <font-awesome-icon
             v-if="solved[entryKey(entry)]"
             class="xw-rail-ok text-success"
             :icon="['fas', 'check']"
           />
+        </div>
+      </aside>
+      <aside v-else-if="hints.length" class="xw-hints">
+        <div
+          v-for="(hint, hintIndex) in hints"
+          :key="'hint-' + hintIndex"
+          class="xw-hint"
+        >
+          <img
+            v-if="hint.type === 'image'"
+            :src="hint.src"
+            :alt="hint.alt || ''"
+            class="xw-hint-img"
+          />
+          <span v-else class="xw-text-clue">{{ hint.text }}</span>
         </div>
       </aside>
     </div>
@@ -231,6 +249,12 @@ export default {
     },
     entries() {
       return (this.data && this.data.entries) || [];
+    },
+    isNumbered() {
+      return this.data.numbered !== false;
+    },
+    hints() {
+      return (this.data && this.data.hints) || [];
     },
     sortedEntries() {
       return this.entries
@@ -343,6 +367,7 @@ export default {
           const startKey = `${r}:${c}`;
           const starts = (this.startsMap[startKey] || []).filter((e) => !e.prefilled);
           const numbers = [...new Set(starts.map((e) => e.id))].sort((a, b) => a - b);
+          const playable = this.playableEntriesAt(r, c);
           cells.push({
             key: startKey,
             row: r,
@@ -350,6 +375,7 @@ export default {
             block,
             numbers,
             isStart: numbers.length > 0,
+            isPlayable: playable.length > 0,
             // single shared edges: always top+left; close right/bottom if no white neighbor
             edgeRight: !block && !isWhite(r, c + 1),
             edgeBottom: !block && !isWhite(r + 1, c),
@@ -501,6 +527,11 @@ export default {
     directionLabel(dir) {
       return dir === 'across' ? '→' : '↓';
     },
+    playableEntriesAt(row, col) {
+      return this.playableEntries.filter((entry) => (
+        this.cellsForEntry(entry).some((cell) => cell.row === row && cell.col === col)
+      ));
+    },
     cellsForEntry(entry) {
       const cells = [];
       const len = answerCells(entry.answer || '').length;
@@ -609,7 +640,8 @@ export default {
       const given = this.prefilledCells.has(ck);
       return {
         'xw-white': true,
-        'xw-start': cell.isStart && status !== 'empty',
+        'xw-start': this.isNumbered && cell.isStart && status !== 'empty',
+        'xw-playable': !this.isNumbered && cell.isPlayable,
         'xw-active': active && !status && !conflict,
         'xw-filled': !!this.cellLetters[ck],
         'xw-given': given,
@@ -656,18 +688,20 @@ export default {
       }
       const row = Number(cellEl.dataset.row);
       const col = Number(cellEl.dataset.col);
-      const starts = (this.startsMap[`${row}:${col}`] || []).filter((e) => !e.prefilled);
-      if (!starts.length) {
+      const candidates = this.isNumbered
+        ? (this.startsMap[`${row}:${col}`] || []).filter((e) => !e.prefilled)
+        : this.playableEntriesAt(row, col);
+      if (!candidates.length) {
         this.closeActive();
         return;
       }
       ev.stopPropagation();
-      if (starts.length === 1) {
-        this.activateEntry(starts[0], cellEl);
+      if (candidates.length === 1) {
+        this.activateEntry(candidates[0], cellEl);
         return;
       }
       this.restoreEditBackup();
-      this.directionChooser = { row, col, entries: starts };
+      this.directionChooser = { row, col, entries: candidates };
       this.activeEntry = null;
       this.draftAnswer = '';
       if (!this.isMobile) {
@@ -843,7 +877,7 @@ export default {
     onDocClick(ev) {
       if (!this.activeEntry && !this.directionChooser) return;
       // keep open only when interacting with the popover / chooser / another start / diacritics
-      if (ev.target.closest('.xw-popover, .xw-chooser, .xw-start, .xw-rail-item, .xw-special-chars')) {
+      if (ev.target.closest('.xw-popover, .xw-chooser, .xw-start, .xw-playable, .xw-rail-item, .xw-special-chars')) {
         return;
       }
       this.closeActive();
@@ -955,6 +989,8 @@ export default {
   border: none;
   width: max-content;
   max-width: none; /* allow wider than scrollport; parent scrolls */
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .xw-cell {
@@ -990,6 +1026,10 @@ export default {
   cursor: pointer;
   z-index: 1;
   background: #fff3cd;
+}
+
+.xw-playable {
+  cursor: pointer;
 }
 
 .xw-active {
@@ -1103,6 +1143,36 @@ export default {
   box-shadow: none;
 }
 
+.xw-hints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  background: #f8f9fa;
+}
+
+.xw-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.6rem;
+  padding: 0.25rem;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 0.25rem;
+}
+
+.xw-hint-img {
+  display: block;
+  max-width: 100%;
+  max-height: 3.4rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .xw-rail {
   display: flex;
   flex-direction: column;
@@ -1191,6 +1261,14 @@ export default {
 
   .xw-board-wrap {
     padding-bottom: 0;
+  }
+
+  .xw-hints {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .xw-hint-img {
+    max-height: 2.8rem;
   }
 
   .xw-rail {

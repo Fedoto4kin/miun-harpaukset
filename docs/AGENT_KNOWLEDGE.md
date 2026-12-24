@@ -133,6 +133,8 @@ API в основном **read-only**. Запись — через Django Admin.
 | FindErrorHint | FindErrorHintExercise | FindErrorHintExerciseComponent |
 | SortBuckets | SortBucketsExercise | SortBucketsExerciseComponent |
 
+Crossword: нумерованный канон L20/L21; вариант `"numbered": false` + `hints[]` — сетка без цифр, клик по клетке строки, картинки как несвязанные подсказки (L25 #10).
+
 Чеклист нового типа — в `.cursor/rules/exercises.mdc`.
 Оформление контента / маркеры / каноны pk — `docs/LESSON_EXERCISE_GUIDE.md`, правило `.cursor/rules/lesson-exercises-guide.mdc`.
 Ширина `[n*:…]` в Table/Text: клиент `(n+2)em` — не ставить `n` = len(ответ); широкие парадигмы — pk **99** / **107**.

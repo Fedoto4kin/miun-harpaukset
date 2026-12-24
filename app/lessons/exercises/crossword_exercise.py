@@ -10,6 +10,8 @@ class CrosswordExercise(ExerciseSchema):
         field[] — equal-length rows; '#' block, '.' empty white cell.
         entries[] — id (clue number), row/col 0-based start, direction
         across|down, answer (ʼ canon), clue {type:image|text, ...}.
+        numbered=false — no digits; hints[] are unbound picture/text clues;
+        playable entries may omit clue.
         """
         clue_image = {
             "type": "object",
@@ -30,11 +32,17 @@ class CrosswordExercise(ExerciseSchema):
             "required": ["type", "text"],
             "additionalProperties": False,
         }
+        clue = {"oneOf": [clue_image, clue_text]}
         return {
             "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
             "properties": {
                 "title": {"type": "string"},
+                "numbered": {"type": "boolean"},
+                "hints": {
+                    "type": "array",
+                    "items": clue,
+                },
                 "field": {
                     "type": "array",
                     "minItems": 1,
@@ -58,7 +66,7 @@ class CrosswordExercise(ExerciseSchema):
                                 "enum": ["across", "down"],
                             },
                             "answer": {"type": "string", "minLength": 1},
-                            "clue": {"oneOf": [clue_image, clue_text]},
+                            "clue": clue,
                             "prefilled": {"type": "boolean"},
                         },
                         "required": [
@@ -67,7 +75,6 @@ class CrosswordExercise(ExerciseSchema):
                             "col",
                             "direction",
                             "answer",
-                            "clue",
                         ],
                         "additionalProperties": False,
                     },
@@ -76,6 +83,19 @@ class CrosswordExercise(ExerciseSchema):
             },
             "required": ["field", "entries"],
             "additionalProperties": False,
+            "if": {
+                "not": {
+                    "properties": {"numbered": {"const": False}},
+                    "required": ["numbered"],
+                }
+            },
+            "then": {
+                "properties": {
+                    "entries": {
+                        "items": {"required": ["clue"]},
+                    }
+                }
+            },
         }
 
     def fill_default(self):

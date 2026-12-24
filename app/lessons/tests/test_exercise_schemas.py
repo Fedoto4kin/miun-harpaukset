@@ -1,6 +1,7 @@
 from django.test import SimpleTestCase
 from jsonschema.exceptions import ValidationError
 
+from lessons.exercises.crossword_exercise import CrosswordExercise
 from lessons.exercises.fill_blank_dict_exercise import FillBlankDictExercise
 from lessons.exercises.fill_from_letters_exercise import FillFromLettersExercise
 from lessons.models.exercise import Exercise, ExerciseType
@@ -82,3 +83,55 @@ class ExerciseSchemaTests(SimpleTestCase):
                     "words": ["pruazniekka", "pruazniekka"],
                 }
             )
+
+    def test_crossword_numbered_requires_clue(self):
+        schema = CrosswordExercise()
+        schema.validate(schema.fill_default())
+        with self.assertRaises(ValidationError):
+            schema.validate(
+                {
+                    "field": ["..."],
+                    "entries": [
+                        {
+                            "id": 1,
+                            "row": 0,
+                            "col": 0,
+                            "direction": "across",
+                            "answer": "vyö",
+                        }
+                    ],
+                }
+            )
+
+    def test_crossword_unnumbered_accepts_hints_without_entry_clues(self):
+        schema = CrosswordExercise()
+        schema.validate(
+            {
+                "numbered": False,
+                "hints": [
+                    {
+                        "type": "image",
+                        "src": "/media/uploads/2026/12/16/l18_02_13.png",
+                        "alt": "vyö",
+                    }
+                ],
+                "field": ["#####...#", "........"],
+                "entries": [
+                    {
+                        "id": 1,
+                        "row": 0,
+                        "col": 5,
+                        "direction": "across",
+                        "answer": "vyö",
+                    },
+                    {
+                        "id": 9,
+                        "row": 0,
+                        "col": 5,
+                        "direction": "down",
+                        "answer": "vuattiet",
+                        "prefilled": True,
+                    },
+                ],
+            }
+        )

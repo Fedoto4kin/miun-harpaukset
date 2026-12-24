@@ -39,6 +39,8 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Слова из заданных букв: закрытый список лемм | `FillFromLetters` |
 | Рисование на фоне | `CanvasDrawing` |
 | Слова → корзины (N→M) | `SortBuckets` |
+| Кроссворд с номерами | `Crossword` |
+| Кроссворд без номеров, галерея картинок | `Crossword` с `"numbered": false` и `hints[]` (клик по любой клетке строки) |
 | Таблица toži/valehuš | HTML CSS-квиз (L9.14 / L14 #13), не новый тип |
 
 Каноны: Table 15–16; парадигма Table **107** / L19 imperf. **98–99**; Text 6 / `newLine`+`{ex}` **66**; MatchPair 54/39+40 (`order`); FillTextSlots **65**; SortBuckets **106**; InteractiveHint 38/69; два Text на модуле **67/68** + `order`.
