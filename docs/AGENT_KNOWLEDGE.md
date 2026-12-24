@@ -72,6 +72,7 @@ Pos, Speech (медиа)
 Подсказки: префикс + чипы по веткам; уникальная точная форма → цепочка form→лемма (без compound-fallback).  
 Оффлайн fill: `import_stems` / `import_pronouns` / `generate_wordforms` / `generate_diminutives` / `generate_possessives` / `generate_comparatives` → `dumpdata lexicon` → прод `loaddata` (без generate на сервере). Фикстура включает search-only `dim_*`/`poss_*`/`comp` (`MORPH-10` + `MORPH-COMP`).
 `GrammarForm.category=diminutive|possessive|comparative` — только поиск/цепочки, не таблица парадигмы (`pieniskö` / `omistuš` / `komparativa`). Ярлыки глаголов — TERMINAT/учебник.  
+Глаголы: III инф. с учебниковым `Ce→Co/Cö` (`tulomah`, `ravizomah`); временные `part_temp_*` (`tulduoh`, `šyödyöh`, `andahuoh`) в парадигме Pričastijat. После `generate_wordforms --pos=v.` пересобрать `generate_interrogatives`.  
 Сложения: `lexicon/compound_split.md`; края v1 — `backlog.md` → `COMPOUND-*`. Общее: `.cursor/rules/lexicon-morphology.mdc`, `backlog.md` → MORPH-*.
 
 ### Уроки → словарь (lookup)

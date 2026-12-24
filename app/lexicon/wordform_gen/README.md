@@ -28,3 +28,7 @@ python manage.py regen_lemma --word=rebo
 
 Глаголы (`v.`): фазы 1–2 — финитные + потенциал + инф. II–III + причастия + аналитика (на слоте 141).
 Форма 73 (конд. имп. 3sg) — по блок-схеме `_grammatika_verb_cond73.png`.
+III инфинитив: основа 2 + `ma/mä` + падеж; одиночный `e` основы → `o/ö` (`tule` → `tulomah`).
+Временные формы (учебник L24, табл. 7 грамматики 2020 + конечный `-h`):
+`part_temp_pass` — II прич. пассива, `u/y` → `uo/yö` + `h` (`šyödyöh`, `tulduoh`, `peštyöh`);
+`part_temp_act` — одноосновные с пассивом на `-ttu/-tty`: основа 2 + `huoh/hyöh` (`andahuoh`, `šyöttähyöh`; `e` сохраняется: `kylbehyöh`).

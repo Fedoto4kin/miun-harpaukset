@@ -35,6 +35,29 @@ def ends_cv(stem: str) -> bool:
     return (not _is_vowel(stem[-2])) and _is_vowel(stem[-1])
 
 
+def _inf3_ma_stem(stems: StemMap) -> Optional[str]:
+    """Сильная гласная основа III инф.; Ce → Co/Cö (учебник / корпус)."""
+    s = _req(stems, 2)
+    if not s:
+        return None
+    st = s[0]
+    if len(st) >= 2 and st[-1].lower() == "e" and not _is_vowel(st[-2]):
+        return st[:-1] + pick(st, "o", "ö")
+    return st
+
+
+def _pass2_temporal(pass2: str) -> Optional[str]:
+    """II прич. пассива → временная форма: tuldu→tulduoh, šyödy→šyödyöh."""
+    if not pass2:
+        return None
+    last = pass2[-1]
+    if last.lower() == "u":
+        return pass2[:-1] + "uoh"
+    if last.lower() == "y":
+        return pass2[:-1] + "yöh"
+    return None
+
+
 def ends_vv(stem: str) -> bool:
     if len(stem) < 2:
         return False
@@ -228,11 +251,13 @@ def _inf2_iness(stems: StemMap, lemma: str) -> Optional[str]:
         return lem + pick(lem, f"s{SOFT}s{SOFT}a", f"s{SOFT}s{SOFT}ä")
     # Ca/Cä → e + šša/ššä
     base = _lemma_for_inf2(lem)
-    if base != lem or (len(lem) >= 2 and not _is_vowel(lem[-2]) and lem[-1].lower() in ("a", "ä")):
+    if base != lem or (
+        len(lem) >= 2 and not _is_vowel(lem[-2]) and lem[-1].lower() in ("a", "ä")
+    ):
         return base + pick(base, "šša", "ššä")
     # прочие (на согласный и т.п.) — как VV-мягкий вариант не применяем; + šša по умолчанию?
     # Grammatika описывает только VV и Ca/Cä. Для tulla (согласный): tullessa в фин.; в тверском часто + šša после e-перехода нет.
-    # Dictorpus: tullessa? проверим позже. Пока: если заканчивается на согласный — + ašša? 
+    # Dictorpus: tullessa? проверим позже. Пока: если заканчивается на согласный — + ašša?
     # Практично: VV уже покрыт; иначе если ends with a/ä after C handled; else append šša/ššä to lemma as-is.
     return lem + pick(lem, "šša", "ššä")
 
@@ -279,29 +304,53 @@ def _part_pass2(stems: StemMap, lemma: str) -> Optional[str]:
     return _pass_u(stems)
 
 
+def _part_temp_pass(stems: StemMap, lemma: str) -> Optional[str]:
+    """Временная форма пассивного ряда: pass2 с u/y → uo/yö + h."""
+    p = _pass_u(stems)
+    return _pass2_temporal(p) if p else None
+
+
+def _part_temp_act(stems: StemMap, lemma: str) -> Optional[str]:
+    """
+    Активный ряд -huoh/-hyöh: одноосновные с II прич. пассива на -ttu/-tty.
+    Табл. 7 грамматики 2020: anda-huo; šyö-dyö / peš-työ / ruvet-tuo — пасс. ряд.
+    Учебник: конечный -h (šyöttähyöh). Без Ce→Co: корпус kylbehyöh.
+    """
+    s2 = stems.get(2)
+    s5 = stems.get(5)
+    if not s2 or not s5 or s2 != s5:
+        return None
+    if not s2[-1:] or not _is_vowel(s2[-1]):
+        return None
+    pass2 = _pass_u(stems)
+    if not pass2 or not pass2.lower().endswith(("ttu", "tty")):
+        return None
+    return s2 + pick(s2, "huoh", "hyöh")
+
+
 def _inf3_ades(stems: StemMap, lemma: str) -> Optional[str]:
-    s = _req(stems, 2)
-    return None if not s else s[0] + pick(s[0], "malla", "mällä")
+    st = _inf3_ma_stem(stems)
+    return None if not st else st + pick(st, "malla", "mällä")
 
 
 def _inf3_ill(stems: StemMap, lemma: str) -> Optional[str]:
-    s = _req(stems, 2)
-    return None if not s else s[0] + pick(s[0], "mah", "mäh")
+    st = _inf3_ma_stem(stems)
+    return None if not st else st + pick(st, "mah", "mäh")
 
 
 def _inf3_iness(stems: StemMap, lemma: str) -> Optional[str]:
-    s = _req(stems, 2)
-    return None if not s else s[0] + pick(s[0], "mašša", "mäššä")
+    st = _inf3_ma_stem(stems)
+    return None if not st else st + pick(st, "mašša", "mäššä")
 
 
 def _inf3_elat(stems: StemMap, lemma: str) -> Optional[str]:
-    s = _req(stems, 2)
-    return None if not s else s[0] + pick(s[0], "mašta", "mäštä")
+    st = _inf3_ma_stem(stems)
+    return None if not st else st + pick(st, "mašta", "mäštä")
 
 
 def _inf3_abess(stems: StemMap, lemma: str) -> Optional[str]:
-    s = _req(stems, 2)
-    return None if not s else s[0] + pick(s[0], "matta", "mättä")
+    st = _inf3_ma_stem(stems)
+    return None if not st else st + pick(st, "matta", "mättä")
 
 
 def _pot_pres_3pl_pos(stems: StemMap, lemma: str) -> Optional[str]:
@@ -335,6 +384,8 @@ PHASE2_BUILDERS: Dict[str, Builder] = {
     "part_act2_short": _part_act2_short,
     "part_pass1": _part_pass1,
     "part_pass2": _part_pass2,
+    "part_temp_pass": _part_temp_pass,
+    "part_temp_act": _part_temp_act,
     # инф. II–III
     "inf2_iness": _inf2_iness,
     "inf2_instr": _inf2_instr,
@@ -420,9 +471,26 @@ PHASE2_BUILDERS: Dict[str, Builder] = {
 PHASE2_META: List[Tuple[str, str, str, int]] = [
     ("part_act1", "1. pričastija aktiva", "актив 1-е причастие", 700),
     ("part_act2", "2. pričastija aktiva", "актив 2-е причастие", 710),
-    ("part_act2_short", "2. pričastija aktiva lyhyt / perfekta", "актив 2-е причастие кратк. / перфект", 720),
+    (
+        "part_act2_short",
+        "2. pričastija aktiva lyhyt / perfekta",
+        "актив 2-е причастие кратк. / перфект",
+        720,
+    ),
     ("part_pass1", "1. pričastija passiva", "пассив 1-е причастие", 730),
     ("part_pass2", "2. pričastija passiva", "пассив 2-е причастие", 740),
+    (
+        "part_temp_pass",
+        "temporala pričastija (-duoh)",
+        "временная форма (-duoh/-tuoh)",
+        750,
+    ),
+    (
+        "part_temp_act",
+        "temporala pričastija (-huoh)",
+        "временная форма (-huoh/-hyöh)",
+        760,
+    ),
     ("inf2_iness", "II infinitiva inessiva", "II инфинитив инессив", 610),
     ("inf2_instr", "II infinitiva instruktiiva", "II инфинитив инструктив", 620),
     ("inf3_ades", "III infinitiva adessiva", "III инфинитив адессив", 630),
@@ -430,69 +498,394 @@ PHASE2_META: List[Tuple[str, str, str, int]] = [
     ("inf3_iness", "III infinitiva inessiva", "III инфинитив инессив", 650),
     ("inf3_elat", "III infinitiva elativa", "III инфинитив элатив", 660),
     ("inf3_abess", "III infinitiva abessiva", "III инфинитив абессив", 670),
-    ("pot_pres_1sg_pos", "potentiala prezensa 1.yks. myönteinen", "потенциал презенс 1л. ед. пол.", 800),
-    ("pot_pres_2sg_pos", "potentiala prezensa 2.yks. myönteinen", "потенциал презенс 2л. ед. пол.", 810),
-    ("pot_pres_3sg_pos", "potentiala prezensa 3.yks. myönteinen", "потенциал презенс 3л. ед. пол.", 820),
-    ("pot_pres_1pl_pos", "potentiala prezensa 1.mon. myönteinen", "потенциал презенс 1л. мн. пол.", 830),
-    ("pot_pres_2pl_pos", "potentiala prezensa 2.mon. myönteinen", "потенциал презенс 2л. мн. пол.", 840),
-    ("pot_pres_3pl_pos", "potentiala prezensa 3.mon. myönteinen", "потенциал презенс 3л. мн. пол.", 850),
-    ("pot_pres_1sg_neg", "potentiala prezensa 1.yks. kieltävä", "потенциал презенс 1л. ед. отр.", 860),
-    ("pot_pres_2sg_neg", "potentiala prezensa 2.yks. kieltävä", "потенциал презенс 2л. ед. отр.", 870),
-    ("pot_pres_3sg_neg", "potentiala prezensa 3.yks. kieltävä", "потенциал презенс 3л. ед. отр.", 880),
-    ("pot_pres_1pl_neg", "potentiala prezensa 1.mon. kieltävä", "потенциал презенс 1л. мн. отр.", 890),
-    ("pot_pres_2pl_neg", "potentiala prezensa 2.mon. kieltävä", "потенциал презенс 2л. мн. отр.", 900),
-    ("pot_pres_3pl_neg", "potentiala prezensa 3.mon. kieltävä", "потенциал презенс 3л. мн. отр.", 910),
-    ("ind_impf_1sg_neg", "indikativa imperfekta 1.yks. kieltävä", "индикатив имперфект 1л. ед. отр.", 271),
-    ("ind_impf_2sg_neg", "indikativa imperfekta 2.yks. kieltävä", "индикатив имперфект 2л. ед. отр.", 272),
-    ("ind_impf_3sg_neg", "indikativa imperfekta 3.yks. kieltävä", "индикатив имперфект 3л. ед. отр.", 273),
-    ("ind_impf_1pl_neg", "indikativa imperfekta 1.mon. kieltävä", "индикатив имперфект 1л. мн. отр.", 274),
-    ("ind_impf_2pl_neg", "indikativa imperfekta 2.mon. kieltävä", "индикатив имперфект 2л. мн. отр.", 275),
-    ("ind_perf_1sg_pos", "indikativa perfekta 1.yks. myönteinen", "индикатив перфект 1л. ед. пол.", 1000),
-    ("ind_perf_2sg_pos", "indikativa perfekta 2.yks. myönteinen", "индикатив перфект 2л. ед. пол.", 1010),
-    ("ind_perf_3sg_pos", "indikativa perfekta 3.yks. myönteinen", "индикатив перфект 3л. ед. пол.", 1020),
-    ("ind_perf_1pl_pos", "indikativa perfekta 1.mon. myönteinen", "индикатив перфект 1л. мн. пол.", 1030),
-    ("ind_perf_2pl_pos", "indikativa perfekta 2.mon. myönteinen", "индикатив перфект 2л. мн. пол.", 1040),
-    ("ind_perf_3pl_pos", "indikativa perfekta 3.mon. myönteinen", "индикатив перфект 3л. мн. пол.", 1050),
-    ("ind_perf_1sg_neg", "indikativa perfekta 1.yks. kieltävä", "индикатив перфект 1л. ед. отр.", 1060),
-    ("ind_perf_2sg_neg", "indikativa perfekta 2.yks. kieltävä", "индикатив перфект 2л. ед. отр.", 1070),
-    ("ind_perf_3sg_neg", "indikativa perfekta 3.yks. kieltävä", "индикатив перфект 3л. ед. отр.", 1080),
-    ("ind_perf_1pl_neg", "indikativa perfekta 1.mon. kieltävä", "индикатив перфект 1л. мн. отр.", 1090),
-    ("ind_perf_2pl_neg", "indikativa perfekta 2.mon. kieltävä", "индикатив перфект 2л. мн. отр.", 1100),
-    ("ind_perf_3pl_neg", "indikativa perfekta 3.mon. kieltävä", "индикатив перфект 3л. мн. отр.", 1110),
-    ("ind_plup_1sg_pos", "indikativa pluskvamperfekta 1.yks. myönteinen", "индикатив плюсквамперфект 1л. ед. пол.", 1200),
-    ("ind_plup_2sg_pos", "indikativa pluskvamperfekta 2.yks. myönteinen", "индикатив плюсквамперфект 2л. ед. пол.", 1210),
-    ("ind_plup_3sg_pos", "indikativa pluskvamperfekta 3.yks. myönteinen", "индикатив плюсквамперфект 3л. ед. пол.", 1220),
-    ("ind_plup_1pl_pos", "indikativa pluskvamperfekta 1.mon. myönteinen", "индикатив плюсквамперфект 1л. мн. пол.", 1230),
-    ("ind_plup_2pl_pos", "indikativa pluskvamperfekta 2.mon. myönteinen", "индикатив плюсквамперфект 2л. мн. пол.", 1240),
-    ("ind_plup_3pl_pos", "indikativa pluskvamperfekta 3.mon. myönteinen", "индикатив плюсквамперфект 3л. мн. пол.", 1250),
-    ("ind_plup_1sg_neg", "indikativa pluskvamperfekta 1.yks. kieltävä", "индикатив плюсквамперфект 1л. ед. отр.", 1260),
-    ("ind_plup_2sg_neg", "indikativa pluskvamperfekta 2.yks. kieltävä", "индикатив плюсквамперфект 2л. ед. отр.", 1270),
-    ("ind_plup_3sg_neg", "indikativa pluskvamperfekta 3.yks. kieltävä", "индикатив плюсквамперфект 3л. ед. отр.", 1280),
-    ("ind_plup_1pl_neg", "indikativa pluskvamperfekta 1.mon. kieltävä", "индикатив плюсквамперфект 1л. мн. отр.", 1290),
-    ("ind_plup_2pl_neg", "indikativa pluskvamperfekta 2.mon. kieltävä", "индикатив плюсквамперфект 2л. мн. отр.", 1300),
-    ("ind_plup_3pl_neg", "indikativa pluskvamperfekta 3.mon. kieltävä", "индикатив плюсквамперфект 3л. мн. отр.", 1310),
-    ("cond_plup_1sg_pos", "kondicionala pluskvamperfekta 1.yks. myönteinen", "кондиционал плюсквамперфект 1л. ед. пол.", 1400),
-    ("cond_plup_2sg_pos", "kondicionala pluskvamperfekta 2.yks. myönteinen", "кондиционал плюсквамперфект 2л. ед. пол.", 1410),
-    ("cond_plup_3sg_pos", "kondicionala pluskvamperfekta 3.yks. myönteinen", "кондиционал плюсквамперфект 3л. ед. пол.", 1420),
-    ("cond_plup_1pl_pos", "kondicionala pluskvamperfekta 1.mon. myönteinen", "кондиционал плюсквамперфект 1л. мн. пол.", 1430),
-    ("cond_plup_2pl_pos", "kondicionala pluskvamperfekta 2.mon. myönteinen", "кондиционал плюсквамперфект 2л. мн. пол.", 1440),
-    ("cond_plup_3pl_pos", "kondicionala pluskvamperfekta 3.mon. myönteinen", "кондиционал плюсквамперфект 3л. мн. пол.", 1450),
-    ("cond_plup_1sg_neg", "kondicionala pluskvamperfekta 1.yks. kieltävä", "кондиционал плюсквамперфект 1л. ед. отр.", 1460),
-    ("cond_plup_2sg_neg", "kondicionala pluskvamperfekta 2.yks. kieltävä", "кондиционал плюсквамперфект 2л. ед. отр.", 1470),
-    ("cond_plup_3sg_neg", "kondicionala pluskvamperfekta 3.yks. kieltävä", "кондиционал плюсквамперфект 3л. ед. отр.", 1480),
-    ("cond_plup_1pl_neg", "kondicionala pluskvamperfekta 1.mon. kieltävä", "кондиционал плюсквамперфект 1л. мн. отр.", 1490),
-    ("cond_plup_2pl_neg", "kondicionala pluskvamperfekta 2.mon. kieltävä", "кондиционал плюсквамперфект 2л. мн. отр.", 1500),
-    ("cond_plup_3pl_neg", "kondicionala pluskvamperfekta 3.mon. kieltävä", "кондиционал плюсквамперфект 3л. мн. отр.", 1510),
-    ("pot_perf_1sg_pos", "potentiala perfekta 1.yks. myönteinen", "потенциал перфект 1л. ед. пол.", 1600),
-    ("pot_perf_2sg_pos", "potentiala perfekta 2.yks. myönteinen", "потенциал перфект 2л. ед. пол.", 1610),
-    ("pot_perf_3sg_pos", "potentiala perfekta 3.yks. myönteinen", "потенциал перфект 3л. ед. пол.", 1620),
-    ("pot_perf_1pl_pos", "potentiala perfekta 1.mon. myönteinen", "потенциал перфект 1л. мн. пол.", 1630),
-    ("pot_perf_2pl_pos", "potentiala perfekta 2.mon. myönteinen", "потенциал перфект 2л. мн. пол.", 1640),
-    ("pot_perf_3pl_pos", "potentiala perfekta 3.mon. myönteinen", "потенциал перфект 3л. мн. пол.", 1650),
-    ("pot_perf_1sg_neg", "potentiala perfekta 1.yks. kieltävä", "потенциал перфект 1л. ед. отр.", 1660),
-    ("pot_perf_2sg_neg", "potentiala perfekta 2.yks. kieltävä", "потенциал перфект 2л. ед. отр.", 1670),
-    ("pot_perf_3sg_neg", "potentiala perfekta 3.yks. kieltävä", "потенциал перфект 3л. ед. отр.", 1680),
-    ("pot_perf_1pl_neg", "potentiala perfekta 1.mon. kieltävä", "потенциал перфект 1л. мн. отр.", 1690),
-    ("pot_perf_2pl_neg", "potentiala perfekta 2.mon. kieltävä", "потенциал перфект 2л. мн. отр.", 1700),
-    ("pot_perf_3pl_neg", "potentiala perfekta 3.mon. kieltävä", "потенциал перфект 3л. мн. отр.", 1710),
+    (
+        "pot_pres_1sg_pos",
+        "potentiala prezensa 1.yks. myönteinen",
+        "потенциал презенс 1л. ед. пол.",
+        800,
+    ),
+    (
+        "pot_pres_2sg_pos",
+        "potentiala prezensa 2.yks. myönteinen",
+        "потенциал презенс 2л. ед. пол.",
+        810,
+    ),
+    (
+        "pot_pres_3sg_pos",
+        "potentiala prezensa 3.yks. myönteinen",
+        "потенциал презенс 3л. ед. пол.",
+        820,
+    ),
+    (
+        "pot_pres_1pl_pos",
+        "potentiala prezensa 1.mon. myönteinen",
+        "потенциал презенс 1л. мн. пол.",
+        830,
+    ),
+    (
+        "pot_pres_2pl_pos",
+        "potentiala prezensa 2.mon. myönteinen",
+        "потенциал презенс 2л. мн. пол.",
+        840,
+    ),
+    (
+        "pot_pres_3pl_pos",
+        "potentiala prezensa 3.mon. myönteinen",
+        "потенциал презенс 3л. мн. пол.",
+        850,
+    ),
+    (
+        "pot_pres_1sg_neg",
+        "potentiala prezensa 1.yks. kieltävä",
+        "потенциал презенс 1л. ед. отр.",
+        860,
+    ),
+    (
+        "pot_pres_2sg_neg",
+        "potentiala prezensa 2.yks. kieltävä",
+        "потенциал презенс 2л. ед. отр.",
+        870,
+    ),
+    (
+        "pot_pres_3sg_neg",
+        "potentiala prezensa 3.yks. kieltävä",
+        "потенциал презенс 3л. ед. отр.",
+        880,
+    ),
+    (
+        "pot_pres_1pl_neg",
+        "potentiala prezensa 1.mon. kieltävä",
+        "потенциал презенс 1л. мн. отр.",
+        890,
+    ),
+    (
+        "pot_pres_2pl_neg",
+        "potentiala prezensa 2.mon. kieltävä",
+        "потенциал презенс 2л. мн. отр.",
+        900,
+    ),
+    (
+        "pot_pres_3pl_neg",
+        "potentiala prezensa 3.mon. kieltävä",
+        "потенциал презенс 3л. мн. отр.",
+        910,
+    ),
+    (
+        "ind_impf_1sg_neg",
+        "indikativa imperfekta 1.yks. kieltävä",
+        "индикатив имперфект 1л. ед. отр.",
+        271,
+    ),
+    (
+        "ind_impf_2sg_neg",
+        "indikativa imperfekta 2.yks. kieltävä",
+        "индикатив имперфект 2л. ед. отр.",
+        272,
+    ),
+    (
+        "ind_impf_3sg_neg",
+        "indikativa imperfekta 3.yks. kieltävä",
+        "индикатив имперфект 3л. ед. отр.",
+        273,
+    ),
+    (
+        "ind_impf_1pl_neg",
+        "indikativa imperfekta 1.mon. kieltävä",
+        "индикатив имперфект 1л. мн. отр.",
+        274,
+    ),
+    (
+        "ind_impf_2pl_neg",
+        "indikativa imperfekta 2.mon. kieltävä",
+        "индикатив имперфект 2л. мн. отр.",
+        275,
+    ),
+    (
+        "ind_perf_1sg_pos",
+        "indikativa perfekta 1.yks. myönteinen",
+        "индикатив перфект 1л. ед. пол.",
+        1000,
+    ),
+    (
+        "ind_perf_2sg_pos",
+        "indikativa perfekta 2.yks. myönteinen",
+        "индикатив перфект 2л. ед. пол.",
+        1010,
+    ),
+    (
+        "ind_perf_3sg_pos",
+        "indikativa perfekta 3.yks. myönteinen",
+        "индикатив перфект 3л. ед. пол.",
+        1020,
+    ),
+    (
+        "ind_perf_1pl_pos",
+        "indikativa perfekta 1.mon. myönteinen",
+        "индикатив перфект 1л. мн. пол.",
+        1030,
+    ),
+    (
+        "ind_perf_2pl_pos",
+        "indikativa perfekta 2.mon. myönteinen",
+        "индикатив перфект 2л. мн. пол.",
+        1040,
+    ),
+    (
+        "ind_perf_3pl_pos",
+        "indikativa perfekta 3.mon. myönteinen",
+        "индикатив перфект 3л. мн. пол.",
+        1050,
+    ),
+    (
+        "ind_perf_1sg_neg",
+        "indikativa perfekta 1.yks. kieltävä",
+        "индикатив перфект 1л. ед. отр.",
+        1060,
+    ),
+    (
+        "ind_perf_2sg_neg",
+        "indikativa perfekta 2.yks. kieltävä",
+        "индикатив перфект 2л. ед. отр.",
+        1070,
+    ),
+    (
+        "ind_perf_3sg_neg",
+        "indikativa perfekta 3.yks. kieltävä",
+        "индикатив перфект 3л. ед. отр.",
+        1080,
+    ),
+    (
+        "ind_perf_1pl_neg",
+        "indikativa perfekta 1.mon. kieltävä",
+        "индикатив перфект 1л. мн. отр.",
+        1090,
+    ),
+    (
+        "ind_perf_2pl_neg",
+        "indikativa perfekta 2.mon. kieltävä",
+        "индикатив перфект 2л. мн. отр.",
+        1100,
+    ),
+    (
+        "ind_perf_3pl_neg",
+        "indikativa perfekta 3.mon. kieltävä",
+        "индикатив перфект 3л. мн. отр.",
+        1110,
+    ),
+    (
+        "ind_plup_1sg_pos",
+        "indikativa pluskvamperfekta 1.yks. myönteinen",
+        "индикатив плюсквамперфект 1л. ед. пол.",
+        1200,
+    ),
+    (
+        "ind_plup_2sg_pos",
+        "indikativa pluskvamperfekta 2.yks. myönteinen",
+        "индикатив плюсквамперфект 2л. ед. пол.",
+        1210,
+    ),
+    (
+        "ind_plup_3sg_pos",
+        "indikativa pluskvamperfekta 3.yks. myönteinen",
+        "индикатив плюсквамперфект 3л. ед. пол.",
+        1220,
+    ),
+    (
+        "ind_plup_1pl_pos",
+        "indikativa pluskvamperfekta 1.mon. myönteinen",
+        "индикатив плюсквамперфект 1л. мн. пол.",
+        1230,
+    ),
+    (
+        "ind_plup_2pl_pos",
+        "indikativa pluskvamperfekta 2.mon. myönteinen",
+        "индикатив плюсквамперфект 2л. мн. пол.",
+        1240,
+    ),
+    (
+        "ind_plup_3pl_pos",
+        "indikativa pluskvamperfekta 3.mon. myönteinen",
+        "индикатив плюсквамперфект 3л. мн. пол.",
+        1250,
+    ),
+    (
+        "ind_plup_1sg_neg",
+        "indikativa pluskvamperfekta 1.yks. kieltävä",
+        "индикатив плюсквамперфект 1л. ед. отр.",
+        1260,
+    ),
+    (
+        "ind_plup_2sg_neg",
+        "indikativa pluskvamperfekta 2.yks. kieltävä",
+        "индикатив плюсквамперфект 2л. ед. отр.",
+        1270,
+    ),
+    (
+        "ind_plup_3sg_neg",
+        "indikativa pluskvamperfekta 3.yks. kieltävä",
+        "индикатив плюсквамперфект 3л. ед. отр.",
+        1280,
+    ),
+    (
+        "ind_plup_1pl_neg",
+        "indikativa pluskvamperfekta 1.mon. kieltävä",
+        "индикатив плюсквамперфект 1л. мн. отр.",
+        1290,
+    ),
+    (
+        "ind_plup_2pl_neg",
+        "indikativa pluskvamperfekta 2.mon. kieltävä",
+        "индикатив плюсквамперфект 2л. мн. отр.",
+        1300,
+    ),
+    (
+        "ind_plup_3pl_neg",
+        "indikativa pluskvamperfekta 3.mon. kieltävä",
+        "индикатив плюсквамперфект 3л. мн. отр.",
+        1310,
+    ),
+    (
+        "cond_plup_1sg_pos",
+        "kondicionala pluskvamperfekta 1.yks. myönteinen",
+        "кондиционал плюсквамперфект 1л. ед. пол.",
+        1400,
+    ),
+    (
+        "cond_plup_2sg_pos",
+        "kondicionala pluskvamperfekta 2.yks. myönteinen",
+        "кондиционал плюсквамперфект 2л. ед. пол.",
+        1410,
+    ),
+    (
+        "cond_plup_3sg_pos",
+        "kondicionala pluskvamperfekta 3.yks. myönteinen",
+        "кондиционал плюсквамперфект 3л. ед. пол.",
+        1420,
+    ),
+    (
+        "cond_plup_1pl_pos",
+        "kondicionala pluskvamperfekta 1.mon. myönteinen",
+        "кондиционал плюсквамперфект 1л. мн. пол.",
+        1430,
+    ),
+    (
+        "cond_plup_2pl_pos",
+        "kondicionala pluskvamperfekta 2.mon. myönteinen",
+        "кондиционал плюсквамперфект 2л. мн. пол.",
+        1440,
+    ),
+    (
+        "cond_plup_3pl_pos",
+        "kondicionala pluskvamperfekta 3.mon. myönteinen",
+        "кондиционал плюсквамперфект 3л. мн. пол.",
+        1450,
+    ),
+    (
+        "cond_plup_1sg_neg",
+        "kondicionala pluskvamperfekta 1.yks. kieltävä",
+        "кондиционал плюсквамперфект 1л. ед. отр.",
+        1460,
+    ),
+    (
+        "cond_plup_2sg_neg",
+        "kondicionala pluskvamperfekta 2.yks. kieltävä",
+        "кондиционал плюсквамперфект 2л. ед. отр.",
+        1470,
+    ),
+    (
+        "cond_plup_3sg_neg",
+        "kondicionala pluskvamperfekta 3.yks. kieltävä",
+        "кондиционал плюсквамперфект 3л. ед. отр.",
+        1480,
+    ),
+    (
+        "cond_plup_1pl_neg",
+        "kondicionala pluskvamperfekta 1.mon. kieltävä",
+        "кондиционал плюсквамперфект 1л. мн. отр.",
+        1490,
+    ),
+    (
+        "cond_plup_2pl_neg",
+        "kondicionala pluskvamperfekta 2.mon. kieltävä",
+        "кондиционал плюсквамперфект 2л. мн. отр.",
+        1500,
+    ),
+    (
+        "cond_plup_3pl_neg",
+        "kondicionala pluskvamperfekta 3.mon. kieltävä",
+        "кондиционал плюсквамперфект 3л. мн. отр.",
+        1510,
+    ),
+    (
+        "pot_perf_1sg_pos",
+        "potentiala perfekta 1.yks. myönteinen",
+        "потенциал перфект 1л. ед. пол.",
+        1600,
+    ),
+    (
+        "pot_perf_2sg_pos",
+        "potentiala perfekta 2.yks. myönteinen",
+        "потенциал перфект 2л. ед. пол.",
+        1610,
+    ),
+    (
+        "pot_perf_3sg_pos",
+        "potentiala perfekta 3.yks. myönteinen",
+        "потенциал перфект 3л. ед. пол.",
+        1620,
+    ),
+    (
+        "pot_perf_1pl_pos",
+        "potentiala perfekta 1.mon. myönteinen",
+        "потенциал перфект 1л. мн. пол.",
+        1630,
+    ),
+    (
+        "pot_perf_2pl_pos",
+        "potentiala perfekta 2.mon. myönteinen",
+        "потенциал перфект 2л. мн. пол.",
+        1640,
+    ),
+    (
+        "pot_perf_3pl_pos",
+        "potentiala perfekta 3.mon. myönteinen",
+        "потенциал перфект 3л. мн. пол.",
+        1650,
+    ),
+    (
+        "pot_perf_1sg_neg",
+        "potentiala perfekta 1.yks. kieltävä",
+        "потенциал перфект 1л. ед. отр.",
+        1660,
+    ),
+    (
+        "pot_perf_2sg_neg",
+        "potentiala perfekta 2.yks. kieltävä",
+        "потенциал перфект 2л. ед. отр.",
+        1670,
+    ),
+    (
+        "pot_perf_3sg_neg",
+        "potentiala perfekta 3.yks. kieltävä",
+        "потенциал перфект 3л. ед. отр.",
+        1680,
+    ),
+    (
+        "pot_perf_1pl_neg",
+        "potentiala perfekta 1.mon. kieltävä",
+        "потенциал перфект 1л. мн. отр.",
+        1690,
+    ),
+    (
+        "pot_perf_2pl_neg",
+        "potentiala perfekta 2.mon. kieltävä",
+        "потенциал перфект 2л. мн. отр.",
+        1700,
+    ),
+    (
+        "pot_perf_3pl_neg",
+        "potentiala perfekta 3.mon. kieltävä",
+        "потенциал перфект 3л. мн. отр.",
+        1710,
+    ),
 ]

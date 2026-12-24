@@ -48,6 +48,14 @@ POS: `s.`, `a.`, `v.`, `pron.`, `v. negat.`; пометы `pl` / `sing` / `v_def
 Источник: TERMINAT + учебник Novak. Уже выровнено: `prezensa`, `kondicionala`, `pričastija`, `aktiva`/`passiva`.  
 Оставлены финские: `myönteinen` / `kieltävä`, `1.yks.` / `1.mon.`, `potentiala`, `pluskvamperfekta`, `lyhyt`.
 
+### III инфинитив и временные формы (поиск уроков)
+
+- III инф.: основа 2 + `ma/mä` + падеж; учебник: одиночный `e` → `o/ö` (`tulomah`, `lugomah`, `mänömäh`, `ravizomah`). Grammatika 2020 пишет `tule-ma-` / `peže-mä-`; эталон — книга. Dictorpus: `tulomah` = III инф. иллатив `tulla`.
+- Временные (`-huoh/-hyöh`, `-duoh/-dyöh`, `-tuoh/-työh`, учебник с конечным `-h`):
+  - `part_temp_pass`: II прич. пассива, `u/y` → `uo/yö` + `h` (`šyödyöh`, `tulduoh`, `peštyöh`, `ruvettuoh`).
+  - `part_temp_act`: одноосновные (основа 5 = основа 2) с пассивом на `-ttu/-tty`: основа 2 + `huoh/hyöh` (`andahuoh`, `šyöttähyöh`). `Ce` не меняется (`kylbehyöh`). Двуосновные — только пасс. ряд (`tulduoh`; в словаре корпуса нет `tulehuoh`).
+- Слоты в парадигме (`Pričastijat`). После `generate_wordforms --pos=v.` пересобрать `-go`.
+
 ## Эталоны
 
 1. **Учебник** `Novak_Miun_harpaukset_v_petcat.pdf` — главный gold.

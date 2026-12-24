@@ -142,6 +142,8 @@ class AnduaPhase2Tests(SimpleTestCase):
         self.assertEqual(f["inf3_ill"], ["andamah"])
         self.assertEqual(f["inf2_iness"], ["anduas" + SOFT + "s" + SOFT + "a"])
         self.assertEqual(f["inf2_instr"], ["anduan"])
+        self.assertEqual(f["part_temp_act"], ["andahuoh"])
+        self.assertEqual(f["part_temp_pass"], ["annettuoh"])
 
     def test_analytic(self):
         f = generate_verb_forms(self.STEMS, lemma="andua")
@@ -172,6 +174,10 @@ class TullaPhase2Tests(SimpleTestCase):
         self.assertEqual(f["part_act2"], ["tullun"])
         self.assertEqual(f["pot_pres_1sg_pos"], ["tullen"])
         self.assertEqual(f["part_act1"], ["tulija"])  # e→i + ja
+        self.assertEqual(f["inf3_ill"], ["tulomah"])  # Ce→Co + mah
+        self.assertEqual(f["inf3_iness"], ["tulomašša"])
+        self.assertEqual(f["part_temp_pass"], ["tulduoh"])
+        self.assertNotIn("part_temp_act", f)
 
 
 class MannaHarmonyTests(SimpleTestCase):
@@ -192,3 +198,127 @@ class MannaHarmonyTests(SimpleTestCase):
         f = generate_verb_forms(self.STEMS, lemma="männä")
         self.assertEqual(f["part_act2"], ["männyn"])
         self.assertEqual(f["part_act2_short"], ["männyn"])
+
+
+class TextbookSearchFormsTests(SimpleTestCase):
+    """Эталоны учебника / Dictorpus: III инф. Ce→Co и временные -huoh/-dyöh."""
+
+    def test_ravissa_inf3(self):
+        stems = {
+            0: "ravissa",
+            1: "ravize",
+            2: "ravize",
+            3: "ravizi",
+            4: "ravizi",
+            5: "ravis",
+            6: "ravissa",
+            7: "ravist",
+        }
+        f = generate_verb_forms(stems, lemma="ravissa")
+        self.assertEqual(f["inf3_ill"], ["ravizomah"])
+        self.assertEqual(f["part_temp_pass"], ["ravistuoh"])
+        self.assertNotIn("part_temp_act", f)
+
+    def test_manna_inf3(self):
+        stems = {
+            0: "männä",
+            1: "mäne",
+            2: "mäne",
+            3: "mäni",
+            4: "mäni",
+            5: "män",
+            6: "männä",
+            7: "mänd",
+        }
+        f = generate_verb_forms(stems, lemma="männä")
+        self.assertEqual(f["inf3_ill"], ["mänömäh"])
+        self.assertEqual(f["part_temp_pass"], ["mändyöh"])
+
+    def test_lugie_inf3(self):
+        stems = {
+            0: "lugie",
+            1: "luve",
+            2: "luge",
+            3: "luvi",
+            4: "lugi",
+            5: "luge",
+            6: "luveta",
+            7: "luvett",
+        }
+        f = generate_verb_forms(stems, lemma="lugie")
+        self.assertEqual(f["inf3_ill"], ["lugomah"])
+        self.assertEqual(f["part_temp_act"], ["lugehuoh"])
+        self.assertEqual(f["part_temp_pass"], ["luvettuoh"])
+
+    def test_syyva_and_syottia_temporal(self):
+        syyva = {
+            0: "šyyvä",
+            1: "šyö",
+            2: "šyö",
+            3: "šöi",
+            4: "šöi",
+            5: "šyö",
+            6: "šyyvä",
+            7: "šyöd",
+        }
+        f = generate_verb_forms(syyva, lemma="šyyvä")
+        self.assertEqual(f["part_temp_pass"], ["šyödyöh"])
+        self.assertNotIn("part_temp_act", f)
+
+        syottia = {
+            0: "šyöttiä",
+            1: "šyötä",
+            2: "šyöttä",
+            3: "šyöti",
+            4: "šyötti",
+            5: "šyöttä",
+            6: "šyötetä",
+            7: "šyötett",
+        }
+        f = generate_verb_forms(syottia, lemma="šyöttiä")
+        self.assertEqual(f["part_temp_act"], ["šyöttähyöh"])
+        self.assertEqual(f["part_temp_pass"], ["šyötettyöh"])
+
+    def test_kylbie_keeps_e_in_huoh(self):
+        stems = {
+            0: "kylbie",
+            1: "kylve",
+            2: "kylbe",
+            3: "kylvi",
+            4: "kylbi",
+            5: "kylbe",
+            6: "kylvetä",
+            7: "kylvett",
+        }
+        f = generate_verb_forms(stems, lemma="kylbie")
+        self.assertEqual(f["inf3_ill"], ["kylbömäh"])
+        self.assertEqual(f["part_temp_act"], ["kylbehyöh"])
+
+    def test_pessa_and_ruveta(self):
+        pessa = {
+            0: "peššä",
+            1: "peže",
+            2: "peže",
+            3: "pezi",
+            4: "pezi",
+            5: "peš",
+            6: "peššä",
+            7: "pešt",
+        }
+        f = generate_verb_forms(pessa, lemma="peššä")
+        self.assertEqual(f["inf3_ill"], ["pežömäh"])
+        self.assertEqual(f["part_temp_pass"], ["peštyöh"])
+
+        ruveta = {
+            0: "ruveta",
+            1: "rubie",
+            2: "rubie",
+            3: "rubei",
+            4: "rubei",
+            5: "ruven",
+            6: "ruveta",
+            7: "ruvett",
+        }
+        f = generate_verb_forms(ruveta, lemma="ruveta")
+        self.assertEqual(f["inf3_ill"], ["rubiemah"])  # ie — не Ce
+        self.assertEqual(f["part_temp_pass"], ["ruvettuoh"])
