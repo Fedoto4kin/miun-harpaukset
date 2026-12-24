@@ -1,7 +1,7 @@
 <template>
-    <div class="fill-gap-with-choice-exercise">
+    <div class="fill-gap-with-choice-exercise" :class="{ 'layout-variants': isVariantsLayout }">
       <div v-for="(question, questionIndex) in questions" :key="questionIndex" class="mb-2">
-        <div class="d-inline-flex flex-wrap question-text mb-1 position-relative">
+        <div v-if="!isVariantsLayout" class="d-inline-flex flex-wrap question-text mb-1 position-relative">
           <span v-for="(part, partIndex) in getQuestionParts(question)" :key="partIndex">
             <span v-if="part.isGap" class="form-control mx-1 input-field" 
                   :style="{ color: !checkResult ? 'black' : results[questionIndex] ? 'green' : 'red' }"
@@ -15,10 +15,14 @@
             </span>
           </span>
         </div>
-        <div class="variants">
+        <div class="variants" :class="{ 'variants-with-result': isVariantsLayout }">
           <button v-for="(variant, variantIndex) in question.variants" :key="variantIndex" class="btn btn-outline-secondary btn-sm" 
-          :class="{ 'selected-variant': isVariantSelected(question, variant) }" @click="selectVariant(question, variant)" v-html="variant"></button>
+          :class="variantClass(question, variant)" @click="selectVariant(question, variant)" v-html="variant"></button>
+          <span v-if="isVariantsLayout && checkResult && results[questionIndex] !== undefined" class="variants-result-icon">
+            <font-awesome-icon :icon="results[questionIndex] ? ['fas', 'check'] : ['fas', 'xmark']" :class="results[questionIndex] ? 'text-success' : 'text-danger'" />
+          </span>
         </div>
+        <hr v-if="isVariantsLayout && questionIndex < questions.length - 1" class="group-divider" />
       </div>
       <div class="d-flex justify-content-end mt-2">
         <div v-if="hasCheck" class="btn-group">
@@ -55,7 +59,21 @@
         checkResult: false,
       };
     },
+    computed: {
+      isVariantsLayout() {
+        return this.data && this.data.layout === 'variants';
+      },
+    },
     methods: {
+      variantClass(question, variant) {
+        const selected = this.isVariantSelected(question, variant);
+        const isCorrectChoice = this.extractCorrectAnswers(question).includes(variant);
+        return {
+          'selected-variant': selected && !this.checkResult,
+          'selected-correct': selected && this.checkResult && isCorrectChoice,
+          'selected-wrong': selected && this.checkResult && !isCorrectChoice,
+        };
+      },
       getQuestionParts(question) {
         const parts = question.text.split(/(\[.*?\])/);
         return parts.map((part) => {
@@ -179,6 +197,33 @@
     background-color: var(--bs-btn-disabled-bg);
     border-color: var(--bs-btn-disabled-border-color);
     opacity: var(--bs-btn-disabled-opacity);
+  }
+
+  .selected-correct {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #198754;
+  }
+
+  .selected-wrong {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #dc3545;
+  }
+
+  .variants-with-result {
+    align-items: center;
+  }
+
+  .variants-result-icon {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.15rem;
+  }
+
+  .group-divider {
+    margin: 0.65rem 0 0;
+    opacity: 0.35;
   }
 
   .result-icon {

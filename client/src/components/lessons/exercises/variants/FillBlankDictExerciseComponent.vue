@@ -1,5 +1,12 @@
 <template>
-    <div class="fill-blank-dict-exercise">
+    <div
+        class="fill-blank-dict-exercise"
+        :aria-busy="checking ? 'true' : 'false'"
+    >
+        <div
+            class="dict-fields"
+            :class="{ 'is-checking': checking }"
+        >
         <div
             v-if="layout === 'cards'"
             class="dict-cards"
@@ -28,6 +35,7 @@
                                 :ref="'inputField' + groupIndex + '-' + blankIndex"
                                 class="form-control input-field"
                                 :style="inputStyle(groupIndex, blankIndex)"
+                                :readonly="checking"
                                 autocomplete="off"
                                 spellcheck="false"
                                 @input="handleInputChange"
@@ -74,6 +82,7 @@
                             :ref="'inputField' + groupIndex + '-' + blankIndex"
                             class="form-control input-field"
                             :style="inputStyle(groupIndex, blankIndex)"
+                            :readonly="checking"
                             autocomplete="off"
                             spellcheck="false"
                             @input="handleInputChange"
@@ -101,6 +110,15 @@
                     </button>
                 </div>
             </div>
+        </div>
+        <div
+            v-if="checking"
+            class="dict-check-overlay"
+            role="status"
+            aria-live="polite"
+        >
+            <font-awesome-icon :icon="['fas', 'spinner']" spin />
+        </div>
         </div>
         <div class="d-flex justify-content-between mt-3">
             <div class="btn-group">
@@ -365,6 +383,9 @@ export default {
             }
         },
         handleDiacrtButtonClick(event) {
+            if (this.checking) {
+                return;
+            }
             this.clearResult();
             if (this.activeGroupIndex === null || this.activeBlankIndex === null) {
                 return;
@@ -395,6 +416,36 @@ export default {
 <style scoped>
 .fill-blank-dict-exercise {
     font-size: 1.125em;
+}
+
+.dict-fields {
+    position: relative;
+}
+
+.dict-fields.is-checking .input-field,
+.dict-fields.is-checking .result-icon,
+.dict-fields.is-checking .dict-link {
+    opacity: 0.45;
+}
+
+.dict-fields.is-checking .dict-cards,
+.dict-fields.is-checking .dict-columns {
+    pointer-events: none;
+}
+
+.dict-check-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.dict-check-overlay .svg-inline--fa {
+    font-size: 2rem;
+    color: #495057;
 }
 
 .dict-columns {

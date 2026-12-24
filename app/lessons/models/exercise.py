@@ -34,6 +34,7 @@ class ExerciseType(Enum):
     FILL_WORD = ("FillWord", "Fillword Game")
     FILL_WORD_CHAIN = ("FillWordChain", "Fillword Chain")
     FILL_BLANK_DICT = ("FillBlankDict", "Fill Blank Dict")
+    FILL_FROM_LETTERS = ("FillFromLetters", "Fill From Letters")
     CANVAS_DRAWING = ("CanvasDrawing", "Canvas Drawing")
     FIND_ERROR_HINT = ("FindErrorHint", "Find Errors (key hints)")
     SORT_BUCKETS = ("SortBuckets", "Sort into Buckets")
@@ -86,6 +87,7 @@ class Exercise(models.Model):
             FillBlankTableExercise,
             FillBlankTableSlotsExercise,
             FillBlankTextExercise,
+            FillFromLettersExercise,
             FillGapWithChoiceExercise,
             FillTextSlotsExercise,
             FillWordChainExercise,
@@ -107,6 +109,7 @@ class Exercise(models.Model):
             ExerciseType.CROSSWORD.value: CrosswordExercise,
             ExerciseType.FILL_BLANK.value: FillBlankExercise,
             ExerciseType.FILL_BLANK_DICT.value: FillBlankDictExercise,
+            ExerciseType.FILL_FROM_LETTERS.value: FillFromLettersExercise,
             ExerciseType.FILL_BLANK_TABLE.value: FillBlankTableExercise,
             ExerciseType.FILL_BLANK_TABLE_SLOTS.value: FillBlankTableSlotsExercise,
             ExerciseType.FILL_BLANK_TEXT.value: FillBlankTextExercise,

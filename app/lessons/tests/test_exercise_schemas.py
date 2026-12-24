@@ -2,6 +2,7 @@ from django.test import SimpleTestCase
 from jsonschema.exceptions import ValidationError
 
 from lessons.exercises.fill_blank_dict_exercise import FillBlankDictExercise
+from lessons.exercises.fill_from_letters_exercise import FillFromLettersExercise
 from lessons.models.exercise import Exercise, ExerciseType
 
 
@@ -52,3 +53,32 @@ class ExerciseSchemaTests(SimpleTestCase):
             schema.validate({"cards": [{"blanks": [""]}]})
         with self.assertRaises(ValidationError):
             schema.validate({"columns": ["KA"], "cards": [{"blanks": [""]}]})
+
+    def test_fill_from_letters_accepts_letters_and_words(self):
+        schema = FillFromLettersExercise()
+        schema.validate(
+            {
+                "letters": "PRUAZNIEKKAVUATTIET",
+                "words": ["pruazniekka", "vuattiet", "a"],
+                "target": 2,
+            }
+        )
+        with self.assertRaises(ValidationError):
+            schema.validate(
+                {
+                    "letters": "PRUAZNIEKKAVUATTIET",
+                    "words": ["pruazniekka"],
+                    "target": 0,
+                }
+            )
+        with self.assertRaises(ValidationError):
+            schema.validate({"letters": "PRUAZNIEKKAVUATTIET"})
+        with self.assertRaises(ValidationError):
+            schema.validate({"words": ["pruazniekka"]})
+        with self.assertRaises(ValidationError):
+            schema.validate(
+                {
+                    "letters": "PRUAZNIEKKAVUATTIET",
+                    "words": ["pruazniekka", "pruazniekka"],
+                }
+            )

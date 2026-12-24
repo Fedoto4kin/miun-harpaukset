@@ -23,6 +23,14 @@ class FillGapWithChoiceExercise(ExerciseSchema):
             "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
             "properties": {
+                "layout": {
+                    "type": "string",
+                    "enum": ["variants"],
+                    "description": (
+                        "variants: hide sentence/gap text; the learner picks "
+                        "the odd word among variants"
+                    ),
+                },
                 "questions": {
                     "type": "array",
                     "items": {
@@ -46,7 +54,7 @@ class FillGapWithChoiceExercise(ExerciseSchema):
                         "required": ["text", "type", "variants"],
                     },
                     "minItems": 1,
-                }
+                },
             },
             "required": ["questions"],
         }

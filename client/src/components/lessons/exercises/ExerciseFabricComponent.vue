@@ -18,6 +18,7 @@ import MatchPairSentenceSlotExercise from './variants/MatchPairSentenceSlotExerc
 import FillWordExercise from './variants/FillWordExerciseComponent.vue';
 import FillWordChainExercise from './variants/FillWordChainExerciseComponent.vue';
 import FillBlankDictExercise from './variants/FillBlankDictExerciseComponent.vue';
+import FillFromLettersExercise from './variants/FillFromLettersExerciseComponent.vue';
 import MatchPairMultiplyExercise from './variants/MatchPairMultiplyExerciseComponent.vue';
 import InteractiveHintExercise from'./variants/InteractiveHintExerciseComponent.vue';
 import CanvasDrawingExercise from './variants/CanvasDrawingExerciseComponent.vue';
@@ -68,6 +69,8 @@ export default {
           return FillWordChainExercise;
         case 'FillBlankDict':
           return FillBlankDictExercise;
+        case 'FillFromLetters':
+          return FillFromLettersExercise;
         case 'CanvasDrawing':
           return CanvasDrawingExercise;
         case 'FindErrorHint':

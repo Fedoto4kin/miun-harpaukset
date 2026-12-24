@@ -28,7 +28,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Буквы в слове (фонетика) | `FillBlank` (3) |
 | Загадка / подсказка | `InteractiveHint` (3) |
 | Слоги → слово | `SyllableAssembly` |
-| Тест radio/checkbox | `FillGapWithChoice` (`[*n:…]`) |
+| Тест radio/checkbox | `FillGapWithChoice` (`[*n:…]`); выбор лишнего слова без текста строки: `"layout": "variants"` + `checkbox` (L25 #7) |
 | Сплошной текст + слоты MatchPair + банк | `FillTextSlots` (`[*n:…]` + `variants`) |
 | Собрать предложение | `SentenceAssembly` / `…Prefilled` |
 | Лексема → предложение-слот | `MatchPairSentenceSlot` (формат pk=31!) |
@@ -36,6 +36,7 @@ HTML-подводка модуля: `docs/LESSON_HTML_STYLE_GUIDE.md`.
 | Филворд | `FillWord` |
 | Цепочка букв (одна строка) | `FillWordChain` |
 | Словарная лемма без закрытого ключа: столбики букв или карточки | `FillBlankDict` |
+| Слова из заданных букв: закрытый список лемм | `FillFromLetters` |
 | Рисование на фоне | `CanvasDrawing` |
 | Слова → корзины (N→M) | `SortBuckets` |
 | Таблица toži/valehuš | HTML CSS-квиз (L9.14 / L14 #13), не новый тип |
