@@ -1,8 +1,8 @@
-from django.db.models import Count
+from django.db.models import Count, Exists, OuterRef
 from rest_framework import generics
 
 from api_v0.serializers import WordPreviewSerializer
-from lexicon.models import KRL_ABC, Definition, Word
+from lexicon.models import KRL_ABC, Definition, Word, WordForm
 from lexicon.search import normalize_definition_search
 
 
@@ -13,16 +13,19 @@ class SearchReverseViewList(generics.ListAPIView):
         return WordPreviewSerializer
 
     def get_queryset(self):
-        search = normalize_definition_search(
-            self.request.query_params.get("query", "")
-        )
+        search = normalize_definition_search(self.request.query_params.get("query", ""))
         if not search:
             return Word.objects.none()
         queryset = Word.objects.filter(
             definition_set__in=Definition.objects.filter(
                 definition_lcase__istartswith=search
             )
-        ).annotate(total=Count("id"))
+        ).annotate(
+            total=Count("id"),
+            has_paradigm_flag=Exists(
+                WordForm.objects.for_paradigm().filter(word_id=OuterRef("pk"))
+            ),
+        )
 
         if queryset.exists():
             for q in queryset:
