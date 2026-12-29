@@ -73,14 +73,15 @@
           </div>
         </div>
       </div>
-      <div class="d-flex justify-content-end">
+      <ExerciseActionsBar>
         <HintButton @show-hint="toggleShowHints" />
-      </div>
+      </ExerciseActionsBar>
     </div>
   </template>
   
 <script>
   import HintButton from '@/components/ui/HintButtonComponent.vue';
+  import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
   import { confettiMixin } from '@/mixins/confettiMixin.js';
 import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
 
@@ -89,6 +90,7 @@ import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
     mixins: [confettiMixin],
     components: {
       HintButton,
+      ExerciseActionsBar,
     },
     props: {
       data: {

@@ -81,14 +81,14 @@
       </div>
     </div>
 
-    <div v-if="!isRowsLayout || isMobile" class="d-flex justify-content-end mt-2">
+    <ExerciseActionsBar class="mt-2">
       <div class="btn-group">
         <HintButton @show-hint="toggleShowHints" />
         <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
           <font-awesome-icon :icon="['fas', 'spell-check']" />
         </button>
       </div>
-    </div>
+    </ExerciseActionsBar>
     </div>
 
       <aside v-if="isRowsLayout" v-show="!isMobile" class="bank-sticky">
@@ -97,14 +97,6 @@
             @click="selectPair(index)" :disabled="!pairsEnabled || isPairSelected(index)">
             {{ pair }}
           </button>
-        </div>
-        <div class="d-flex justify-content-end mt-2 bank-actions">
-          <div class="btn-group">
-            <HintButton @show-hint="toggleShowHints" />
-            <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
-              <font-awesome-icon :icon="['fas', 'spell-check']" />
-            </button>
-          </div>
         </div>
       </aside>
     </div>
@@ -125,6 +117,7 @@
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 import SlotChoiceSheet from '@/components/ui/SlotChoiceSheet.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 
@@ -135,6 +128,7 @@ export default {
   mixins: [confettiMixin],
   components: {
     HintButton,
+    ExerciseActionsBar,
     SlotChoiceSheet,
   },
   props: {

@@ -123,8 +123,8 @@
 
     <div v-if="data.afterWord" class="afterwords-section mt-3" v-html="data.afterWord"></div>
 
-    <div class="d-flex justify-content-end mt-3">
-      <div v-if="hasCheck" class="btn-group">
+    <ExerciseActionsBar v-if="hasCheck" class="mt-3">
+      <div class="btn-group">
         <HintButton @show-hint="toggleShowHints" />
         <button
           class="btn btn-outline-primary"
@@ -134,18 +134,19 @@
           <font-awesome-icon :icon="['fas', 'spell-check']" />
         </button>
       </div>
-    </div>
+    </ExerciseActionsBar>
   </div>
 </template>
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 
 export default {
   name: 'SortBucketsExercise',
   mixins: [confettiMixin],
-  components: { HintButton },
+  components: { HintButton, ExerciseActionsBar },
   props: {
     data: {
       type: Object,

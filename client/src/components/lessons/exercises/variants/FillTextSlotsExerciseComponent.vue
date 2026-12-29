@@ -58,15 +58,14 @@
           <div v-html="afterWordHtml"></div>
         </div>
 
-        <!-- Mobile: hint/check under text (bank is in sheet) -->
-        <div v-if="isMobile && hasCheck" class="d-flex justify-content-end mt-2 mobile-actions">
+        <ExerciseActionsBar v-if="hasCheck" class="mt-2">
           <div class="btn-group">
             <HintButton @show-hint="toggleShowHints" />
             <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
               <font-awesome-icon :icon="['fas', 'spell-check']" />
             </button>
           </div>
-        </div>
+        </ExerciseActionsBar>
       </div>
 
       <aside v-show="!isMobile" class="bank-sticky">
@@ -80,15 +79,6 @@
           >
             {{ variant }}
           </button>
-        </div>
-
-        <div class="d-flex justify-content-end mt-2 bank-actions">
-          <div v-if="hasCheck" class="btn-group">
-            <HintButton @show-hint="toggleShowHints" />
-            <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
-              <font-awesome-icon :icon="['fas', 'spell-check']" />
-            </button>
-          </div>
         </div>
       </aside>
     </div>
@@ -105,6 +95,7 @@
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 import SlotChoiceSheet from '@/components/ui/SlotChoiceSheet.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 
@@ -115,7 +106,7 @@ const MOBILE_MQ = '(max-width: 767.98px)';
 export default {
   name: 'FillTextSlotsExercise',
   mixins: [confettiMixin],
-  components: { HintButton, SlotChoiceSheet },
+  components: { HintButton, ExerciseActionsBar, SlotChoiceSheet },
   props: {
     data: {
       type: Object,
@@ -426,10 +417,6 @@ export default {
 @media (max-width: 767.98px) {
   .slots-workarea {
     display: block;
-  }
-
-  .mobile-actions {
-    margin-top: 0.75rem;
   }
 }
 </style>

@@ -24,23 +24,24 @@
         </div>
         <hr v-if="isVariantsLayout && questionIndex < questions.length - 1" class="group-divider" />
       </div>
-      <div class="d-flex justify-content-end mt-2">
-        <div v-if="hasCheck" class="btn-group">
+      <ExerciseActionsBar v-if="hasCheck" class="mt-2">
+        <div class="btn-group">
           <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
             <font-awesome-icon :icon="['fas', 'spell-check']" />
           </button>
         </div>
-      </div>
+      </ExerciseActionsBar>
     </div>
   </template>
   
   <script>
   import { confettiMixin } from '@/mixins/confettiMixin.js';
+  import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
   
   export default {
     name: 'FillGapWithChoiceExercise',
     mixins: [confettiMixin],
-    components: {},
+    components: { ExerciseActionsBar },
     props: {
       data: {
         type: Object,

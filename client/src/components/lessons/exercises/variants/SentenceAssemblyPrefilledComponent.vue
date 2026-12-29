@@ -50,21 +50,22 @@
             </div>
         </div>
 
-
-        <div class="d-flex flex-row-reverse mt-1">
+        <ExerciseActionsBar class="mt-1">
             <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
                 <font-awesome-icon :icon="['fas', 'spell-check']" />
             </button>
-        </div>
+        </ExerciseActionsBar>
     </div>
 </template>
 
 <script>
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 
 export default {
     name: 'SentenceAssemblyPrefilledExercise',
     mixins: [confettiMixin],
+    components: { ExerciseActionsBar },
     props: {
         data: {
             type: Object,

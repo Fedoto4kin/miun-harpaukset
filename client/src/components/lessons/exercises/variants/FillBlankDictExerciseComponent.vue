@@ -206,7 +206,7 @@
             <font-awesome-icon :icon="['fas', 'spinner']" spin />
         </div>
         </div>
-        <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
+        <ExerciseActionsBar v-if="hasCheck" class="mt-3">
             <div class="btn-group">
                 <button
                     class="btn btn-outline-primary"
@@ -217,7 +217,7 @@
                     <font-awesome-icon :icon="['fas', 'spell-check']" />
                 </button>
             </div>
-        </div>
+        </ExerciseActionsBar>
         <SpecialCharsNearInput
             :anchor="specialCharsAnchor"
             @insert="handleSpecialCharInsert"
@@ -227,6 +227,7 @@
 
 <script>
 import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { fetchWordsBySearch } from '@/services/lexiconService';
@@ -306,7 +307,8 @@ export default {
     name: 'FillBlankDict',
     mixins: [confettiMixin, specialCharsNearInputMixin],
     components: {
-        SpecialCharsNearInput
+        SpecialCharsNearInput,
+        ExerciseActionsBar,
     },
     inject: {
         openLessonDictionary: {

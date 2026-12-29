@@ -132,7 +132,7 @@
             </button>
         </div>
 
-        <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
+        <ExerciseActionsBar v-if="hasCheck" class="mt-3">
             <div class="btn-group">
                 <HintButton @show-hint="toggleShowHints" />
                 <button
@@ -143,7 +143,7 @@
                     <font-awesome-icon :icon="['fas', 'spell-check']" />
                 </button>
             </div>
-        </div>
+        </ExerciseActionsBar>
         <SpecialCharsNearInput
             :anchor="specialCharsAnchor"
             @insert="handleSpecialCharInsert"
@@ -154,6 +154,7 @@
 <script>
 import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
 import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { answersMatch } from '@/utils/exerciseAnswerNormalize';
@@ -223,6 +224,7 @@ export default {
     components: {
         SpecialCharsNearInput,
         HintButton,
+        ExerciseActionsBar,
     },
     props: {
         data: {

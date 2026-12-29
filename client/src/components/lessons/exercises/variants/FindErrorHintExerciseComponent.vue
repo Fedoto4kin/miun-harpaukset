@@ -41,20 +41,21 @@
                 </template>
             </div>
         </div>
-        <div class="d-flex justify-content-end mt-3">
+        <ExerciseActionsBar class="mt-3">
             <div class="btn-group">
                 <HintButton @show-hint="onShowHint" />
             </div>
-        </div>
+        </ExerciseActionsBar>
     </div>
 </template>
 
 <script>
 import HintButton from '@/components/ui/HintButtonComponent.vue';
+import ExerciseActionsBar from '@/components/ui/ExerciseActionsBar.vue';
 
 export default {
     name: 'FindErrorHintExerciseComponent',
-    components: { HintButton },
+    components: { HintButton, ExerciseActionsBar },
     props: {
         data: {
             type: Object,
