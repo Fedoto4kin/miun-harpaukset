@@ -27,6 +27,13 @@ export default {
     anchor: {
       default: null,
     },
+    positionTarget: {
+      default: null,
+    },
+    placement: {
+      type: String,
+      default: 'near-field',
+    },
   },
   emits: ['insert'],
   data() {
@@ -45,10 +52,13 @@ export default {
   },
   watch: {
     anchor() {
-      this.$nextTick(() => {
-        this.updatePosition();
-        requestAnimationFrame(() => this.updatePosition());
-      });
+      this.schedulePositionUpdate();
+    },
+    positionTarget() {
+      this.schedulePositionUpdate();
+    },
+    placement() {
+      this.schedulePositionUpdate();
     },
   },
   mounted() {
@@ -65,6 +75,12 @@ export default {
     window.removeEventListener('resize', this._onReposition);
   },
   methods: {
+    schedulePositionUpdate() {
+      this.$nextTick(() => {
+        this.updatePosition();
+        requestAnimationFrame(() => this.updatePosition());
+      });
+    },
     handleDiacrtClick(event) {
       const rawTarget = event.target;
       const target = rawTarget && rawTarget.closest
@@ -82,17 +98,51 @@ export default {
       }
       return palette && palette.parentElement;
     },
+    positionElement() {
+      const target = this.positionTarget;
+      if (target && typeof target.getBoundingClientRect === 'function') {
+        return target;
+      }
+      if (this.placement === 'below-end') {
+        return null;
+      }
+      return this.anchor;
+    },
+    clampLeft(left, hostRect, paletteWidth) {
+      const viewportLeft = VIEWPORT_PAD_PX - hostRect.left;
+      const viewportRight = window.innerWidth - VIEWPORT_PAD_PX - hostRect.left - paletteWidth;
+      return Math.min(Math.max(left, viewportLeft), Math.max(viewportLeft, viewportRight));
+    },
     updatePosition() {
       const anchor = this.anchor;
       const palette = this.$refs.palette;
       const host = this.hostElement();
-      if (!anchor || !palette || !host || typeof anchor.getBoundingClientRect !== 'function') {
+      const positionEl = this.positionElement();
+      if (
+        !anchor
+        || !palette
+        || !host
+        || !positionEl
+        || typeof positionEl.getBoundingClientRect !== 'function'
+      ) {
         return;
       }
-      const anchorRect = anchor.getBoundingClientRect();
       const hostRect = host.getBoundingClientRect();
       const paletteWidth = palette.offsetWidth;
       const paletteHeight = palette.offsetHeight;
+
+      if (this.placement === 'below-end') {
+        const targetRect = positionEl.getBoundingClientRect();
+        this.top = targetRect.bottom - hostRect.top + GAP_PX;
+        this.left = this.clampLeft(
+          targetRect.right - hostRect.left - paletteWidth,
+          hostRect,
+          paletteWidth,
+        );
+        return;
+      }
+
+      const anchorRect = anchor.getBoundingClientRect();
       const spaceBelow = window.innerHeight - VIEWPORT_PAD_PX - anchorRect.bottom;
       const placeBelow = spaceBelow >= paletteHeight + GAP_PX;
 
@@ -109,12 +159,8 @@ export default {
         ? anchorRect.left - hostRect.left
         : anchorRect.right - hostRect.left - paletteWidth;
 
-      const viewportLeft = VIEWPORT_PAD_PX - hostRect.left;
-      const viewportRight = window.innerWidth - VIEWPORT_PAD_PX - hostRect.left - paletteWidth;
-      left = Math.min(Math.max(left, viewportLeft), Math.max(viewportLeft, viewportRight));
-
       this.top = top;
-      this.left = left;
+      this.left = this.clampLeft(left, hostRect, paletteWidth);
     },
   },
 };
@@ -123,7 +169,7 @@ export default {
 <style scoped>
 .special-chars-near-input {
   position: absolute;
-  z-index: 40;
+  z-index: 1001;
   opacity: 0.75;
   transition: opacity 0.12s ease;
 }

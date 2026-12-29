@@ -17,19 +17,37 @@ export const specialCharsNearInputMixin = {
     mounted() {
         this._onSpecialCharsFocusIn = (event) => this.handleSpecialCharsFocusIn(event);
         this._onSpecialCharsFocusOut = (event) => this.handleSpecialCharsFocusOut(event);
-        if (this.$el && this.$el.addEventListener) {
-            this.$el.addEventListener('focusin', this._onSpecialCharsFocusIn);
-            this.$el.addEventListener('focusout', this._onSpecialCharsFocusOut);
-        }
+        this.bindSpecialCharsRoot();
+    },
+    updated() {
+        this.bindSpecialCharsRoot();
     },
     beforeUnmount() {
         this.clearSpecialCharsHideTimer();
-        if (this.$el && this.$el.removeEventListener) {
-            this.$el.removeEventListener('focusin', this._onSpecialCharsFocusIn);
-            this.$el.removeEventListener('focusout', this._onSpecialCharsFocusOut);
-        }
+        this.unbindSpecialCharsRoot();
     },
     methods: {
+        bindSpecialCharsRoot() {
+            const el = this.$el;
+            if (!el || !el.addEventListener) {
+                this.unbindSpecialCharsRoot();
+                return;
+            }
+            if (this._specialCharsRoot === el) {
+                return;
+            }
+            this.unbindSpecialCharsRoot();
+            this._specialCharsRoot = el;
+            el.addEventListener('focusin', this._onSpecialCharsFocusIn);
+            el.addEventListener('focusout', this._onSpecialCharsFocusOut);
+        },
+        unbindSpecialCharsRoot() {
+            if (this._specialCharsRoot && this._specialCharsRoot.removeEventListener) {
+                this._specialCharsRoot.removeEventListener('focusin', this._onSpecialCharsFocusIn);
+                this._specialCharsRoot.removeEventListener('focusout', this._onSpecialCharsFocusOut);
+            }
+            this._specialCharsRoot = null;
+        },
         handleSpecialCharsFocusIn(event) {
             const target = event.target;
             if (!isTextInput(target) || target.disabled) {

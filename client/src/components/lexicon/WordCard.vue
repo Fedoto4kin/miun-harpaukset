@@ -36,7 +36,7 @@
           </VTooltip>
         </span>
 
-        <span class="d-flex gap-1 align-self-start">
+        <span class="word-card-actions d-flex gap-1 align-self-start">
           <button
             v-if="showParadigmBtn && word.has_paradigm"
             @click="openParadigm"
@@ -196,6 +196,13 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+}
+
+.word-card-actions {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .word-main {
@@ -263,7 +270,11 @@ export default {
 @media (max-width: 576px) {
   .card-title {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .word-card-actions {
+    align-self: flex-end;
   }
 }
 </style>

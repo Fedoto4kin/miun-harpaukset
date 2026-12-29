@@ -12,17 +12,18 @@
                 v-model="searchText"
                 ref="searchInput"
                 @input="onInput"
+                @focus="onSearchFocus"
+                @click="onSearchFocus"
                 @keydown.up.prevent="moveUp"
                 @keydown.down.prevent="moveDown"
                 @keydown.enter.prevent="onEnter"
               />
-              <div class="input-group-append krl-letters">
-                <div class="btn-group">
-                  <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-                </div>
-              </div>
             </div>
-            <ul class="list-group position-absolute w-100 mt-1" v-if="suggestions.length">
+            <ul
+              class="list-group position-absolute w-100"
+              :class="specialCharsAnchor ? 'suggestions-below-chars' : 'mt-1'"
+              v-if="suggestions.length"
+            >
               <li
                 v-for="(suggestion, index) in suggestions"
                 :key="suggestion.word_id || suggestion.word"
@@ -56,7 +57,19 @@
               </li>
             </ul>
           </div>
-          <button type="button" class="btn-close" @click="closePopup" aria-label="Close"></button>
+          <button
+            ref="closeButton"
+            type="button"
+            class="btn-close"
+            @click="closePopup"
+            aria-label="Close"
+          ></button>
+          <SpecialCharsNearInput
+            :anchor="specialCharsAnchor"
+            :position-target="closeButtonEl"
+            placement="below-end"
+            @insert="handleSpecialCharInsert"
+          />
         </div>
         <div class="modal-body">
           <div v-if="loading" class="text-muted text-center py-3">…</div>
@@ -89,14 +102,16 @@
   import { nextTick } from 'vue';
   import { fetchSearchSuggestionsGrouped, fetchWordCard } from '@/services/searchService';
   import { fetchWordsBySearch } from '@/services/lexiconService';
-  import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+  import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
   import WordCard from '@/components/lexicon/WordCard.vue';
+  import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 
   export default {
     name: 'WordSearchPopupComponent',
+    mixins: [specialCharsNearInputMixin],
     components: {
       WordCard,
-      SpecialCharsButtons,
+      SpecialCharsNearInput,
     },
     props: {
       show: {
@@ -119,6 +134,7 @@
         notFoundQuery: '',
         hoveredIndex: -1,
         selectedIndex: -1,
+        closeButtonEl: null,
       };
     },
     computed: {
@@ -138,8 +154,19 @@
             this.runExactSearch(q);
           } else {
             this.searchText = '';
-            nextTick(() => this.$refs.searchInput?.focus());
           }
+          nextTick(() => {
+            this.closeButtonEl = this.$refs.closeButton || null;
+            if (!q) {
+              const input = this.$refs.searchInput;
+              input?.focus();
+              if (input) {
+                this.specialCharsAnchor = input;
+              }
+            }
+          });
+        } else {
+          this.closeButtonEl = null;
         }
       },
       query(val) {
@@ -168,7 +195,13 @@
       closePopup() {
         this.$emit('close');
         this.searchText = '';
+        this.specialCharsAnchor = null;
+        this.closeButtonEl = null;
         this.resetResults();
+      },
+      onSearchFocus(event) {
+        this.clearSpecialCharsHideTimer();
+        this.specialCharsAnchor = event.target;
       },
       onInput() {
         this.notFound = false;
@@ -249,19 +282,14 @@
         }
         this.runExactSearch(this.searchText);
       },
-      handleDiacrtButtonClick(e) {
-        const position = this.$refs.searchInput.selectionStart;
-        const updatedText = [
-          this.searchText.slice(0, position),
-          e.target.dataset.char,
-          this.searchText.slice(position)
-        ].join('');
-        this.searchText = updatedText;
-        nextTick(() => {
-          this.$refs.searchInput.focus();
-          this.$refs.searchInput.selectionStart = this.$refs.searchInput.selectionEnd = position + 1;
-          this.onInput();
-        });
+      handleSpecialCharInsert(char) {
+        const inserted = this.readSpecialCharInsert(char);
+        if (!inserted) {
+          return;
+        }
+        this.searchText = inserted.value;
+        this.restoreSpecialCharCaret(inserted.input, inserted.caret);
+        this.onInput();
       },
     },
   };
@@ -282,6 +310,7 @@
   }
 
   .modal-dialog {
+    width: min(26rem, calc(100vw - 1.5rem));
     min-height: 500px;
     margin: auto;
   }
@@ -302,6 +331,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
     padding: 1rem;
     border-bottom: 1px solid #dee2e6;
   }
@@ -314,6 +344,10 @@
     overflow-y: auto;
     z-index: 999;
     max-height: 300px;
+  }
+
+  .suggestions-below-chars {
+    margin-top: 2.75rem !important;
   }
 
   .list-item {
