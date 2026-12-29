@@ -82,7 +82,7 @@ Pos, Speech (медиа)
 | Desktop | выделение одного слова в `#lesson-frame` | floating tip «Šanakniiga» |
 | Touch | короткий тап по слову (или выделение) | нижняя панель со словом + кнопка |
 
-Компоненты: `WordSelectionLookup.vue` → `WordSearchPopupComponent` (в шапке урока). Упражнения и controls не перехватываются. На мобильных не полагаться на selection-tip рядом со словом — его перекрывает системное меню Copy/Select. FillBlankDict и FillFromLetters после верной проверки открывают тот же попап через `openLessonDictionary` с леммой в поиске.
+Компоненты: `WordSelectionLookup.vue` → `WordSearchPopupComponent` (в шапке урока). Упражнения и controls не перехватываются. На мобильных не полагаться на selection-tip рядом со словом — его перекрывает системное меню Copy/Select. FillBlankDict после верной проверки открывает тот же попап через кнопку-иконку словаря; FillFromLetters — кликом по карточке найденного слова (иконка словаря внутри карточки). Оба вызывают `openLessonDictionary` с леммой в поиске.
 
 ### Grammar
 

@@ -62,23 +62,21 @@
             </div>
         </div>
         <div class="found-words">
-            <span
+            <button
                 v-for="word in found"
                 :key="word"
+                type="button"
                 class="found-word btn btn-outline-secondary btn-lg"
                 :class="{ highlighted: isFoundHighlighted(word) }"
+                title="Löydiä šanan šanakniigašta"
+                :aria-label="'Löydiä šanan šanakniigašta: ' + word"
+                @click="openDictionaryPopup(word)"
             >
                 {{ word }}
-                <button
-                    type="button"
-                    class="dict-link"
-                    title="Löydiä šanan šanakniigašta"
-                    :aria-label="'Löydiä šanan šanakniigašta: ' + word"
-                    @click.stop="openDictionaryPopup(word)"
-                >
+                <span class="dict-link" aria-hidden="true">
                     <font-awesome-icon :icon="['fas', 'book']" />
-                </button>
-            </span>
+                </span>
+            </button>
         </div>
         <SpecialCharsNearInput
             :anchor="specialCharsAnchor"
