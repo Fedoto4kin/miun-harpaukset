@@ -8,9 +8,9 @@
             <div class="row">
                 <div class="col-12">&nbsp;</div>
             </div>
-            <div class="row">                
-                <div class="col-8">
-                    <div class="field">
+            <div class="row fillword-layout">
+                <div class="col-12 col-md-8">
+                    <div class="field" :style="fieldStyle">
                         <div v-for="(row, rowIndex) in scene" :key="rowIndex" class="field-row">
                             <div class="cell"
                                 :class="{ active: cell.active, hover: isHovered(rowIndex, cellIndex), prefilled: cell.prefilled }"
@@ -23,7 +23,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4">
+                <div class="col-12 col-md-4">
                     <div class="found-words align-items-center d-flex gap-2">
                         <span class="found-word btn btn-outline-secondary btn-lg hover no-pointer"
                             v-for="(word, index) in found" :key="index">
@@ -73,6 +73,10 @@ export default {
     computed: {
         foundCount() {
             return this.found.length;
+        },
+        fieldStyle() {
+            const cols = this.scene[0] ? this.scene[0].length : 11;
+            return { '--fillword-cols': String(cols) };
         },
         animatedWordStyle() {
             return {
@@ -354,14 +358,9 @@ export default {
 
 .field-row {
     display: grid;
-    user-select: none;
-    min-width: 75%;
-}
-
-.field-row {
-    display: grid;
-    grid-template-columns: repeat(11, 40px);
+    grid-template-columns: repeat(var(--fillword-cols, 11), 40px);
     padding-left: 1em;
+    user-select: none;
 }
 
 .cell {
@@ -401,6 +400,29 @@ export default {
 
 .field {
     position: relative;
+}
+
+@media (max-width: 767.98px) {
+    .fillword-layout > [class*='col-'] {
+        min-width: 0;
+    }
+
+    .field-row {
+        grid-template-columns: repeat(var(--fillword-cols, 11), minmax(0, 1fr));
+        padding-left: 0;
+        width: min(100%, calc(var(--fillword-cols, 11) * 40px));
+    }
+
+    .cell {
+        width: auto;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        font-size: min(1.5em, 5.2vw);
+    }
+
+    .found-words {
+        margin-top: 1rem;
+    }
 }
 
 .animated-word {
