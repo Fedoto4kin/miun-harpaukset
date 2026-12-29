@@ -1,6 +1,6 @@
 <template>
   <div
-    class="crossword-exercise"
+    class="crossword-exercise special-chars-host"
     :class="{ 'xw-is-mobile': isMobile }"
     ref="root"
   >
@@ -150,11 +150,8 @@
 
     <div v-if="data.afterWord" class="afterwords-section mt-3" v-html="data.afterWord"></div>
 
-    <div class="d-flex justify-content-between mt-3">
-      <div class="btn-group xw-special-chars">
-        <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-      </div>
-      <div v-if="hasCheck" class="btn-group">
+    <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
+      <div class="btn-group">
         <button
           class="btn btn-outline-primary"
           title="Kuotele otviettua"
@@ -164,12 +161,17 @@
         </button>
       </div>
     </div>
+    <SpecialCharsNearInput
+      :anchor="specialCharsAnchor"
+      @insert="handleSpecialCharInsert"
+    />
   </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { answersMatch, normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize.js';
 
 const SOFT_SIGN_RE = /[\u02BC\u2019\u02B9']/;
@@ -199,9 +201,9 @@ function answerCells(answer) {
 
 export default {
   name: 'CrosswordExercise',
-  mixins: [confettiMixin],
+  mixins: [confettiMixin, specialCharsNearInputMixin],
   components: {
-    SpecialCharsButtons,
+    SpecialCharsNearInput,
   },
   props: {
     data: {
@@ -877,32 +879,21 @@ export default {
     onDocClick(ev) {
       if (!this.activeEntry && !this.directionChooser) return;
       // keep open only when interacting with the popover / chooser / another start / diacritics
-      if (ev.target.closest('.xw-popover, .xw-chooser, .xw-start, .xw-playable, .xw-rail-item, .xw-special-chars')) {
+      if (ev.target.closest('.xw-popover, .xw-chooser, .xw-start, .xw-playable, .xw-rail-item, .special-chars-near-input')) {
         return;
       }
       this.closeActive();
     },
-    handleDiacrtButtonClick(event) {
-      if (!this.activeEntry) return;
-      const char = event.target.dataset.char;
-      if (!char) return;
+    handleSpecialCharInsert(char) {
+      if (!this.activeEntry || !char) return;
       this.clearCheck();
-      const input = this.$refs.answerInput;
+      const inserted = this.readSpecialCharInsert(char);
+      if (!inserted) return;
       const max = this.answerCellCount(this.activeEntry);
-      const cur = this.draftAnswer || '';
-      const pos = input && typeof input.selectionStart === 'number'
-        ? input.selectionStart
-        : cur.length;
-      const next = answerCells(`${cur.slice(0, pos)}${char}${cur.slice(pos)}`)
-        .slice(0, max)
-        .join('');
+      const next = answerCells(inserted.value).slice(0, max).join('');
       this.draftAnswer = next;
-      this.$nextTick(() => {
-        if (!input) return;
-        input.focus();
-        const caret = Math.min(pos + char.length, next.length);
-        input.selectionStart = input.selectionEnd = caret;
-      });
+      const caret = Math.min(inserted.caret, next.length);
+      this.restoreSpecialCharCaret(inserted.input, caret);
     },
     checkAnswers() {
       const results = {};
@@ -942,6 +933,7 @@ export default {
 
 <style scoped>
 .crossword-exercise {
+  position: relative;
   width: 100%;
   max-width: 100%;
   min-width: 0;

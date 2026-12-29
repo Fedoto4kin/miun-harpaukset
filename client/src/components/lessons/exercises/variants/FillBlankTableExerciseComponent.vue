@@ -1,6 +1,6 @@
 <template>
     <div
-        class="fill-blank-table-exercise mt-2"
+        class="fill-blank-table-exercise special-chars-host mt-2"
         :class="{
             'multi-tables': tableBlocks.length > 1,
             'cycle-mode': hasCycle,
@@ -168,31 +168,33 @@
         <div v-if="afterWordHtml" class="afterwords-section mt-2">
             <div v-html="afterWordHtml"></div>
         </div>
-        <div class="d-flex justify-content-between mt-3">
+        <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
             <div class="btn-group">
-                <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-            </div>
-            <div v-if="hasCheck" class="btn-group">
                 <HintButton @show-hint="toggleShowHints" />
                 <button class="btn btn-outline-primary" @click="checkAnswers" title="Kuotele otviettua">
                     <font-awesome-icon :icon="['fas', 'spell-check']" />
                 </button>
             </div>
         </div>
+        <SpecialCharsNearInput
+            :anchor="specialCharsAnchor"
+            @insert="handleSpecialCharInsert"
+        />
     </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { answersMatch } from '@/utils/exerciseAnswerNormalize';
 
 export default {
     name: 'FillBlankTableExerciseComponent',
-    mixins: [confettiMixin],
+    mixins: [confettiMixin, specialCharsNearInputMixin],
     components: {
-        SpecialCharsButtons,
+        SpecialCharsNearInput,
         HintButton,
     },
     props: {
@@ -457,7 +459,7 @@ export default {
             this.clearResult();
         },
 
-        handleDiacrtButtonClick(event) {
+        handleSpecialCharInsert(char) {
             this.clearResult();
             if (
                 this.activeTableIndex === null ||
@@ -465,27 +467,16 @@ export default {
                 this.activeColIndex === null ||
                 this.activeFragmentIndex === null
             ) {
-                console.error('No active input field.');
                 return;
             }
-            const char = event.target.dataset.char;
-            const refKey = `inputField${this.activeTableIndex}-${this.activeRowIndex}-${this.activeColIndex}-${this.activeFragmentIndex}`;
-            const activeElement = this.$refs[refKey]?.[0];
-            if (activeElement) {
-                const position = activeElement.selectionStart;
-                const updatedText = [
-                    activeElement.value.slice(0, position),
-                    char,
-                    activeElement.value.slice(position),
-                ].join('');
-                this.userAnswers[this.activeTableIndex][this.activeRowIndex][this.activeColIndex][
-                    this.activeFragmentIndex
-                ] = updatedText;
-                this.$nextTick(() => {
-                    activeElement.focus();
-                    activeElement.selectionStart = activeElement.selectionEnd = position + 1;
-                });
+            const inserted = this.readSpecialCharInsert(char);
+            if (!inserted) {
+                return;
             }
+            this.userAnswers[this.activeTableIndex][this.activeRowIndex][this.activeColIndex][
+                this.activeFragmentIndex
+            ] = inserted.value;
+            this.restoreSpecialCharCaret(inserted.input, inserted.caret);
         },
 
         initCycleSelection() {
@@ -514,6 +505,7 @@ export default {
 
 <style scoped>
 .fill-blank-table-exercise {
+    position: relative;
     font-size: 1.1em;
 }
 

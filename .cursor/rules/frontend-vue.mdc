@@ -41,4 +41,4 @@ alwaysApply: false
 
 - Props: `data` (JSON схемы) и часто `hasCheck` / `has_answers_check`
 - Проверка ответов + `HintButton` + confetti при успехе (`confettiMixin`)
-- Спецсимволы карельского: `SpecialCharsButtons`
+- Спецсимволы карельского: в словаре `SpecialCharsButtons`; в заданиях панель `SpecialCharsNearInput` у активного поля (`specialCharsNearInputMixin`)

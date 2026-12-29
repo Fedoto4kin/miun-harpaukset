@@ -1,5 +1,5 @@
 <template>
-  <div class="fill-blank-exercise mt-1">
+  <div class="fill-blank-exercise special-chars-host mt-1">
     <div v-for="(group, groupIndex) in parsedGroups" :key="groupIndex" class="mt-3">
       <div v-if="group.instructions" class="mb-1 text-center">
         <strong>{{ group.instructions }}</strong>
@@ -39,26 +39,28 @@
         </div>
       </div>
     </div>
-    <div class="d-flex justify-content-between mt-3">
-      <div class="btn-group">
-        <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-      </div>
+    <div class="d-flex justify-content-end mt-3">
       <HintButton @show-hint="toggleShowHints" />
     </div>
+    <SpecialCharsNearInput
+      :anchor="specialCharsAnchor"
+      @insert="handleSpecialCharInsert"
+    />
   </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { answersMatch } from '@/utils/exerciseAnswerNormalize';
 
 export default {
   name: 'FillBlankExercise',
-  mixins: [confettiMixin],
+  mixins: [confettiMixin, specialCharsNearInputMixin],
   components: {
-    SpecialCharsButtons,
+    SpecialCharsNearInput,
     HintButton,
   },
   props: {
@@ -142,29 +144,19 @@ export default {
       this.activeItemIndex = itemIndex;
     },
     
-    handleDiacrtButtonClick(event) {
+    handleSpecialCharInsert(char) {
       if (this.activeGroupIndex === null || this.activeItemIndex === null) {
-        console.error("No active input field.");
         return;
       }
-
-      const char = event.target.dataset.char;
-      const activeElement = this.$refs[`inputField${this.activeGroupIndex}-${this.activeItemIndex}`][0];
-
-      if (activeElement) {
-        const position = activeElement.selectionStart;
-        const updatedText = [
-          activeElement.value.slice(0, position),
-          char,
-          activeElement.value.slice(position)
-        ].join('');
-        this.userAnswers[this.activeGroupIndex][this.activeItemIndex] = updatedText;
-        this.$nextTick(() => {
-          activeElement.focus();
-          activeElement.selectionStart = activeElement.selectionEnd = position + 1;
-          this.checkAnswer(this.activeGroupIndex, this.activeItemIndex);
-        });
+      const inserted = this.readSpecialCharInsert(char);
+      if (!inserted) {
+        return;
       }
+      this.userAnswers[this.activeGroupIndex][this.activeItemIndex] = inserted.value;
+      this.restoreSpecialCharCaret(inserted.input, inserted.caret);
+      this.$nextTick(() => {
+        this.checkAnswer(this.activeGroupIndex, this.activeItemIndex);
+      });
     },
   },
   created() {
@@ -178,6 +170,7 @@ export default {
 
 <style scoped>
 .fill-blank-exercise {
+  position: relative;
   font-size: 1.1em;
 }
 

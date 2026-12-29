@@ -1,5 +1,5 @@
 <template>
-    <div class="fill-blank-table-slots-exercise mt-2">
+    <div class="fill-blank-table-slots-exercise special-chars-host mt-2">
         <div class="table-responsive table-block">
             <table
                 class="table table-sm align-bottom"
@@ -132,11 +132,8 @@
             </button>
         </div>
 
-        <div class="d-flex justify-content-between mt-3">
+        <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
             <div class="btn-group">
-                <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-            </div>
-            <div v-if="hasCheck" class="btn-group">
                 <HintButton @show-hint="toggleShowHints" />
                 <button
                     class="btn btn-outline-primary"
@@ -147,13 +144,18 @@
                 </button>
             </div>
         </div>
+        <SpecialCharsNearInput
+            :anchor="specialCharsAnchor"
+            @insert="handleSpecialCharInsert"
+        />
     </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import HintButton from '@/components/ui/HintButtonComponent.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { answersMatch } from '@/utils/exerciseAnswerNormalize';
 
 // [*n:ANSWERS] parking slot (free if '-') | [n*:ANSWERS{PREFILLED}] blank | {TEXT} span
@@ -217,9 +219,9 @@ function parseFragments(content, counters) {
 
 export default {
     name: 'FillBlankTableSlotsExerciseComponent',
-    mixins: [confettiMixin],
+    mixins: [confettiMixin, specialCharsNearInputMixin],
     components: {
-        SpecialCharsButtons,
+        SpecialCharsNearInput,
         HintButton,
     },
     props: {
@@ -438,31 +440,19 @@ export default {
             }
         },
 
-        handleDiacrtButtonClick(event) {
+        handleSpecialCharInsert(char) {
             this.clearCheckResults();
             if (this.activeBlankIndex === null) {
                 return;
             }
-            const char = event.target.dataset.char;
-            const refKey = `blankField${this.activeBlankIndex}`;
-            const activeElement = this.$refs[refKey]?.[0];
-            if (!activeElement) {
+            const inserted = this.readSpecialCharInsert(char);
+            if (!inserted) {
                 return;
             }
-            const position = activeElement.selectionStart;
-            const current = this.blankAnswers[this.activeBlankIndex] || '';
-            const updatedText = [
-                current.slice(0, position),
-                char,
-                current.slice(position),
-            ].join('');
             const next = this.blankAnswers.slice();
-            next[this.activeBlankIndex] = updatedText;
+            next[this.activeBlankIndex] = inserted.value;
             this.blankAnswers = next;
-            this.$nextTick(() => {
-                activeElement.focus();
-                activeElement.selectionStart = activeElement.selectionEnd = position + 1;
-            });
+            this.restoreSpecialCharCaret(inserted.input, inserted.caret);
         },
     },
 };
@@ -470,6 +460,7 @@ export default {
 
 <style scoped>
 .fill-blank-table-slots-exercise {
+    position: relative;
     font-size: 1.1em;
 }
 

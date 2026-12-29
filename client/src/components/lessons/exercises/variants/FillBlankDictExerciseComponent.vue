@@ -1,6 +1,6 @@
 <template>
     <div
-        class="fill-blank-dict-exercise"
+        class="fill-blank-dict-exercise special-chars-host"
         :aria-busy="checking ? 'true' : 'false'"
     >
         <div
@@ -206,11 +206,8 @@
             <font-awesome-icon :icon="['fas', 'spinner']" spin />
         </div>
         </div>
-        <div class="d-flex justify-content-between mt-3">
-            <div class="btn-group dict-special-chars">
-                <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-            </div>
-            <div v-if="hasCheck" class="btn-group">
+        <div v-if="hasCheck" class="d-flex justify-content-end mt-3">
+            <div class="btn-group">
                 <button
                     class="btn btn-outline-primary"
                     :disabled="checking"
@@ -221,12 +218,17 @@
                 </button>
             </div>
         </div>
+        <SpecialCharsNearInput
+            :anchor="specialCharsAnchor"
+            @insert="handleSpecialCharInsert"
+        />
     </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { fetchWordsBySearch } from '@/services/lexiconService';
 import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
 
@@ -302,9 +304,9 @@ function matchingDictionaryHits(results, query, allowedPos) {
 
 export default {
     name: 'FillBlankDict',
-    mixins: [confettiMixin],
+    mixins: [confettiMixin, specialCharsNearInputMixin],
     components: {
-        SpecialCharsButtons
+        SpecialCharsNearInput
     },
     inject: {
         openLessonDictionary: {
@@ -621,7 +623,7 @@ export default {
             if (this.activeGridRow === null) {
                 return;
             }
-            if (event.target.closest('.dict-grid-popover, .dict-grid-cells, .dict-special-chars, .dict-link')) {
+            if (event.target.closest('.dict-grid-popover, .dict-grid-cells, .special-chars-near-input, .dict-link')) {
                 return;
             }
             this.closeGridRow();
@@ -727,7 +729,7 @@ export default {
                 this.checking = false;
             }
         },
-        handleDiacrtButtonClick(event) {
+        handleSpecialCharInsert(char) {
             if (this.checking) {
                 return;
             }
@@ -735,46 +737,20 @@ export default {
             if (this.activeGroupIndex === null || this.activeBlankIndex === null) {
                 return;
             }
-            const char = event.target.dataset.char;
+            const inserted = this.readSpecialCharInsert(char);
+            if (!inserted) {
+                return;
+            }
             if (this.layout === 'grid') {
                 if (this.activeGridRow === null) {
                     return;
                 }
-                const input = this.$refs.gridAnswerInput;
-                const current = this.draftAnswer || '';
-                const position = input && typeof input.selectionStart === 'number'
-                    ? input.selectionStart
-                    : current.length;
-                this.draftAnswer = [
-                    current.slice(0, position),
-                    char,
-                    current.slice(position)
-                ].join('');
-                this.$nextTick(() => {
-                    if (input) {
-                        input.focus();
-                        input.selectionStart = input.selectionEnd = position + 1;
-                    }
-                });
+                this.draftAnswer = inserted.value;
+                this.restoreSpecialCharCaret(inserted.input, inserted.caret);
                 return;
             }
-            const ref = this.$refs[`inputField${this.activeGroupIndex}-${this.activeBlankIndex}`];
-            const activeElement = Array.isArray(ref) ? ref[0] : ref;
-            if (!activeElement) {
-                return;
-            }
-            const position = activeElement.selectionStart;
-            const current = this.userAnswers[this.activeGroupIndex][this.activeBlankIndex] || '';
-            const updatedText = [
-                current.slice(0, position),
-                char,
-                current.slice(position)
-            ].join('');
-            this.userAnswers[this.activeGroupIndex][this.activeBlankIndex] = updatedText;
-            this.$nextTick(() => {
-                activeElement.focus();
-                activeElement.selectionStart = activeElement.selectionEnd = position + 1;
-            });
+            this.userAnswers[this.activeGroupIndex][this.activeBlankIndex] = inserted.value;
+            this.restoreSpecialCharCaret(inserted.input, inserted.caret);
         }
     }
 };
@@ -782,6 +758,7 @@ export default {
 
 <style scoped>
 .fill-blank-dict-exercise {
+    position: relative;
     font-size: 1.125em;
 }
 

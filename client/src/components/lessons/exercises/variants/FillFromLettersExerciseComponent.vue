@@ -1,5 +1,5 @@
 <template>
-    <div class="fill-from-letters-exercise">
+    <div class="fill-from-letters-exercise special-chars-host">
         <div
             v-if="animatedWord"
             class="animated-word"
@@ -80,17 +80,17 @@
                 </button>
             </span>
         </div>
-        <div class="d-flex justify-content-between mt-3">
-            <div class="btn-group">
-                <SpecialCharsButtons @diacrt-click="handleDiacrtButtonClick" />
-            </div>
-        </div>
+        <SpecialCharsNearInput
+            :anchor="specialCharsAnchor"
+            @insert="handleSpecialCharInsert"
+        />
     </div>
 </template>
 
 <script>
-import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
+import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
 import { confettiMixin } from '@/mixins/confettiMixin.js';
+import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 import { normalizeExerciseAnswer } from '@/utils/exerciseAnswerNormalize';
 
 const HIGHLIGHT_MS = 2000;
@@ -100,9 +100,9 @@ const FOUND_REVEAL_MS = 1000;
 export default {
     name: 'FillFromLetters',
     components: {
-        SpecialCharsButtons
+        SpecialCharsNearInput
     },
-    mixins: [confettiMixin],
+    mixins: [confettiMixin, specialCharsNearInputMixin],
     inject: {
         openLessonDictionary: {
             default: null
@@ -335,23 +335,14 @@ export default {
             }
             this.openLessonDictionary(query);
         },
-        handleDiacrtButtonClick(event) {
+        handleSpecialCharInsert(char) {
             this.clearResult();
-            const input = this.$refs.answerInput;
-            if (!input) {
+            const inserted = this.readSpecialCharInsert(char);
+            if (!inserted) {
                 return;
             }
-            const char = event.target.dataset.char;
-            const position = input.selectionStart == null ? this.answer.length : input.selectionStart;
-            this.answer = [
-                this.answer.slice(0, position),
-                char,
-                this.answer.slice(position)
-            ].join('');
-            this.$nextTick(() => {
-                input.focus();
-                input.selectionStart = input.selectionEnd = position + 1;
-            });
+            this.answer = inserted.value;
+            this.restoreSpecialCharCaret(inserted.input, inserted.caret);
         }
     },
     beforeUnmount() {
