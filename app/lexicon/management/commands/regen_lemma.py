@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.db.models import Q
 
+from lexicon.canonical_surfaces import canonical_surface_owners, owned_by_other
 from lexicon.management.commands.generate_comparatives import ensure_comp_grammar_forms
 from lexicon.management.commands.generate_diminutives import ensure_dim_grammar_forms
 from lexicon.management.commands.generate_interrogatives import (
@@ -153,12 +154,15 @@ class Command(BaseCommand):
                     grammar_form__category=GrammarForm.Category.DIMINUTIVE,
                 ).delete()
                 if not base.lower().endswith("ne") and mark_db != "pl":
+                    owners = canonical_surface_owners()
                     for code, orths in generate_diminutive_forms(base).items():
                         gf = dim_map.get(dim_code(code))
                         if not gf:
                             continue
                         for orth in orths:
                             orth_n = normalize_soft_sign(orth)
+                            if owned_by_other(owners, orth_n, word.id):
+                                continue
                             dim_rows.append(
                                 WordForm(
                                     word=word,

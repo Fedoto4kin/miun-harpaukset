@@ -2,12 +2,16 @@
 Продуктивные уменьшительные s. на -ne → WordForm (category=diminutive).
 
 Не трогает каноническую парадигму. Skip: уже *ne-леммы и словарные sibling *ne.
+Не пишет форму, если та же поверхность уже канон другой леммы
+(основа / парадигма / статья): `kalasʼtʼa` не выдаётся как pieniskö от `kala`.
+Словарные основы в поиск не индексируются.
 """
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.db.models import Q
 
+from lexicon.canonical_surfaces import canonical_surface_owners, owned_by_other
 from lexicon.models import GrammarForm, Word, WordForm
 from lexicon.ortho import normalize_soft_sign
 from lexicon.wordform_gen.diminutives import (
@@ -29,10 +33,7 @@ def ensure_dim_grammar_forms() -> dict:
             },
         )
     codes = [c for c, *_ in DIM_FORM_META]
-    return {
-        gf.code: gf
-        for gf in GrammarForm.objects.filter(code__in=codes)
-    }
+    return {gf.code: gf for gf in GrammarForm.objects.filter(code__in=codes)}
 
 
 def _has_ne_sibling(word: Word, base_clean: str) -> bool:
@@ -69,16 +70,12 @@ class Command(BaseCommand):
             return
 
         qs = (
-            Word.objects.filter(pos__abbr="s.")
-            .prefetch_related("stems")
-            .order_by("id")
+            Word.objects.filter(pos__abbr="s.").prefetch_related("stems").order_by("id")
         )
         if only:
             bare = only.replace("|", "")
             qs = qs.filter(
-                Q(word_clean__iexact=bare)
-                | Q(word__iexact=only)
-                | Q(word__iexact=bare)
+                Q(word_clean__iexact=bare) | Q(word__iexact=only) | Q(word__iexact=bare)
             )
         if limit:
             qs = list(qs[:limit])
@@ -88,6 +85,7 @@ class Command(BaseCommand):
         to_create = []
         words_ok = 0
         words_skip = 0
+        owners = canonical_surface_owners()
 
         for word in qs:
             stem0 = next(
@@ -126,6 +124,8 @@ class Command(BaseCommand):
                     continue
                 for orth in orths:
                     orth_n = normalize_soft_sign(orth)
+                    if owned_by_other(owners, orth_n, word.id):
+                        continue
                     to_create.append(
                         WordForm(
                             word=word,
