@@ -30,6 +30,7 @@
                 </div>
               </span>
               <button
+                v-if="!isMobile"
                 class="btn btn-link btn-clear btn-sm"
                 :class="{
                   'text-black': !!gapAnswers[part.gapIndex],
@@ -87,7 +88,9 @@
       :show="sheetOpen"
       :options="availableVariants"
       title="Valliče"
+      :show-clear="sheetShowClear"
       @select="onSheetSelect"
+      @clear="onSheetClear"
       @close="closeSheet"
     />
   </div>
@@ -167,6 +170,10 @@ export default {
     },
     availableVariants() {
       return this.shuffledVariants.filter((v) => !this.isVariantUsed(v));
+    },
+    sheetShowClear() {
+      if (!this.isMobile) return false;
+      return !!this.gapAnswers[this.selectedGapIndex];
     },
   },
   created() {
@@ -288,6 +295,11 @@ export default {
     onSheetSelect(variant) {
       this.selectVariant(variant);
       this.closeSheet();
+    },
+    onSheetClear() {
+      if (this.selectedGapIndex === null || this.selectedGapIndex === undefined) return;
+      this.clearSlot(this.selectedGapIndex);
+      // Keep sheet open so learner can pick a new variant for the emptied slot
     },
     closeSheet() {
       this.sheetOpen = false;
@@ -417,6 +429,14 @@ export default {
 @media (max-width: 767.98px) {
   .slots-workarea {
     display: block;
+  }
+
+  .slot-box {
+    margin-right: 0;
+  }
+
+  .result-icon {
+    right: 0.35em;
   }
 }
 </style>
