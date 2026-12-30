@@ -1,14 +1,14 @@
 <template>
   <div class="search-bar-container my-lg-3 my-sm-1 col-lg-6 col-md-12">
     <form @submit.prevent="handleSearchButtonClick">
-      <div class="position-relative">
-        <div class="input-group align-item-center">
-          <span class="search-bar-switcher mx-2 d-md-block d-none">
-            <SwitchButton :checked="reverse" 
-            offLabel="Karielan šana" 
-            onLabel="Kiännökšeššä" 
-            @change="toggleReverse" />
-          </span>
+      <div class="input-group align-item-center">
+        <span class="search-bar-switcher mx-2 d-md-block d-none">
+          <SwitchButton :checked="reverse" 
+          offLabel="Karielan šana" 
+          onLabel="Kiännökšeššä" 
+          @change="toggleReverse" />
+        </span>
+        <div class="search-bar-controls">
           <input
             type="text"
             class="form-control search-bar-input"
@@ -46,61 +46,67 @@
               </button>
             </div>
           </div>
-        </div>
-        <ul
-          v-if="suggestions.length"
-          class="list-group mt-2 suggestions"
-          :class="{ 'suggestions-tall': suggestionsHaveForms }"
-        >
-          <li
-            v-for="(suggestion, index) in suggestions"
-            :key="suggestionKey(suggestion)"
-            class="list-group-item"
-            :class="{ 'list-group-item-hover': index === highlightedIndex }"
-            @click="handleSuggestionClick(suggestion)"
+          <ul
+            v-if="suggestions.length"
+            class="list-group mt-2 suggestions"
+            :class="{ 'suggestions-tall': suggestionsHaveForms }"
           >
-            <template v-if="suggestion.matched_form">
-              <div class="suggestion-chain-head">
-                <em>{{ suggestion.matched_form }}</em>
-                <span class="text-muted mx-1">→</span>
-                <em>{{ suggestion.word }}</em>
+            <li
+              v-for="(suggestion, index) in suggestions"
+              :key="suggestionKey(suggestion)"
+              class="list-group-item d-flex justify-content-between align-items-start"
+              :class="{ 'list-group-item-hover': index === highlightedIndex }"
+              @click="handleSuggestionClick(suggestion)"
+            >
+              <div class="suggestion-body flex-grow-1">
+                <template v-if="suggestion.matched_form">
+                  <div class="suggestion-chain-head">
+                    <em>{{ suggestion.matched_form }}</em>
+                    <span class="text-muted mx-1">→</span>
+                    <em>{{ suggestion.word }}</em>
+                  </div>
+                  <ul
+                    v-if="suggestionLabels(suggestion).length"
+                    class="suggestion-labels list-unstyled text-muted mb-0"
+                  >
+                    <li v-for="(lab, i) in suggestionLabels(suggestion)" :key="i">
+                      {{ lab }}
+                    </li>
+                  </ul>
+                </template>
+                <template v-else>
+                  <div>{{ suggestion.word }}</div>
+                  <div
+                    v-if="suggestion.sample_forms && suggestion.sample_forms.length"
+                    class="sample-forms"
+                  >
+                    <button
+                      v-for="sf in suggestion.sample_forms"
+                      :key="sf.form"
+                      type="button"
+                      class="sample-form-chip"
+                      :title="sf.label_krl"
+                      @click.stop="handleFormChipClick(sf.form)"
+                    >
+                      <em>{{ sf.form }}</em>
+                    </button>
+                    <span
+                      v-if="suggestion.sample_forms_more"
+                      class="sample-forms-more text-muted"
+                      title="On enämbi muutošformua"
+                    >…</span>
+                  </div>
+                </template>
               </div>
-              <ul
-                v-if="suggestionLabels(suggestion).length"
-                class="suggestion-labels list-unstyled text-muted mb-0"
-              >
-                <li v-for="(lab, i) in suggestionLabels(suggestion)" :key="i">
-                  {{ lab }}
-                </li>
-              </ul>
-            </template>
-            <template v-else>
-              <div>{{ suggestion.word }}</div>
-              <div
-                v-if="suggestion.sample_forms && suggestion.sample_forms.length"
-                class="sample-forms"
-              >
-                <button
-                  v-for="sf in suggestion.sample_forms"
-                  :key="sf.form"
-                  type="button"
-                  class="sample-form-chip"
-                  :title="sf.label_krl"
-                  @click.stop="handleFormChipClick(sf.form)"
-                >
-                  <em>{{ sf.form }}</em>
-                </button>
-                <span
-                  v-if="suggestion.sample_forms_more"
-                  class="sample-forms-more text-muted"
-                  title="On enämbi muutošformua"
-                >…</span>
-              </div>
-            </template>
-          </li>
-        </ul>
+              <span
+                v-if="suggestion.pos"
+                class="badge bg-secondary suggestion-pos"
+              >{{ suggestion.pos }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="mt-1 text-muted text-center small">Zavodikkua kirjuttua täššä, štobi löydiä šana šanakniigašta</div>
+      <div v-if="!suggestions.length" class="mt-1 text-muted text-center small">Zavodikkua kirjuttua täššä, štobi löydiä šana šanakniigašta</div>
     </form>
   </div>
 </template>
@@ -136,6 +142,7 @@ export default {
     const showMobileChars = ref(false);
     const highlightedIndex = ref(-1);
     let inputTimeout = null;
+    let suggestionsSeq = 0;
 
     // Высокий дропдаун только если есть превью словоформ (чипы).
     const suggestionsHaveForms = computed(() =>
@@ -145,10 +152,15 @@ export default {
     );
 
     // Методы для работы с текстом
-    const clearSearchText = () => {
-      searchText.value = '';
+    const dropSuggestions = () => {
+      suggestionsSeq += 1;
       suggestions.value = [];
       highlightedIndex.value = -1;
+    };
+
+    const clearSearchText = () => {
+      searchText.value = '';
+      dropSuggestions();
     };
 
     const setSearchText = (text) => {
@@ -167,8 +179,12 @@ export default {
       reverse.value = newReverse;
     });
 
+    // word_id, иначе омонимы (vain adv./conj.) получают один ключ и Vue
+    // при смене списка оставляет лишние строки. Обратный поиск — без id.
     const suggestionKey = (s) =>
-      s.matched_form ? `${s.matched_form}→${s.word}` : s.word;
+      s.word_id != null
+        ? (s.matched_form ? `${s.word_id}:${s.matched_form}` : s.word_id)
+        : (s.matched_form ? `${s.matched_form}→${s.word}` : s.word);
 
     const suggestionLabels = (s) =>
       Array.isArray(s?.matched_form_labels_krl) ? s.matched_form_labels_krl : [];
@@ -177,17 +193,22 @@ export default {
     const suggestionQuery = (s) => s.matched_form || s.word;
 
     const fetchSuggestions = async () => {
-      if (searchText.value.length >= 2) {
+      const query = searchText.value;
+      const isReverse = reverse.value;
+      const seq = ++suggestionsSeq;
+      if (query.length >= 2) {
         try {
-          const data = await fetchSearchSuggestionsGrouped(searchText.value, reverse.value);
+          const data = await fetchSearchSuggestionsGrouped(query, isReverse);
+          if (seq !== suggestionsSeq) return;
           suggestions.value = Array.isArray(data) ? data : [];
           highlightedIndex.value = -1;
         } catch (error) {
+          if (seq !== suggestionsSeq) return;
           console.error('Failed to fetch suggestions:', error);
           suggestions.value = [];
         }
       } else {
-        suggestions.value = [];
+        dropSuggestions();
       }
     };
 
@@ -199,7 +220,7 @@ export default {
 
       // Эмитим событие для родительского компонента
       emit('pushSearchStr', searchText.value.trim());
-      suggestions.value = [];
+      dropSuggestions();
       if (searchInput.value) {
         searchInput.value.blur();
       }
@@ -207,7 +228,7 @@ export default {
 
     const runSearch = (q) => {
       searchText.value = q;
-      suggestions.value = [];
+      dropSuggestions();
       emit('pushSearchStr', q);
       if (searchInput.value) {
         searchInput.value.blur();
@@ -277,6 +298,7 @@ export default {
     const toggleReverse = (checked) => {
       reverse.value = checked;
       searchText.value = '';
+      dropSuggestions();
       emit('reverseChanged', checked);
     };
 
@@ -327,8 +349,24 @@ export default {
   margin-right: 10px;
 }
 
+.search-bar-container .input-group {
+  flex-wrap: nowrap;
+}
+
+.search-bar-controls {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .search-bar-input {
+  width: 250px;
   max-width: 250px;
+  flex: 1 1 250px;
+  min-width: 0;
 }
 
 .list-group {
@@ -354,6 +392,8 @@ export default {
 
 .suggestions {
   position: absolute;
+  top: 100%;
+  left: 0;
   background-color: white;
   width: 100%;
   z-index: 1000;
@@ -362,6 +402,15 @@ export default {
 
 .suggestions .list-group-item {
   margin-bottom: 0;
+}
+
+.suggestion-body {
+  min-width: 0;
+}
+
+.suggestion-pos {
+  margin-left: 0.5rem;
+  flex-shrink: 0;
 }
 
 .suggestion-chain-head {
