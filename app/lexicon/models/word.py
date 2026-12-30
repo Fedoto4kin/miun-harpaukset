@@ -3,13 +3,9 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from krl.settings import LANGUAGE
-
 from lexicon.ortho import strip_soft_signs
-from lexicon.search import (
-    KRL_ABC,
-    normalize_definition_search,
-    search_prepare as prepare_search_string,
-)
+from lexicon.search import KRL_ABC, normalize_definition_search
+from lexicon.search import search_prepare as prepare_search_string
 
 from .pos import Pos
 from .speech import Speech
@@ -47,6 +43,18 @@ class Word(models.Model):
         default=None,
         help_text=_(
             "Additional specification or context (e.g., 'nedeli' for 'Srašnoi')"
+        ),
+    )
+    # eg "gen." for "tokkua"; book notation without outer parentheses
+    government = models.CharField(
+        _("Government"),
+        max_length=64,
+        blank=True,
+        null=True,
+        default=None,
+        help_text=_(
+            "Case government from the printed glossary "
+            "(e.g., 'gen.', 'trans. / ill. / adess.')"
         ),
     )
 

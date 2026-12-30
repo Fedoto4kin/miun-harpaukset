@@ -34,6 +34,18 @@
               </ul>
             </template>
           </VTooltip>
+          <VTooltip v-if="word.government" class="d-inline ms-1">
+            <span class="word-government text-muted">
+              ({{ word.government }})
+            </span>
+            <template #popper>
+              <ul class="my-0 list-unstyled">
+                <li v-for="(lab, i) in governmentLabels" :key="i">
+                  {{ lab.krl }} · 🇷🇺 {{ lab.ru }}
+                </li>
+              </ul>
+            </template>
+          </VTooltip>
         </span>
 
         <span class="word-card-actions d-flex gap-1 align-self-start">
@@ -100,6 +112,15 @@
 import ParadigmPopup from './ParadigmPopup.vue';
 import { fetchWordParadigm } from '../../services/lexiconService';
 
+const GOVERNMENT_LABELS = {
+  'gen.': { krl: 'genetiva', ru: 'генитив' },
+  'part.': { krl: 'partitiva', ru: 'партитив' },
+  'elat.': { krl: 'elativa', ru: 'элатив' },
+  'ill.': { krl: 'illativa', ru: 'иллатив' },
+  'adess.': { krl: 'adessiva', ru: 'адессив' },
+  'trans.': { krl: 'translativa', ru: 'транслатив' },
+};
+
 export default {
   name: 'WordCard',
   components: { ParadigmPopup },
@@ -131,6 +152,15 @@ export default {
     matchedLabels() {
       const labels = this.word?.matched_form_labels_krl;
       return Array.isArray(labels) ? labels : [];
+    },
+    governmentLabels() {
+      const raw = this.word?.government;
+      if (!raw) return [];
+      return String(raw)
+        .split(/\s*[/,]\s*/)
+        .map((token) => token.trim())
+        .filter(Boolean)
+        .map((token) => GOVERNMENT_LABELS[token] || { krl: token, ru: token });
     },
     lexiconSearchUrl() {
       const q =
@@ -218,6 +248,13 @@ export default {
 .variant {
   font-weight: 400;
   font-size: 0.9em;
+}
+
+.word-government {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .matched-form {

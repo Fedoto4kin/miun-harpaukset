@@ -41,6 +41,7 @@ class WordPreviewSerializer(serializers.ModelSerializer):
             "alias_words",
             "variant",
             "additional",
+            "government",
             "matched_form",
             "matched_form_labels_krl",
             "has_paradigm",

@@ -58,7 +58,7 @@ Lesson (number, title, slogan, description, is_enabled)
 ### Lexicon
 
 ```
-Word (word, word_clean, variant, additional, pos, speech, alias M2M)
+Word (word, word_clean, variant, additional, government, pos, speech, alias M2M)
   ├── Definition[] (lang: ru|fi, definition)
   ├── Stem[]          # основы из <code> в orig (+ pronouns)
   └── WordForm[]      # сгенерированные формы; alt_spellings — только поиск
@@ -67,6 +67,7 @@ Pos, Speech (медиа)
 ```
 
 Алфавит: `ABCČDEFGHIJKLMNOPRSŠZŽTUVYÄÖ`. Нормализация: lower, `ü`→`y`, мягкий знак → снятие (`lexicon.ortho`, канон U+02BC).
+`Word.government` — книжная помета управления послелогов/предлогов (`gen.`, `part.`, `trans. / ill. / adess.`), на карточке после бейджа POS. `additional` — отдельная спецификация вроде `Srašnoi (nedeli)`.
 
 Поиск: `?query=` — exact лемма/форма/альт; при 0 hits — **compound-split** по словарю (`compound_parts` / `compound_of`, UI `A + B`); `?letter=` — алфавитная лента по лемме.  
 Подсказки: префикс + чипы по веткам; уникальная точная форма → цепочка form→лемма (без compound-fallback).  

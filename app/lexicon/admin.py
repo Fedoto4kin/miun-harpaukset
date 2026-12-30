@@ -86,7 +86,7 @@ class WordFormInline(admin.TabularInline):
 
 
 class WordAdm(admin.ModelAdmin):
-    list_display = ("word", "_pos", "_def")
+    list_display = ("word", "_pos", "government", "_def")
     list_filter = (("pos", admin.RelatedOnlyFieldListFilter),)
     search_fields = ("word", "definition_set__definition")
     inlines = [
