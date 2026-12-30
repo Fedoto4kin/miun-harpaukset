@@ -4,6 +4,15 @@
       <div class="modal-content">
         <div class="modal-header">
           <div class="position-relative flex-grow-1 me-2">
+            <div
+              v-if="specialCharsAnchor"
+              class="popup-special-chars btn-group"
+              role="toolbar"
+              aria-label="Erikoižet bukvat"
+              @mousedown.prevent
+            >
+              <SpecialCharsButtons @diacrt-click="onPopupSpecialChar" />
+            </div>
             <div class="input-group">
               <input
                 type="text"
@@ -20,8 +29,7 @@
               />
             </div>
             <ul
-              class="list-group position-absolute w-100"
-              :class="specialCharsAnchor ? 'suggestions-below-chars' : 'mt-1'"
+              class="list-group position-absolute w-100 mt-1"
               v-if="suggestions.length"
             >
               <li
@@ -58,18 +66,11 @@
             </ul>
           </div>
           <button
-            ref="closeButton"
             type="button"
             class="btn-close"
             @click="closePopup"
             aria-label="Close"
           ></button>
-          <SpecialCharsNearInput
-            :anchor="specialCharsAnchor"
-            :position-target="closeButtonEl"
-            placement="below-end"
-            @insert="handleSpecialCharInsert"
-          />
         </div>
         <div class="modal-body">
           <div v-if="loading" class="text-muted text-center py-3">…</div>
@@ -102,7 +103,7 @@
   import { nextTick } from 'vue';
   import { fetchSearchSuggestionsGrouped, fetchWordCard } from '@/services/searchService';
   import { fetchWordsBySearch } from '@/services/lexiconService';
-  import SpecialCharsNearInput from '@/components/ui/SpecialCharsNearInput.vue';
+  import SpecialCharsButtons from '@/components/ui/SpecialCharsButtons.vue';
   import WordCard from '@/components/lexicon/WordCard.vue';
   import { specialCharsNearInputMixin } from '@/mixins/specialCharsNearInputMixin.js';
 
@@ -111,7 +112,7 @@
     mixins: [specialCharsNearInputMixin],
     components: {
       WordCard,
-      SpecialCharsNearInput,
+      SpecialCharsButtons,
     },
     props: {
       show: {
@@ -134,7 +135,6 @@
         notFoundQuery: '',
         hoveredIndex: -1,
         selectedIndex: -1,
-        closeButtonEl: null,
       };
     },
     computed: {
@@ -156,7 +156,6 @@
             this.searchText = '';
           }
           nextTick(() => {
-            this.closeButtonEl = this.$refs.closeButton || null;
             if (!q) {
               const input = this.$refs.searchInput;
               input?.focus();
@@ -165,8 +164,6 @@
               }
             }
           });
-        } else {
-          this.closeButtonEl = null;
         }
       },
       query(val) {
@@ -196,7 +193,6 @@
         this.$emit('close');
         this.searchText = '';
         this.specialCharsAnchor = null;
-        this.closeButtonEl = null;
         this.resetResults();
       },
       onSearchFocus(event) {
@@ -282,7 +278,20 @@
         }
         this.runExactSearch(this.searchText);
       },
+      onPopupSpecialChar(event) {
+        const rawTarget = event.target;
+        const target = rawTarget && rawTarget.closest
+          ? rawTarget.closest('[data-char]')
+          : rawTarget;
+        const char = (target && (target.dataset.char || target.textContent) || '').trim();
+        if (char) {
+          this.handleSpecialCharInsert(char);
+        }
+      },
       handleSpecialCharInsert(char) {
+        if (!this.specialCharsAnchor) {
+          this.specialCharsAnchor = this.$refs.searchInput || null;
+        }
         const inserted = this.readSpecialCharInsert(char);
         if (!inserted) {
           return;
@@ -325,6 +334,7 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     position: relative;
     min-height: 100px;
+    overflow: visible;
   }
 
   .modal-header {
@@ -334,6 +344,20 @@
     position: relative;
     padding: 1rem;
     border-bottom: 1px solid #dee2e6;
+    overflow: visible;
+  }
+
+  .popup-special-chars {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.35rem);
+    display: inline-flex;
+    width: max-content;
+    z-index: 2;
+  }
+
+  .popup-special-chars :deep(.btn) {
+    flex: 0 0 auto;
   }
 
   .modal-body {
@@ -344,10 +368,6 @@
     overflow-y: auto;
     z-index: 999;
     max-height: 300px;
-  }
-
-  .suggestions-below-chars {
-    margin-top: 2.75rem !important;
   }
 
   .list-item {
