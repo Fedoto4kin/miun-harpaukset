@@ -188,12 +188,7 @@ export default {
   z-index: 1040;
   margin: 0;
   padding: 0.4rem 0.15rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
-  background: transparent;
-  pointer-events: none;
-}
-
-.exercise-actions.is-stuck :slotted(*) {
-  pointer-events: auto;
+  background: #fff;
 }
 
 .exercise-actions :deep(.btn-light),
